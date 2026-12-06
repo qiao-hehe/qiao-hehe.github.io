@@ -1,4 +1,4 @@
-# 绳网攻略终端 · 乔禾禾 (`qiao-hehe.github.io`)
+# 绳网攻略终端 · 禾禾 (`qiao-hehe.github.io`)
 
 基于纯前端静态网页搭建的《绝区零（Zenless Zone Zero）》交互式攻略站点原型，部署于 GitHub Pages。
 
