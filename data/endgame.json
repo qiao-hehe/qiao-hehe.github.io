@@ -68,6 +68,53 @@
       }
     ]
   },
+  "desperateMode": {
+    "buffs": [
+      {
+        "name": "绝境模式解锁与成长规则",
+        "plainTip": "在试炼常规三间拿满 9 星后永久解锁（后续换期免重打前置）！敌方血量越低威胁越大，通关可刷全服总分排名并拿限定动态头像/名衔奖励。"
+      },
+      {
+        "name": "环境提醒：异常减伤 40%",
+        "plainTip": "面对高难库萨里库形态时异常伤害常被大幅减免，推荐优先上【锋御】或火/电直伤强攻与命破队伍，留爆发给失衡期！"
+      }
+    ],
+    "bosses": [
+      {
+        "id": "boss-desperate-1",
+        "stage": "3.4 绝境模式 · 单首领终极战",
+        "name": "异构·库萨里库",
+        "accentColor": "#ff3864",
+        "weaknesses": ["fire", "electric"],
+        "resistances": ["ice"],
+        "mechanics": [
+          "【开局控制技 2000分】注意紫/黄光四段快慢刀节拍，第一下可闪避，后续连续接住或用锋御角力拿满完美反制分。",
+          "【裂界闪袭 700分】必须用「招架支援」精准应对，可施加至多 4 层「识破」，大幅提高失衡期锐化/直伤爆发收益。",
+          "【紫盾与部位破坏 1000~1500分】开侵蚀壁垒/紫盾时本体减伤，切忌乱交大招！招架 2~3 次打掉强化部位破盾即可拿满 5000 操作分保底。"
+        ],
+        "teams": [
+          { "label": "火系直伤参考", "members": ["evelyn", "caesar", "astra"] },
+          { "label": "电系直伤速切", "members": ["harumasa", "qingyi", "astra"] }
+        ]
+      },
+      {
+        "id": "boss-desperate-2",
+        "stage": "历代轮换绝境强敌参考",
+        "name": "猎血清道夫 / 始主 / 滞变畸兽",
+        "accentColor": "#f59e0b",
+        "weaknesses": ["physical", "ether"],
+        "resistances": ["fire"],
+        "mechanics": [
+          "绝境难度极度考验无敌帧规避与弹刀反应：血量压低进入狂暴阶段后伤害极高，推荐带凯撒护盾或双支援拉高容错。",
+          "如果练度不足以击杀，优先在实战中把各阶段的招架与部位破坏「操作分」吃满，稳稳拿齐绝境保底奖励。"
+        ],
+        "teams": [
+          { "label": "命破无视防御", "members": ["yixuan", "caesar", "astra"] },
+          { "label": "物理强攻护盾", "members": ["yeshunguang", "caesar", "astra"] }
+        ]
+      }
+    ]
+  },
   "shiyuDefense": {
     "buffs": [
       {

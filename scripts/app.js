@@ -485,8 +485,12 @@
   function renderEndgame() {
     if (!state.endgame) return;
 
-    const modeData =
-      state.endgameMode === 'shiyu' ? state.endgame.shiyuDefense : state.endgame.deadlyAssault;
+    let modeData = state.endgame.deadlyAssault;
+    if (state.endgameMode === 'shiyu') {
+      modeData = state.endgame.shiyuDefense;
+    } else if (state.endgameMode === 'desperate') {
+      modeData = state.endgame.desperateMode;
+    }
 
     const buffsEl = document.getElementById('endgame-buffs');
     buffsEl.innerHTML = '';
@@ -851,9 +855,9 @@
 
     try {
       const [agentsRes, endgameRes, treasureRes] = await Promise.all([
-        fetch('data/agents.json'),
-        fetch('data/endgame.json'),
-        fetch('data/treasure.json')
+        fetch('data/agents.json?v=3.4.1'),
+        fetch('data/endgame.json?v=3.4.1'),
+        fetch('data/treasure.json?v=3.4.1')
       ]);
 
       const agentsJson = await agentsRes.json();

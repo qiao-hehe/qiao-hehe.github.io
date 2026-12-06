@@ -60,9 +60,14 @@ test('endgame.json 危局与战线配队引用合法且字段完整', () => {
   const endgame = readJson('data/endgame.json');
 
   assert.ok(endgame.deadlyAssault && Array.isArray(endgame.deadlyAssault.bosses));
+  assert.ok(endgame.desperateMode && Array.isArray(endgame.desperateMode.bosses));
   assert.ok(endgame.shiyuDefense && Array.isArray(endgame.shiyuDefense.bosses));
 
-  const allBosses = [...endgame.deadlyAssault.bosses, ...endgame.shiyuDefense.bosses];
+  const allBosses = [
+    ...endgame.deadlyAssault.bosses,
+    ...endgame.desperateMode.bosses,
+    ...endgame.shiyuDefense.bosses
+  ];
   for (const boss of allBosses) {
     assert.ok(boss.name && Array.isArray(boss.weaknesses) && boss.weaknesses.length > 0);
     for (const team of boss.teams || []) {
