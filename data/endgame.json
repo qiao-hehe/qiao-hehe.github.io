@@ -1,0 +1,110 @@
+{
+  "isSampleData": true,
+  "seasonTitle": "示例周期 · v1.x 示范排版（请在换期时更新此文件）",
+  "cycleEndIso": "2026-12-21T03:59:59+08:00",
+  "deadlyAssault": {
+    "buffs": [
+      {
+        "name": "强攻破阵",
+        "plainTip": "适合艾莲 / 朱鸢等直伤强攻队：失衡期间终结技与强化普攻获得大幅增伤。"
+      },
+      {
+        "name": "异常协奏",
+        "plainTip": "适合星见雅 / 简等异常队：触发「紊乱」后全队异常积蓄效率与异常伤害提升。"
+      },
+      {
+        "name": "弹刀回响",
+        "plainTip": "泛用保底 Buff：招架支援触发后立刻回复全队能量并提升穿透率。"
+      }
+    ],
+    "bosses": [
+      {
+        "id": "boss-deadly-1",
+        "stage": "第一路 · 危局强袭",
+        "name": "死路屠夫（异变体）",
+        "accentColor": "#38bdf8",
+        "weaknesses": ["ice", "ether"],
+        "resistances": ["physical"],
+        "mechanics": [
+          "操作分要点：连续成功使用「招架支援（黄光弹刀）」打断其二阶段连续砸地，每次可拿大量操作分。",
+          "二阶段起身动作前先留好击破技与支援能量，进入失衡窗口后一口气交大招。"
+        ],
+        "teams": [
+          { "label": "顶配推荐", "members": ["ellen", "lycaon", "soukaku"] },
+          { "label": "以太稳过", "members": ["zhuyuan", "qingyi", "astra"] }
+        ]
+      },
+      {
+        "id": "boss-deadly-2",
+        "stage": "第二路 · 危局强袭",
+        "name": "牲鬼·布林格（示例 Boss）",
+        "accentColor": "#60a5fa",
+        "weaknesses": ["ice", "electric"],
+        "resistances": ["fire"],
+        "mechanics": [
+          "操作分要点：读条蓄力举剑时必须尽快打断「触手/能量柱」或利用大招无敌帧破招，防止全屏大招拖时间。",
+          "注意千万别选火属性主C硬刮，异常队快速打紊乱可以高频打断施法。"
+        ],
+        "teams": [
+          { "label": "高分优选", "members": ["miyabi", "lycaon", "astra"] },
+          { "label": "混搭阵容", "members": ["ellen", "caesar", "soukaku"] }
+        ]
+      },
+      {
+        "id": "boss-deadly-3",
+        "stage": "第三路 · 危局强袭",
+        "name": "庞培（重装暴走体）",
+        "accentColor": "#fbbf24",
+        "weaknesses": ["fire", "physical"],
+        "resistances": ["electric"],
+        "mechanics": [
+          "操作分要点：摩托车冲锋阶段看准黄光连续极限闪避/招架，不仅涨操作分还能快速积累失衡值。",
+          "物理异常队配合护盾抗打断在转圈阶段依然能安全偷大量强击伤害。"
+        ],
+        "teams": [
+          { "label": "物理强击", "members": ["jane", "caesar", "astra"] }
+        ]
+      }
+    ]
+  },
+  "shiyuDefense": {
+    "buffs": [
+      {
+        "name": "剧变节点环境：属性突破",
+        "plainTip": "代理人的强攻爆发与属性异常伤害均获额外加成，优先按每层弱点拆成两队推进。"
+      }
+    ],
+    "bosses": [
+      {
+        "id": "boss-shiyu-7a",
+        "stage": "第七防线 · 上半",
+        "name": "塔纳托斯 + 护卫机甲",
+        "accentColor": "#c084fc",
+        "weaknesses": ["ether", "ice"],
+        "resistances": ["fire"],
+        "mechanics": [
+          "塔纳托斯瞬移后固定三连斩，第三下带黄光弹刀，抓准弹刀直接把失衡条打满一半。",
+          "开局先把小怪聚在一起用大招收掉，别被拖进单体拉扯浪费时间。"
+        ],
+        "teams": [
+          { "label": "推荐配队", "members": ["zhuyuan", "qingyi", "astra"] }
+        ]
+      },
+      {
+        "id": "boss-shiyu-7b",
+        "stage": "第七防线 · 下半",
+        "name": "双子傀儡（阿纳斯塔西娅 & 薇薇安模板）",
+        "accentColor": "#2dd4bf",
+        "weaknesses": ["ice", "physical"],
+        "resistances": ["electric"],
+        "mechanics": [
+          "双子必须压低两人血线尽量同时击杀，否则其中一位倒地后会读条复活另一位！",
+          "高机动范围技能（星见雅三蓄 / 艾莲横扫）同时刮到两个收益最高。"
+        ],
+        "teams": [
+          { "label": "高效双杀", "members": ["miyabi", "jane", "caesar"] }
+        ]
+      }
+    ]
+  }
+}

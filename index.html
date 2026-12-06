@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>绳网攻略终端 · 乔禾禾 (qiao-hehe) ZZZ Guide</title>
+  <link rel="stylesheet" href="styles/main.css" />
+</head>
+<body>
+  <!-- 背景动态网格与光晕 -->
+  <div class="bg-grid" aria-hidden="true"></div>
+  <div class="bg-glow bg-glow-1" aria-hidden="true"></div>
+  <div class="bg-glow bg-glow-2" aria-hidden="true"></div>
+
+  <!-- 顶部绳网导航栏 -->
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand interactive-bounce" id="brand-logo" title="点一下有惊喜喵~">
+        <div class="brand-badge">
+          <span class="pulse-dot"></span>
+          <span>INTER-KNOT</span>
+        </div>
+        <div class="brand-text">
+          <h1>乔禾禾 · 绝区零攻略终端</h1>
+          <p class="brand-sub">qiao-hehe.github.io · 绳网交互速查站</p>
+        </div>
+      </div>
+
+      <nav class="main-nav" aria-label="主导航">
+        <button class="nav-pill active" data-view="agents" type="button">
+          <span class="nav-dot"></span>代理人图鉴
+        </button>
+        <button class="nav-pill" data-view="endgame" type="button">
+          <span class="nav-dot"></span>危局 &amp; 战线
+        </button>
+        <button class="nav-pill" data-view="treasure" type="button">
+          <span class="nav-dot"></span>摸金藏品攻略
+        </button>
+        <button class="nav-pill" data-view="tools" type="button">
+          <span class="nav-dot"></span>菲林计算器
+        </button>
+      </nav>
+
+      <div class="topbar-meta">
+        <span class="version-tag" id="site-version-badge">UI 原型 · 示例数据</span>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- ==================== 视图 1：代理人图鉴与五件套详情 ==================== -->
+    <section id="view-agents" class="view-section active">
+      <div class="hero-banner tilt-card">
+        <div class="hero-copy">
+          <div class="eyebrow">AGENT ROSTER &amp; BUILD GUIDE</div>
+          <h2>代理人配装与毕业面板速查</h2>
+          <p>点击任意代理人卡片，立即查看 60 级基础数值、音擎推荐、驱动盘 4+2 方案、配队阵容及合格毕业自测。</p>
+        </div>
+        <div class="hero-stats" id="roster-summary"></div>
+      </div>
+
+      <!-- 图标化多维筛选栏 -->
+      <div class="filter-panel">
+        <div class="filter-row">
+          <div class="filter-group">
+            <span class="filter-label">属性</span>
+            <div class="chip-list" id="filter-element"></div>
+          </div>
+          <div class="filter-group">
+            <span class="filter-label">特性</span>
+            <div class="chip-list" id="filter-specialty"></div>
+          </div>
+          <div class="filter-group">
+            <span class="filter-label">星级</span>
+            <div class="chip-list" id="filter-rank">
+              <button class="filter-chip active" data-value="all" type="button">全部</button>
+              <button class="filter-chip" data-value="S" type="button">S 级</button>
+              <button class="filter-chip" data-value="A" type="button">A 级</button>
+            </div>
+          </div>
+        </div>
+        <div class="search-row">
+          <div class="search-box">
+            <span class="search-icon">⌕</span>
+            <input id="agent-search" type="text" placeholder="搜索代理人名称、外号或阵营（例如：鲨鱼妹、狼叔、维多利亚家政）..." />
+          </div>
+          <button id="btn-reset-filters" class="btn-outline interactive-bounce" type="button">重置筛选</button>
+        </div>
+      </div>
+
+      <!-- 代理人画廊网格 -->
+      <div id="agent-grid" class="agent-grid"></div>
+
+      <!-- 代理人详情五件套展示区（选中角色后丝滑展开） -->
+      <div id="agent-detail-panel" class="agent-detail-panel hidden"></div>
+    </section>
+
+    <!-- ==================== 视图 2：当期危局 & 防卫战线 Boss 信息 ==================== -->
+    <section id="view-endgame" class="view-section">
+      <div class="hero-banner tilt-card">
+        <div class="hero-copy">
+          <div class="eyebrow">ENDGAME BOSS INTEL · DEADLY ASSAULT &amp; SHIYU</div>
+          <h2>当期危局强袭战 &amp; 式舆防卫战</h2>
+          <p>一屏看清本期环境 Buff、Boss 弱点与抗性属性、破招拿高分要点以及一键直达推荐阵容。</p>
+        </div>
+        <div class="countdown-box">
+          <span class="countdown-label">本期结算倒计时（示例周期）</span>
+          <strong class="countdown-value" id="endgame-countdown">-- 天 --:--:--</strong>
+        </div>
+      </div>
+
+      <div class="sub-tabs" id="endgame-tabs">
+        <button class="sub-tab active" data-mode="deadly" type="button">危局强袭战（三路 Boss）</button>
+        <button class="sub-tab" data-mode="shiyu" type="button">式舆防卫战（剧变节点）</button>
+      </div>
+
+      <!-- 当期环境 Buff -->
+      <div id="endgame-buffs" class="buff-grid"></div>
+
+      <!-- Boss 拆解卡片列表 -->
+      <div id="endgame-bosses" class="boss-grid"></div>
+    </section>
+
+    <!-- ==================== 视图 3：摸金活动详细攻略（地图 + 钥匙 ↔ 藏品联动） ==================== -->
+    <section id="view-treasure" class="view-section">
+      <div class="hero-banner tilt-card">
+        <div class="hero-copy">
+          <div class="eyebrow">EXPLORATION &amp; LOOT GUIDE · INTERACTIVE MAP</div>
+          <h2>摸金活动 · 藏品与钥匙全收集攻略</h2>
+          <p>点击地图标记、藏品或钥匙任意一项，即可双向高亮对应的解锁关系与获取路径，勾选进度自动保存至本地。</p>
+        </div>
+        <div class="progress-summary-box">
+          <div class="progress-numbers">
+            <span id="treasure-key-progress">钥匙 0/0</span>
+            <span id="treasure-loot-progress">藏品 0/0</span>
+          </div>
+          <div class="neon-progress-track">
+            <div class="neon-progress-fill" id="treasure-total-bar"></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="treasure-toolbar">
+        <div class="chip-list" id="treasure-zone-tabs"></div>
+        <div class="treasure-actions">
+          <label class="toggle-pill">
+            <input type="checkbox" id="toggle-uncollected-only" />
+            <span>只看未收集</span>
+          </label>
+          <button id="btn-reset-treasure" class="btn-outline interactive-bounce" type="button">重置勾选</button>
+        </div>
+      </div>
+
+      <div class="treasure-layout">
+        <!-- 左侧交互式区域地图 -->
+        <div class="map-panel tilt-card">
+          <div class="panel-head">
+            <h3 id="map-zone-title">区域点位示意图</h3>
+            <span class="hint-chip">点击发光点位联动右侧详情</span>
+          </div>
+          <div id="interactive-map-canvas" class="interactive-map-canvas"></div>
+          <div class="map-legend">
+            <span><i class="legend-dot key"></i> 钥匙位置</span>
+            <span><i class="legend-dot loot"></i> 藏品 / 密室点位</span>
+            <span><i class="legend-dot route"></i> 推荐顺路路线</span>
+          </div>
+        </div>
+
+        <!-- 右侧钥匙与藏品双向联动列表 -->
+        <div class="treasure-side">
+          <div class="treasure-block">
+            <div class="panel-head">
+              <h3>🔑 区域钥匙地点与获取方法</h3>
+            </div>
+            <div id="treasure-keys-list" class="treasure-card-list"></div>
+          </div>
+
+          <div class="treasure-block">
+            <div class="panel-head">
+              <h3>💎 藏品点位与解锁条件</h3>
+            </div>
+            <div id="treasure-loots-list" class="treasure-card-list"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 视图 4：菲林攒抽规划小工具 ==================== -->
+    <section id="view-tools" class="view-section">
+      <div class="hero-banner tilt-card">
+        <div class="hero-copy">
+          <div class="eyebrow">POLYCHROME &amp; SIGNAL SEARCH PLANNER</div>
+          <h2>菲林攒抽预算计算器</h2>
+          <p>随手算算当前库存加上月卡与周期玩法收益，到目标卡池结束一共能攒出多少加密母带。</p>
+        </div>
+      </div>
+
+      <div class="calc-grid">
+        <form id="poly-calc-form" class="calc-card tilt-card">
+          <div class="calc-field">
+            <label for="calc-poly">当前菲林数量</label>
+            <input id="calc-poly" type="number" min="0" value="6400" />
+          </div>
+          <div class="calc-field">
+            <label for="calc-tapes">已有加密母带</label>
+            <input id="calc-tapes" type="number" min="0" value="12" />
+          </div>
+          <div class="calc-field">
+            <label for="calc-days">距离卡池结束天数</label>
+            <input id="calc-days" type="number" min="0" max="180" value="21" />
+          </div>
+          <div class="calc-field">
+            <label for="calc-pity">当前已垫抽数（0~89）</label>
+            <input id="calc-pity" type="number" min="0" max="89" value="20" />
+          </div>
+          <div class="calc-checks">
+            <label class="toggle-pill"><input id="calc-monthly" type="checkbox" checked /> <span>含绳网会员（月卡）</span></label>
+            <label class="toggle-pill"><input id="calc-guaranteed" type="checkbox" /> <span>当前为大保底</span></label>
+            <label class="toggle-pill"><input id="calc-endgame" type="checkbox" checked /> <span>计入周期本（式舆+危局估算）</span></label>
+          </div>
+        </form>
+
+        <div class="calc-result-card tilt-card" id="poly-calc-result"></div>
+      </div>
+    </section>
+  </main>
+
+  <!-- 底部可互动小助手气泡（呼应猫猫/绳网终端） -->
+  <button id="mascot-dock" class="mascot-dock interactive-bounce" type="button" title="戳戳绳网终端看板喵~">
+    <span class="mascot-face">(=^･ω･^=)</span>
+    <span class="mascot-msg" id="mascot-msg">欢迎登进绳网攻略终端！点卡片有动效哦~</span>
+  </button>
+
+  <footer class="site-footer">
+    <p>本站为 <strong>乔禾禾 (qiao-hehe)</strong> 搭建的非盈利玩家攻略站原型 · 示例数据仅供展示结构与交互 · 游戏设定与素材版权归米哈游 / HoYoverse 所有</p>
+  </footer>
+
+  <script src="scripts/icons.js"></script>
+  <script src="scripts/effects.js"></script>
+  <script src="scripts/app.js"></script>
+</body>
+</html>

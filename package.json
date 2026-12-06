@@ -1,0 +1,10 @@
+{
+  "name": "qiao-hehe-zzz-guide",
+  "version": "1.0.0",
+  "description": "乔禾禾的《绝区零》绳网交互攻略站 (GitHub Pages)",
+  "license": "MIT",
+  "private": true,
+  "scripts": {
+    "test": "node --test tests/*.test.mjs"
+  }
+}
