@@ -637,7 +637,7 @@ body {
   margin-bottom: 10px;
 }
 
-.agent-card-visual img,
+.agent-card-visual > img,
 .agent-card-visual svg.portrait-svg {
   width: 100%;
   height: 100%;
@@ -645,7 +645,7 @@ body {
   transition: transform 0.38s var(--ease-spring);
 }
 
-.agent-card:hover .agent-card-visual img,
+.agent-card:hover .agent-card-visual > img,
 .agent-card:hover .agent-card-visual svg.portrait-svg {
   transform: scale(1.08) translateY(-2px);
 }
@@ -1519,6 +1519,45 @@ body {
   display: inline-block;
   vertical-align: middle;
   object-fit: contain;
+  flex-shrink: 0;
+}
+
+.ui-rank-badge {
+  width: auto;
+  height: 18px;
+}
+
+.detail-title-row .ui-rank-badge {
+  height: 22px;
+}
+
+.ui-official-icon {
+  width: 14px;
+  height: 14px;
+}
+
+.ui-faction-logo {
+  width: 20px;
+  height: 20px;
+  padding: 2px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.14);
+  filter: brightness(1.22);
+}
+
+.ui-skill-icon {
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.12);
+  padding: 1px;
+  filter: brightness(1.25) contrast(1.08);
+}
+
+.mini-icon-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
 }
 
 .rank-badge-wrap {
@@ -2124,5 +2163,132 @@ body {
   .glossary-search-input {
     min-width: 0;
     width: 100%;
+  }
+}
+
+@media (max-width: 720px) {
+  .topbar-inner {
+    padding: 8px 12px;
+    gap: 8px;
+  }
+
+  .brand-sub,
+  .topbar-meta {
+    display: none;
+  }
+
+  .brand-text h1 {
+    font-size: 15px;
+  }
+
+  .main-nav {
+    width: 100%;
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+    gap: 6px;
+    padding-bottom: 2px;
+  }
+
+  .main-nav::-webkit-scrollbar {
+    display: none;
+  }
+
+  .nav-pill {
+    flex-shrink: 0;
+    white-space: nowrap;
+    padding: 6px 11px;
+    font-size: 12px;
+  }
+
+  .container {
+    padding: 14px 12px 72px;
+  }
+
+  .hero-banner {
+    padding: 16px;
+    gap: 14px;
+  }
+
+  .hero-stats {
+    width: 100%;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 8px;
+  }
+
+  .stat-pill {
+    padding: 8px 6px;
+    min-width: 0;
+  }
+
+  .stat-pill strong {
+    font-size: 18px;
+  }
+
+  .stat-pill span {
+    font-size: 11px;
+    white-space: nowrap;
+  }
+
+  .search-row {
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .search-box {
+    flex: 1 1 100%;
+    min-width: 100%;
+  }
+
+  .search-row .faction-select,
+  .search-row .btn-outline {
+    flex: 1 1 auto;
+    white-space: nowrap;
+    font-size: 12px;
+    padding: 7px 10px;
+  }
+
+  .agent-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+  }
+
+  .agent-card {
+    padding: 9px;
+    border-radius: 13px;
+  }
+
+  .agent-card-name {
+    font-size: 13.5px;
+  }
+
+  .agent-card-meta {
+    font-size: 11px;
+  }
+
+  .rank-badge-wrap {
+    padding: 1px 4px;
+  }
+
+  .ui-rank-badge {
+    height: 15px;
+  }
+
+  .box-star-btn {
+    width: 22px;
+    height: 22px;
+    font-size: 12px;
+  }
+
+  .mascot-dock {
+    right: 12px;
+    bottom: 12px;
+    padding: 8px 11px;
+  }
+
+  .mascot-msg {
+    display: none;
   }
 }
