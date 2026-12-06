@@ -596,9 +596,11 @@
 
     const gradTable = el('div', 'grad-table');
     const goodBox = el('div', 'grad-tier-box');
-    goodBox.appendChild(el('strong', '', '小毕业（可稳过周期本）'));
+    goodBox.title = '点击一键填入小毕业参考数值';
+    goodBox.append(el('strong', '', '小毕业（可稳过周期本）'), el('div', 'grad-tier-hint', '👆 点我一键填入自测'));
     const greatBox = el('div', 'grad-tier-box top');
-    greatBox.appendChild(el('strong', '', '大毕业（高练度参考）'));
+    greatBox.title = '点击一键填入大毕业参考数值';
+    greatBox.append(el('strong', '', '大毕业（高练度参考）'), el('div', 'grad-tier-hint', '👆 点我一键填入自测'));
 
     for (const f of fields) {
       goodBox.appendChild(el('div', 'brand-sub', `${f.label} ≥ ${f.good}`));
@@ -617,6 +619,8 @@
       const labelEl = el('label', '', f.label);
       const input = document.createElement('input');
       input.type = 'number';
+      input.inputMode = 'decimal';
+      input.step = 'any';
       input.value = String(f.good);
       inputRefs.push({ field: f, input });
       labelEl.appendChild(input);
@@ -653,6 +657,19 @@
         statusLine.style.color = '#ffb800';
       }
     };
+
+    goodBox.addEventListener('click', () => {
+      inputRefs.forEach(({ field, input }) => {
+        input.value = String(field.good);
+      });
+      evaluateGraduation();
+    });
+    greatBox.addEventListener('click', () => {
+      inputRefs.forEach(({ field, input }) => {
+        input.value = String(field.great);
+      });
+      evaluateGraduation();
+    });
 
     inputRefs.forEach(({ input }) => input.addEventListener('input', evaluateGraduation));
     checker.append(inputsWrap, statusLine, barTrack);

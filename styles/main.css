@@ -1021,11 +1021,34 @@ body {
   border-radius: 10px;
   background: rgba(255, 255, 255, 0.03);
   border: 1px solid var(--border-subtle);
+  cursor: pointer;
+  transition: border-color 0.2s ease, background 0.2s ease, transform 0.2s ease;
+}
+
+.grad-tier-box:hover {
+  border-color: rgba(45, 226, 230, 0.55);
+  background: rgba(45, 226, 230, 0.07);
+  transform: translateY(-1px);
 }
 
 .grad-tier-box.top {
   border-color: rgba(233, 255, 42, 0.35);
   background: rgba(233, 255, 42, 0.05);
+}
+
+.grad-tier-box.top:hover {
+  border-color: var(--neon-yellow);
+  background: rgba(233, 255, 42, 0.12);
+}
+
+.grad-tier-hint {
+  font-size: 10.5px;
+  color: var(--neon-cyan);
+  margin-bottom: 4px;
+}
+
+.grad-tier-box.top .grad-tier-hint {
+  color: var(--neon-yellow);
 }
 
 .grad-checker {
@@ -1051,13 +1074,20 @@ body {
 
 .grad-inputs input {
   width: 100%;
-  margin-top: 3px;
-  padding: 5px 8px;
-  border-radius: 6px;
+  margin-top: 4px;
+  padding: 8px 10px;
+  min-height: 38px;
+  border-radius: 8px;
   border: 1px solid var(--border-subtle);
   background: var(--bg-base);
   color: var(--text-main);
-  font-size: 12px;
+  font-size: 15px;
+}
+
+.grad-inputs input:focus {
+  outline: none;
+  border-color: var(--neon-yellow);
+  box-shadow: 0 0 0 2px rgba(233, 255, 42, 0.2);
 }
 
 .grad-bar-track {
@@ -2172,7 +2202,7 @@ body {
     gap: 8px;
   }
 
-  .brand-sub,
+  .topbar .brand-sub,
   .topbar-meta {
     display: none;
   }
