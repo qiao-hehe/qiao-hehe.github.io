@@ -10,6 +10,9 @@
     SPECIALTY_META,
     renderElementIcon,
     renderSpecialtyIcon,
+    renderRankBadge,
+    renderFactionLogo,
+    renderSkillIcon,
     renderAgentPortrait,
     renderWEngineIcon,
     renderDiscIcon,
@@ -21,20 +24,25 @@
   const { animateNumber, init: initEffects } = window.ZzzEffects;
 
   const TREASURE_STORAGE_KEY = 'qiaohehe_zzz_treasure_progress_v1';
+  const BOX_STORAGE_KEY = 'qiaohehe_zzz_my_box_v1';
 
   const state = {
     agents: [],
     agentMap: new Map(),
     wengines: [],
     discs: [],
+    bangboos: [],
     endgame: null,
     treasure: null,
+    community: null,
+    ownedAgents: new Set(),
     activeView: 'agents',
     filters: {
       element: 'all',
       specialty: 'all',
       rank: 'all',
       faction: 'all',
+      box: 'all',
       keyword: ''
     },
     wengineFilters: {
@@ -43,11 +51,17 @@
       keyword: ''
     },
     discKeyword: '',
+    bangbooFilters: {
+      rank: 'all',
+      keyword: ''
+    },
     selectedAgentId: null,
     endgameMode: 'deadly',
+    endgameBoxOnly: false,
     treasureZoneId: '',
     treasureActiveIds: new Set(),
     treasureChecked: {},
+    treasureAnimateRoute: false,
     uncollectedOnly: false
   };
 
@@ -89,6 +103,55 @@
   }
 
   /**
+   * 读取本地「我的 Box」已拥有代理人列表
+   */
+  function loadMyBox() {
+    try {
+      const raw = localStorage.getItem(BOX_STORAGE_KEY);
+      if (raw) {
+        const parsed = JSON.parse(raw);
+        const list = Array.isArray(parsed) ? parsed : Array.isArray(parsed.ownedAgents) ? parsed.ownedAgents : [];
+        state.ownedAgents = new Set(list);
+      }
+    } catch {
+      state.ownedAgents = new Set();
+    }
+  }
+
+  /**
+   * 持久化「我的 Box」到本地 localStorage
+   */
+  function saveMyBox() {
+    try {
+      localStorage.setItem(
+        BOX_STORAGE_KEY,
+        JSON.stringify({ ownedAgents: Array.from(state.ownedAgents), updatedAt: new Date().toISOString() })
+      );
+    } catch {
+      // 忽略无痕模式存储限制
+    }
+  }
+
+  /**
+   * 切换指定代理人的「已拥有」状态并联动刷新统计与危局视图
+   * @param {string} agentId 代理人 ID
+   */
+  function toggleOwnedAgent(agentId) {
+    if (state.ownedAgents.has(agentId)) {
+      state.ownedAgents.delete(agentId);
+    } else {
+      state.ownedAgents.add(agentId);
+    }
+    saveMyBox();
+    renderRosterSummary();
+    renderAgentGrid();
+    if (state.selectedAgentId === agentId) {
+      selectAgent(agentId, false);
+    }
+    renderEndgame();
+  }
+
+  /**
    * 切换主视图标签
    * @param {string} viewName 视图 ID 后缀
    */
@@ -111,11 +174,11 @@
     box.innerHTML = '';
 
     const sCount = state.agents.filter((a) => a.rank === 'S').length;
-    const elemCount = new Set(state.agents.map((a) => a.element)).size;
+    const ownedCount = state.agents.filter((a) => state.ownedAgents.has(a.id)).length;
     const items = [
-      { val: state.agents.length, label: '已收录角色' },
+      { val: state.agents.length, label: '全收录角色' },
       { val: sCount, label: 'S 级代理人' },
-      { val: elemCount, label: '覆盖属性数' }
+      { val: ownedCount, label: '我的 Box 已拥有' }
     ];
 
     for (const item of items) {
@@ -183,6 +246,55 @@
       });
     });
 
+    document.querySelectorAll('#filter-box .filter-chip').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        state.filters.box = btn.dataset.value;
+        document.querySelectorAll('#filter-box .filter-chip').forEach((c) => c.classList.remove('active'));
+        btn.classList.add('active');
+        renderAgentGrid();
+      });
+    });
+
+    const btnExportBox = document.getElementById('btn-export-box');
+    const btnImportBox = document.getElementById('btn-import-box');
+    const inputImportBox = document.getElementById('input-import-box');
+    if (btnExportBox) {
+      btnExportBox.addEventListener('click', () => {
+        const payload = JSON.stringify(
+          { ownedAgents: Array.from(state.ownedAgents), exportedAt: new Date().toISOString() },
+          null,
+          2
+        );
+        const blob = new Blob([payload], { type: 'application/json' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = 'zzz-my-box-backup.json';
+        a.click();
+        URL.revokeObjectURL(url);
+      });
+    }
+    if (btnImportBox && inputImportBox) {
+      btnImportBox.addEventListener('click', () => inputImportBox.click());
+      inputImportBox.addEventListener('change', async () => {
+        const file = inputImportBox.files && inputImportBox.files[0];
+        if (!file) return;
+        try {
+          const parsed = JSON.parse(await file.text());
+          const list = Array.isArray(parsed) ? parsed : Array.isArray(parsed.ownedAgents) ? parsed.ownedAgents : [];
+          state.ownedAgents = new Set(list.filter((id) => state.agentMap.has(id)));
+          saveMyBox();
+          renderRosterSummary();
+          renderAgentGrid();
+          renderEndgame();
+        } catch {
+          alert('导入失败：请确认选择的是正确的 Box JSON 备份文件喵~');
+        } finally {
+          inputImportBox.value = '';
+        }
+      });
+    }
+
     const factionSelect = document.getElementById('filter-faction');
     if (factionSelect) {
       const factions = Array.from(new Set(state.agents.map((a) => a.faction).filter(Boolean)));
@@ -206,10 +318,10 @@
     });
 
     document.getElementById('btn-reset-filters').addEventListener('click', () => {
-      state.filters = { element: 'all', specialty: 'all', rank: 'all', faction: 'all', keyword: '' };
+      state.filters = { element: 'all', specialty: 'all', rank: 'all', faction: 'all', box: 'all', keyword: '' };
       searchInput.value = '';
       if (factionSelect) factionSelect.value = 'all';
-      document.querySelectorAll('.filter-panel .filter-chip').forEach((c) => {
+      document.querySelectorAll('#view-agents .filter-panel .filter-chip').forEach((c) => {
         c.classList.toggle('active', c.dataset.value === 'all');
       });
       renderAgentGrid();
@@ -228,6 +340,8 @@
       if (state.filters.specialty !== 'all' && agent.specialty !== state.filters.specialty) return false;
       if (state.filters.rank !== 'all' && agent.rank !== state.filters.rank) return false;
       if (state.filters.faction !== 'all' && agent.faction !== state.filters.faction) return false;
+      if (state.filters.box === 'owned' && !state.ownedAgents.has(agent.id)) return false;
+      if (state.filters.box === 'unowned' && state.ownedAgents.has(agent.id)) return false;
       if (state.filters.keyword) {
         const kw = state.filters.keyword;
         const haystack = [agent.name, agent.faction, ...(agent.aliases || [])].join(' ').toLowerCase();
@@ -244,28 +358,51 @@
     }
 
     for (const agent of matched) {
-      const card = el('div', `agent-card${state.selectedAgentId === agent.id ? ' selected' : ''}`);
+      const isOwned = state.ownedAgents.has(agent.id);
+      const card = el(
+        'div',
+        `agent-card${state.selectedAgentId === agent.id ? ' selected' : ''}${isOwned ? ' owned' : ''}`
+      );
       card.style.setProperty('--card-accent', agent.accentColor || '#e9ff2a');
 
       const visual = el('div', 'agent-card-visual');
       visual.innerHTML = renderAgentPortrait(agent);
 
       const topBadges = el('div', 'agent-badges-top');
-      topBadges.appendChild(el('span', `rank-tag rank-${agent.rank}`, `${agent.rank}`));
+      const rankWrap = el('span', 'rank-badge-wrap');
+      rankWrap.innerHTML = renderRankBadge(agent.rank, 18);
+      topBadges.appendChild(rankWrap);
 
+      const rightCluster = el('div', 'card-top-right');
       const attrBadge = el('span', 'mini-icon-pill');
       attrBadge.innerHTML = `${renderElementIcon(agent.element, 13)}${renderSpecialtyIcon(agent.specialty, 13)}`;
-      topBadges.appendChild(attrBadge);
+      const ownBtn = el('button', `box-star-btn${isOwned ? ' active' : ''}`, isOwned ? '★' : '☆');
+      ownBtn.type = 'button';
+      ownBtn.title = isOwned ? '已加入我的 Box（点击取消）' : '标记为已拥有（加入我的 Box）';
+      ownBtn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        toggleOwnedAgent(agent.id);
+      });
+      rightCluster.append(attrBadge, ownBtn);
+      topBadges.appendChild(rightCluster);
       visual.appendChild(topBadges);
 
-      const nameEl = el('div', 'agent-card-name', agent.name);
+      const nameRow = el('div', 'agent-card-name-row');
+      nameRow.appendChild(el('div', 'agent-card-name', agent.name));
+      const factionLogoHtml = renderFactionLogo(agent.faction, 18);
+      if (factionLogoHtml) {
+        const logoWrap = el('span', 'card-faction-logo');
+        logoWrap.innerHTML = factionLogoHtml;
+        nameRow.appendChild(logoWrap);
+      }
+
       const metaEl = el('div', 'agent-card-meta');
       metaEl.append(
         el('span', '', SPECIALTY_META[agent.specialty]?.label || agent.specialty),
         el('span', '', agent.faction)
       );
 
-      card.append(visual, nameEl, metaEl);
+      card.append(visual, nameRow, metaEl);
       card.addEventListener('click', () => selectAgent(agent.id, true));
       grid.appendChild(card);
     }
@@ -299,17 +436,37 @@
     portraitWrap.innerHTML = renderAgentPortrait(agent, true);
     portraitBox.appendChild(portraitWrap);
     portraitBox.appendChild(el('strong', '', agent.name));
-    portraitBox.appendChild(el('span', 'brand-sub', agent.faction));
+
+    const factionRow = el('div', 'detail-faction-row');
+    const detailFactionLogo = renderFactionLogo(agent.faction, 22);
+    if (detailFactionLogo) {
+      const fWrap = el('span', '');
+      fWrap.innerHTML = detailFactionLogo;
+      factionRow.appendChild(fWrap);
+    }
+    factionRow.appendChild(el('span', 'brand-sub', agent.faction));
+    portraitBox.appendChild(factionRow);
+
+    const isOwned = state.ownedAgents.has(agent.id);
+    const detailOwnBtn = el(
+      'button',
+      `btn-box-toggle interactive-bounce${isOwned ? ' owned' : ''}`,
+      isOwned ? '★ 已在我的 Box 中' : '☆ 加入我的 Box'
+    );
+    detailOwnBtn.type = 'button';
+    detailOwnBtn.addEventListener('click', () => toggleOwnedAgent(agent.id));
+    portraitBox.appendChild(detailOwnBtn);
 
     const headerRight = el('div', '');
     const titleRow = el('div', 'detail-title-row');
     titleRow.appendChild(el('h3', '', `${agent.name} · 档案与配装`));
-    const rankTag = el('span', `rank-tag rank-${agent.rank}`, `${agent.rank} 级`);
+    const rankChip = el('span', 'rank-badge-wrap');
+    rankChip.innerHTML = renderRankBadge(agent.rank, 22);
     const elChip = el('span', 'tag-chip');
     elChip.innerHTML = `${renderElementIcon(agent.element, 14)} ${elMeta.label || ''}`;
     const spChip = el('span', 'tag-chip');
-    spChip.innerHTML = `${renderSpecialtyIcon(agent.specialty, 14)} ${spMeta.label || ''}`;
-    titleRow.append(rankTag, elChip, spChip);
+    spChip.innerHTML = `${renderSpecialtyIcon(agent.specialty, 15)} ${spMeta.label || ''}`;
+    titleRow.append(rankChip, elChip, spChip);
 
     const summary = el('p', 'detail-summary', agent.summary);
 
@@ -340,7 +497,16 @@
 
     const skillBar = el('div', 'skill-priority-bar');
     skillBar.appendChild(el('strong', '', '技能加点顺序：'));
-    skillBar.appendChild(el('span', '', (agent.skillPriority || []).join(' > ')));
+    const skillChips = el('div', 'skill-chain-row');
+    (agent.skillPriority || []).forEach((sk, idx) => {
+      const chip = el('span', 'skill-icon-chip');
+      chip.innerHTML = `${renderSkillIcon(sk, 18)}<span>${sk}</span>`;
+      skillChips.appendChild(chip);
+      if (idx < agent.skillPriority.length - 1) {
+        skillChips.appendChild(el('span', 'skill-arrow', '›'));
+      }
+    });
+    skillBar.appendChild(skillChips);
 
     headerRight.append(titleRow, summary, statsGrid, skillBar);
     header.append(portraitBox, headerRight);
@@ -567,13 +733,30 @@
       }
       card.appendChild(ul);
 
-      // 推荐阵容（点击头像跳转代理人详情）
+      // 推荐阵容（联动我的 Box 显示拥有进度与一键跳转）
+      let renderedTeamCount = 0;
       for (const t of boss.teams || []) {
-        const teamRow = el('div', 'team-avatars');
+        const members = t.members || [];
+        const ownedCount = members.filter((id) => state.ownedAgents.has(id)).length;
+        const isComplete = members.length > 0 && ownedCount === members.length;
+        if (state.endgameBoxOnly && !isComplete) continue;
+        renderedTeamCount += 1;
+
+        const teamRow = el('div', `team-avatars${isComplete ? ' squad-ready' : ''}`);
         teamRow.appendChild(el('span', 'tier-pill', t.label));
-        for (const memberId of t.members || []) {
+
+        if (state.ownedAgents.size > 0) {
+          const matchBadge = el(
+            'span',
+            `box-match-badge${isComplete ? ' ready' : ''}`,
+            isComplete ? '✅ Box 齐活' : `已拥 ${ownedCount}/${members.length}`
+          );
+          teamRow.appendChild(matchBadge);
+        }
+
+        for (const memberId of members) {
           const member = state.agentMap.get(memberId);
-          const pill = el('button', 'member-pill');
+          const pill = el('button', `member-pill${state.ownedAgents.has(memberId) ? ' owned-pill' : ''}`);
           pill.type = 'button';
           if (member) {
             const avatarHtml = member.avatarUrl
@@ -594,8 +777,120 @@
         card.appendChild(teamRow);
       }
 
+      if (state.endgameBoxOnly && renderedTeamCount === 0) {
+        const hint = el(
+          'div',
+          'brand-sub',
+          state.ownedAgents.size === 0
+            ? '你还没有在「代理人」页勾选已拥有的角色喵~ 先去点亮几颗星标就能自动配队啦！'
+            : '当前 Box 暂未完全凑齐该 Boss 的整队，可取消勾选查看差 1 人的替代方案。'
+        );
+        hint.style.marginTop = '8px';
+        card.appendChild(hint);
+      }
+
       bossesEl.appendChild(card);
     }
+  }
+
+  /**
+   * 为 3.4 危局强袭战三间自动求解互不抢队友的 Box 分配方案
+   */
+  function solveSmartSquads() {
+    const panel = document.getElementById('smart-squad-panel');
+    if (!panel || !state.endgame?.deadlyAssault?.bosses) return;
+
+    panel.classList.remove('hidden');
+    panel.innerHTML = '';
+
+    const bosses = state.endgame.deadlyAssault.bosses.slice(0, 3);
+    const hasBox = state.ownedAgents.size > 0;
+
+    // 回溯搜索三间无冲突最优分配（优先全员拥有，其次最大化总拥有人数）
+    let bestPlan = null;
+    let bestScore = -1;
+
+    function dfs(idx, usedSet, chosen, score) {
+      if (idx === bosses.length) {
+        if (score > bestScore) {
+          bestScore = score;
+          bestPlan = chosen.slice();
+        }
+        return;
+      }
+      const teams = bosses[idx].teams || [];
+      let tried = false;
+      for (const team of teams) {
+        const members = team.members || [];
+        if (members.some((m) => usedSet.has(m))) continue;
+        tried = true;
+        const ownedCnt = hasBox ? members.filter((m) => state.ownedAgents.has(m)).length : members.length;
+        const bonus = ownedCnt === members.length ? 10 : ownedCnt * 2;
+        members.forEach((m) => usedSet.add(m));
+        chosen.push({ boss: bosses[idx], team, ownedCnt });
+        dfs(idx + 1, usedSet, chosen, score + bonus);
+        chosen.pop();
+        members.forEach((m) => usedSet.delete(m));
+      }
+      if (!tried) {
+        chosen.push({ boss: bosses[idx], team: null, ownedCnt: 0 });
+        dfs(idx + 1, usedSet, chosen, score);
+        chosen.pop();
+      }
+    }
+
+    dfs(0, new Set(), [], 0);
+
+    const head = el('div', 'panel-head');
+    head.appendChild(
+      el(
+        'h4',
+        '',
+        hasBox
+          ? `⚡ 危局三间无冲突智能排阵（基于你已标记的 ${state.ownedAgents.size} 位角色）`
+          : '⚡ 危局三间无冲突推荐示范（未标记 Box 时展示全局无抢人方案）'
+      )
+    );
+    const closeBtn = el('button', 'btn-outline', '收起');
+    closeBtn.type = 'button';
+    closeBtn.addEventListener('click', () => panel.classList.add('hidden'));
+    head.appendChild(closeBtn);
+    panel.appendChild(head);
+
+    if (!hasBox) {
+      const tip = el(
+        'p',
+        'brand-sub',
+        '提示：去「代理人」图鉴点亮卡片右上角 ☆ 星标加入你的 Box，这里就会严格优先排你真实拥有的三支队伍喵！'
+      );
+      tip.style.marginBottom = '10px';
+      panel.appendChild(tip);
+    }
+
+    const planGrid = el('div', 'smart-plan-grid');
+    for (const slot of bestPlan || []) {
+      const box = el('div', 'smart-plan-item');
+      box.appendChild(el('div', 'eyebrow', `${slot.boss.stage} · ${slot.boss.name}`));
+      if (slot.team) {
+        const row = el('div', 'team-avatars');
+        row.style.marginTop = '8px';
+        row.appendChild(el('span', 'tier-pill', slot.team.label));
+        if (hasBox) {
+          const ready = slot.ownedCnt === slot.team.members.length;
+          row.appendChild(
+            el('span', `box-match-badge${ready ? ' ready' : ''}`, ready ? '✅ 齐活' : `已拥 ${slot.ownedCnt}/${slot.team.members.length}`)
+          );
+        }
+        for (const mid of slot.team.members) {
+          row.appendChild(createAgentJumpPill(mid));
+        }
+        box.appendChild(row);
+      } else {
+        box.appendChild(el('div', 'brand-sub', '该间暂未找到完全无队友冲突的预设队，建议手动微调辅助位。'));
+      }
+      planGrid.appendChild(box);
+    }
+    panel.appendChild(planGrid);
   }
 
   /**
@@ -719,15 +1014,17 @@
       const card = el('div', 'catalog-card wengine-card tilt-card');
       const head = el('div', 'catalog-head');
       const iconBox = el('div', 'catalog-icon-lg');
-      iconBox.innerHTML = `<img src="${w.iconUrl}" alt="${w.name}" loading="lazy" />`;
+      iconBox.innerHTML = w.iconUrl
+        ? `<img src="${w.iconUrl}" alt="${w.name}" loading="lazy" />`
+        : renderWEngineIcon(w.accentColor || '#e9ff2a', '');
 
       const titleWrap = el('div', 'catalog-title-wrap');
       const nameRow = el('div', 'catalog-name-row');
-      nameRow.append(
-        el('span', `rank-tag rank-${w.rarity}`, `${w.rarity}`),
-        el('strong', '', w.name)
-      );
-      const subRow = el('div', 'brand-sub', `${SPECIALTY_META[w.specialty]?.label || w.specialty} · ${w.enName}`);
+      const rankWrap = el('span', 'rank-badge-wrap');
+      rankWrap.innerHTML = renderRankBadge(w.rarity, 18);
+      nameRow.append(rankWrap, el('strong', '', w.name));
+      const subRow = el('div', 'brand-sub catalog-sub-inline');
+      subRow.innerHTML = `${renderSpecialtyIcon(w.specialty, 13)} <span>${SPECIALTY_META[w.specialty]?.label || w.specialty} · ${w.enName}</span>`;
       titleWrap.append(nameRow, subRow);
       head.append(iconBox, titleWrap);
 
@@ -798,7 +1095,9 @@
       const card = el('div', 'catalog-card disc-card tilt-card');
       const head = el('div', 'catalog-head');
       const iconBox = el('div', 'catalog-icon-lg');
-      iconBox.innerHTML = `<img src="${d.iconUrl}" alt="${d.name}" loading="lazy" />`;
+      iconBox.innerHTML = d.iconUrl
+        ? `<img src="${d.iconUrl}" alt="${d.name}" loading="lazy" />`
+        : renderDiscIcon(d.accentColor || '#2de2e6', '');
 
       const titleWrap = el('div', 'catalog-title-wrap');
       const nameRow = el('div', 'catalog-name-row');
@@ -826,8 +1125,104 @@
   }
 
   /**
-   * 启动危局与防卫战倒计时刷新器
+   * 初始化邦布图鉴统计与筛选事件
    */
+  function initBangbooControls() {
+    const summaryBox = document.getElementById('bangboo-summary');
+    if (summaryBox) {
+      summaryBox.innerHTML = '';
+      const sCnt = state.bangboos.filter((b) => b.rank === 'S').length;
+      const aCnt = state.bangboos.filter((b) => b.rank === 'A').length;
+      for (const item of [
+        { val: state.bangboos.length, label: '收录邦布' },
+        { val: sCnt, label: 'S 级邦布' },
+        { val: aCnt, label: 'A 级邦布' }
+      ]) {
+        const pill = el('div', 'stat-pill');
+        const strong = el('strong', '', '0');
+        pill.append(strong, el('span', '', item.label));
+        summaryBox.appendChild(pill);
+        animateNumber(strong, item.val);
+      }
+    }
+
+    document.querySelectorAll('#filter-bangboo-rank .filter-chip').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        state.bangbooFilters.rank = btn.dataset.value;
+        document.querySelectorAll('#filter-bangboo-rank .filter-chip').forEach((c) => c.classList.remove('active'));
+        btn.classList.add('active');
+        renderBangbooGrid();
+      });
+    });
+
+    const searchInput = document.getElementById('bangboo-search');
+    if (searchInput) {
+      searchInput.addEventListener('input', () => {
+        state.bangbooFilters.keyword = searchInput.value.trim().toLowerCase();
+        renderBangbooGrid();
+      });
+    }
+  }
+
+  /**
+   * 渲染邦布图鉴网格卡片
+   */
+  function renderBangbooGrid() {
+    const grid = document.getElementById('bangboo-grid');
+    if (!grid) return;
+    grid.innerHTML = '';
+
+    const matched = state.bangboos.filter((b) => {
+      if (state.bangbooFilters.rank !== 'all' && b.rank !== state.bangbooFilters.rank) return false;
+      if (state.bangbooFilters.keyword) {
+        const hay = `${b.name} ${b.enName} ${b.category} ${b.trigger} ${b.activeSkill} ${b.extraAbility}`.toLowerCase();
+        if (!hay.includes(state.bangbooFilters.keyword)) return false;
+      }
+      return true;
+    });
+
+    if (matched.length === 0) {
+      grid.appendChild(el('div', 'sub-card', '没有找到匹配的邦布喵~'));
+      return;
+    }
+
+    for (const b of matched) {
+      const card = el('div', 'catalog-card bangboo-card tilt-card');
+      const head = el('div', 'catalog-head');
+
+      const iconBox = el('div', 'catalog-icon-lg bangboo-icon-box');
+      iconBox.style.setProperty('--item-accent', b.accent || '#e9ff2a');
+      iconBox.innerHTML = renderBangbooIcon(b.accent || '#e9ff2a').replace('width="22" height="22"', 'width="42" height="42"');
+
+      const titleWrap = el('div', 'catalog-title-wrap');
+      const nameRow = el('div', 'catalog-name-row');
+      const rankWrap = el('span', 'rank-badge-wrap');
+      rankWrap.innerHTML = renderRankBadge(b.rank, 18);
+      nameRow.append(rankWrap, el('strong', '', b.name));
+      titleWrap.append(nameRow, el('div', 'brand-sub', `${b.category} · ${b.enName}`));
+      head.append(iconBox, titleWrap);
+
+      const triggerChip = el('div', 'stat-chip accent', `触发条件：${b.trigger}`);
+      const skillBox = el('div', 'disc-effect-box');
+      skillBox.append(
+        el('div', '', `⚡ 主动技：${b.activeSkill}`),
+        el('div', 'brand-sub', `✨ 额外能力：${b.extraAbility}`)
+      );
+
+      card.append(head, triggerChip, skillBox);
+
+      if (b.recommendedFor && b.recommendedFor.length > 0) {
+        const recRow = el('div', 'catalog-rec-row');
+        recRow.appendChild(el('span', 'brand-sub', '推荐搭档：'));
+        for (const aid of b.recommendedFor.slice(0, 5)) {
+          recRow.appendChild(createAgentJumpPill(aid));
+        }
+        card.appendChild(recRow);
+      }
+
+      grid.appendChild(card);
+    }
+  }
   function startEndgameCountdown() {
     const targetEl = document.getElementById('endgame-countdown');
     if (!targetEl || !state.endgame?.cycleEndIso) return;
@@ -911,11 +1306,12 @@
     state.treasureZoneId = zone.id;
     document.getElementById('map-zone-title').textContent = `${zone.name} · 点位路线图`;
 
-    // 1. 交互式 SVG 地图
+    // 1. 交互式 SVG 地图（支持动态路线光点演示）
     const canvas = document.getElementById('interactive-map-canvas');
     canvas.innerHTML = renderTreasureMapSvg(zone, {
       activeIds: state.treasureActiveIds,
-      checkedMap: state.treasureChecked
+      checkedMap: state.treasureChecked,
+      animateRoute: state.treasureAnimateRoute
     });
     canvas.querySelectorAll('.map-node').forEach((node) => {
       node.addEventListener('click', () => {
@@ -1026,6 +1422,56 @@
       saveTreasureProgress();
       renderTreasureZone();
     });
+
+    const btnAnimateRoute = document.getElementById('btn-animate-route');
+    if (btnAnimateRoute) {
+      btnAnimateRoute.addEventListener('click', () => {
+        state.treasureAnimateRoute = !state.treasureAnimateRoute;
+        btnAnimateRoute.classList.toggle('active-route', state.treasureAnimateRoute);
+        btnAnimateRoute.textContent = state.treasureAnimateRoute ? '⏸ 暂停路线动线' : '▶ 播放跑图路线动画';
+        renderTreasureZone();
+      });
+    }
+
+    renderValuableLootTable();
+  }
+
+  /**
+   * 渲染摸金高价值藏品与安全箱优先塞入表
+   */
+  function renderValuableLootTable() {
+    const wrap = document.getElementById('treasure-valuable-table');
+    if (!wrap || !state.treasure?.valuableLoots) return;
+    wrap.innerHTML = '';
+
+    const table = document.createElement('table');
+    table.className = 'valuable-table';
+    table.innerHTML = `
+      <thead>
+        <tr>
+          <th>品质</th>
+          <th>高价值藏品 / 道具</th>
+          <th>安全箱优先级</th>
+          <th>来源与收益</th>
+          <th>跑刀实战提示</th>
+        </tr>
+      </thead>
+      <tbody></tbody>
+    `;
+    const tbody = table.querySelector('tbody');
+    for (const item of state.treasure.valuableLoots) {
+      const tr = document.createElement('tr');
+      const tdTier = el('td', '');
+      tdTier.appendChild(el('span', `tier-pill loot-tier-${item.tier.toLowerCase().replace('+', 'plus')}`, item.tier));
+      const tdName = el('td', '', item.name);
+      tdName.style.fontWeight = '700';
+      const tdPrio = el('td', '', item.safeboxPriority);
+      const tdSrc = el('td', '', `${item.source}（${item.estValue}）`);
+      const tdTip = el('td', 'brand-sub', item.tip);
+      tr.append(tdTier, tdName, tdPrio, tdSrc, tdTip);
+      tbody.appendChild(tr);
+    }
+    wrap.appendChild(table);
   }
 
   /**
@@ -1057,14 +1503,54 @@
       const neededForGuarantee = isGuaranteed ? 90 : 180;
       const gap = Math.max(0, neededForGuarantee - effectivePulls);
 
+      // 计算获取至少 1 只当期限定 S 级代理人的真实概率（基于 73 抽软保底 + 小保底 50% 机制）
+      const calcSProbSinglePity = (pullIndex) => {
+        if (pullIndex >= 90) return 1;
+        if (pullIndex <= 73) return 0.006;
+        return Math.min(1, 0.006 + (pullIndex - 73) * 0.06);
+      };
+      const estimateUpRate = (budgetPulls, startPity, guaranteed) => {
+        if (budgetPulls <= 0) return 0;
+        // 离散状态转移：dp[pity][g] 表示已垫 pity 抽、当前是否大保底(g=0/1) 的未出 UP 概率分布
+        let dp = Array.from({ length: 90 }, () => [0, 0]);
+        dp[Math.min(89, startPity)][guaranteed ? 1 : 0] = 1;
+        let winProb = 0;
+
+        for (let step = 0; step < Math.min(budgetPulls, 200); step += 1) {
+          const next = Array.from({ length: 90 }, () => [0, 0]);
+          for (let p = 0; p < 90; p += 1) {
+            for (let g = 0; g <= 1; g += 1) {
+              const prob = dp[p][g];
+              if (prob === 0) continue;
+              const sRate = calcSProbSinglePity(p + 1);
+              // 出 S
+              if (g === 1) {
+                winProb += prob * sRate;
+              } else {
+                winProb += prob * sRate * 0.5;
+                next[0][1] += prob * sRate * 0.5;
+              }
+              // 未出 S
+              if (p + 1 < 90) {
+                next[p + 1][g] += prob * (1 - sRate);
+              }
+            }
+          }
+          dp = next;
+        }
+        return Math.min(100, Math.round(winProb * 1000) / 10);
+      };
+
+      const upChance = estimateUpRate(totalPulls, pity, isGuaranteed);
+
       resultCard.innerHTML = '';
-      resultCard.appendChild(el('div', 'eyebrow', 'SIGNAL ESTIMATE · 攒抽估算结果'));
-      resultCard.appendChild(el('div', 'calc-big-num', `${totalPulls} 抽`));
+      resultCard.appendChild(el('div', 'eyebrow', 'SIGNAL ESTIMATE · 攒抽与出货率测算'));
+      resultCard.appendChild(el('div', 'calc-big-num', `${totalPulls} 抽 · ${upChance}% 拿下 UP`));
       resultCard.appendChild(
         el(
           'p',
           'brand-sub',
-          `含已有加密母带 ${tapes} 抽 + 预计总菲林 ${totalPoly}（约合 ${gainedTapes} 抽），计入已垫 ${pity} 抽等效 ${effectivePulls} 抽。`
+          `含已有加密母带 ${tapes} 抽 + 预计总菲林 ${totalPoly}（约合 ${gainedTapes} 抽），计入已垫 ${pity} 抽等效 ${effectivePulls} 抽（按 73 抽软保底模型估算）。`
         )
       );
 
@@ -1075,9 +1561,9 @@
           ? '稳稳拿下！大保底必出当期 UP 代理人~ 🎉'
           : '预算拉满！即使小保底歪了也够直接拿下大保底！🎉';
       } else if (effectivePulls >= 90 && !isGuaranteed) {
-        verdict.textContent = `够拼一次小保底了！距离 180 抽必出大保底还差约 ${gap} 抽（活动与补偿还能补不少）~`;
+        verdict.textContent = `出货概率约 ${upChance}%！已够拼小保底，距离 180 抽必出大保底还差约 ${gap} 抽~`;
       } else {
-        verdict.textContent = `距离稳拿目标还差约 ${gap} 抽，可以加上版本活动与新地图奖励一起算~`;
+        verdict.textContent = `当前预算拿下当期 UP 概率约 ${upChance}%，距离必出大保底还差约 ${gap} 抽，活动与新图奖励还能再补一截~`;
       }
       resultCard.appendChild(verdict);
     };
@@ -1093,6 +1579,7 @@
   async function bootstrap() {
     initEffects();
     loadTreasureProgress();
+    loadMyBox();
 
     document.querySelectorAll('.nav-pill').forEach((btn) => {
       btn.addEventListener('click', () => switchView(btn.dataset.view));
@@ -1107,13 +1594,28 @@
       });
     });
 
+    const toggleBoxOnly = document.getElementById('toggle-endgame-box-only');
+    if (toggleBoxOnly) {
+      toggleBoxOnly.addEventListener('change', () => {
+        state.endgameBoxOnly = toggleBoxOnly.checked;
+        renderEndgame();
+      });
+    }
+
+    const btnSmartSquad = document.getElementById('btn-smart-squad');
+    if (btnSmartSquad) {
+      btnSmartSquad.addEventListener('click', solveSmartSquads);
+    }
+
     try {
-      const [agentsRes, wenginesRes, discsRes, endgameRes, treasureRes] = await Promise.all([
-        fetch('data/agents.json?v=3.4.7'),
-        fetch('data/wengines.json?v=3.4.7'),
-        fetch('data/discs.json?v=3.4.7'),
-        fetch('data/endgame.json?v=3.4.7'),
-        fetch('data/treasure.json?v=3.4.7')
+      const [agentsRes, wenginesRes, discsRes, bangboosRes, endgameRes, treasureRes, communityRes] = await Promise.all([
+        fetch('data/agents.json?v=3.5.0'),
+        fetch('data/wengines.json?v=3.5.0'),
+        fetch('data/discs.json?v=3.5.0'),
+        fetch('data/bangboos.json?v=3.5.0'),
+        fetch('data/endgame.json?v=3.5.0'),
+        fetch('data/treasure.json?v=3.5.0'),
+        fetch('data/community.json?v=3.5.0')
       ]);
 
       const agentsJson = await agentsRes.json();
@@ -1123,8 +1625,11 @@
       state.wengines = Array.isArray(wenginesJson.wengines) ? wenginesJson.wengines : [];
       const discsJson = await discsRes.json();
       state.discs = Array.isArray(discsJson.discs) ? discsJson.discs : [];
+      const bangboosJson = await bangboosRes.json();
+      state.bangboos = Array.isArray(bangboosJson.bangboos) ? bangboosJson.bangboos : [];
       state.endgame = await endgameRes.json();
       state.treasure = await treasureRes.json();
+      state.community = await communityRes.json();
 
       renderRosterSummary();
       buildFilterChips();
@@ -1137,6 +1642,8 @@
       renderWengineGrid();
       initDiscControls();
       renderDiscGrid();
+      initBangbooControls();
+      renderBangbooGrid();
 
       renderEndgame();
       startEndgameCountdown();
@@ -1144,6 +1651,16 @@
       initTreasureControls();
       renderTreasureZone();
       initPolyCalculator();
+
+      if (window.ZzzTools && typeof window.ZzzTools.init === 'function') {
+        window.ZzzTools.init({
+          agents: state.agents,
+          community: state.community
+        });
+      }
+      if (window.ZzzCommunity && typeof window.ZzzCommunity.init === 'function') {
+        window.ZzzCommunity.init(state.community);
+      }
     } catch (err) {
       console.error('加载攻略数据失败:', err);
     }

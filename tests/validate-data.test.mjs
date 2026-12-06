@@ -36,12 +36,16 @@ test('agents.json 结构完整、65位全代理人覆盖且所有本地角色/�
 
     assert.ok(Array.isArray(agent.weapons) && agent.weapons.length > 0);
     for (const w of agent.weapons) {
-      assertLocalAssetExists(w.iconUrl, `${agent.name} weapon ${w.name}`);
+      if (!w.allowCustomSvg) {
+        assertLocalAssetExists(w.iconUrl, `${agent.name} weapon ${w.name}`);
+      }
     }
 
     assert.ok(agent.discs && Array.isArray(agent.discs.sets) && agent.discs.sets.length > 0);
     for (const d of agent.discs.sets) {
-      assertLocalAssetExists(d.iconUrl, `${agent.name} disc ${d.name}`);
+      if (!d.allowCustomSvg) {
+        assertLocalAssetExists(d.iconUrl, `${agent.name} disc ${d.name}`);
+      }
       if (d.subIconUrl) {
         assertLocalAssetExists(d.subIconUrl, `${agent.name} subDisc ${d.name}`);
       }
@@ -101,25 +105,74 @@ test('treasure.json 摸金钥匙与藏品双向 ID 关联一致', () => {
   }
 });
 
-test('wengines.json (103枚) 与 discs.json (30套) 图片均真实存在且推荐角色引用有效', () => {
+test('wengines.json (106枚) 与 discs.json (32套) 含 3.4 新装备且本地图片与引用有效', () => {
   const agentIds = new Set(readJson('data/agents.json').agents.map((a) => a.id));
   const wData = readJson('data/wengines.json');
   const dData = readJson('data/discs.json');
 
-  assert.equal(wData.wengines.length, 103);
-  assert.equal(dData.discs.length, 30);
+  assert.equal(wData.wengines.length, 106);
+  assert.equal(dData.discs.length, 32);
 
   for (const w of wData.wengines) {
-    assertLocalAssetExists(w.iconUrl, `wengine ${w.name}`);
+    if (!w.allowCustomSvg) {
+      assertLocalAssetExists(w.iconUrl, `wengine ${w.name}`);
+    }
     for (const aid of w.recommendedFor || []) {
       assert.ok(agentIds.has(aid), `音擎 ${w.name} 引用无效代理人 ID: ${aid}`);
     }
   }
 
   for (const d of dData.discs) {
-    assertLocalAssetExists(d.iconUrl, `disc ${d.name}`);
+    if (!d.allowCustomSvg) {
+      assertLocalAssetExists(d.iconUrl, `disc ${d.name}`);
+    }
     for (const aid of d.recommendedFor || []) {
       assert.ok(agentIds.has(aid), `驱动盘 ${d.name} 引用无效代理人 ID: ${aid}`);
     }
+  }
+});
+
+test('bangboos.json (22只) 结构完整且推荐代理人引用合法', () => {
+  const agentIds = new Set(readJson('data/agents.json').agents.map((a) => a.id));
+  const bData = readJson('data/bangboos.json');
+  assert.equal(bData.bangboos.length, 22);
+
+  for (const b of bData.bangboos) {
+    assert.ok(b.id && b.name && b.rank && b.trigger && b.activeSkill);
+    for (const aid of b.recommendedFor || []) {
+      assert.ok(agentIds.has(aid), `邦布 ${b.name} 引用无效代理人 ID: ${aid}`);
+    }
+  }
+});
+
+test('community.json、高价值摸金表及官方 UI 徽章资源均完整存在', () => {
+  const community = readJson('data/community.json');
+  assert.ok(community.schedule && Array.isArray(community.schedule.banners) && community.schedule.banners.length >= 3);
+  assert.ok(Array.isArray(community.redeemCodes) && community.redeemCodes.length >= 4);
+  assert.ok(Array.isArray(community.portals) && community.portals.length >= 2);
+  for (const grp of community.portals) {
+    for (const item of grp.items || []) {
+      assert.ok(/^https:\/\//.test(item.url), `社区传送门 URL 不合规: ${item.url}`);
+    }
+  }
+  assert.ok(Array.isArray(community.guides) && community.guides.length >= 4);
+  assert.ok(Array.isArray(community.glossary) && community.glossary.length >= 8);
+
+  const treasure = readJson('data/treasure.json');
+  assert.ok(Array.isArray(treasure.valuableLoots) && treasure.valuableLoots.length >= 4);
+
+  // 校验核心官方 UI 徽章 PNG 均真实存在
+  const requiredUiAssets = [
+    'assets/ui/rarity/RANK_S.png',
+    'assets/ui/rarity/RANK_A.png',
+    'assets/ui/specialty/IconArmorer.png',
+    'assets/ui/specialty/IconAttack.png',
+    'assets/ui/skill/SkillCore.png',
+    'assets/ui/skill/SkillQTE.png',
+    'assets/ui/faction/IconCampH.S.O-S6.png',
+    'assets/ui/faction/IconCampVictoriaHousekeepingCo.png'
+  ];
+  for (const rel of requiredUiAssets) {
+    assertLocalAssetExists(rel, `UI badge ${rel}`);
   }
 });

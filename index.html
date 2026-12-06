@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>绳网攻略终端 · 禾禾 ZZZ Guide</title>
-  <link rel="stylesheet" href="styles/main.css?v=3.4.7" />
+  <link rel="stylesheet" href="styles/main.css?v=3.5.0" />
 </head>
 <body>
   <!-- 背景动态网格与光晕 -->
@@ -22,50 +22,56 @@
         </div>
         <div class="brand-text">
           <h1>禾禾 · 绝区零攻略终端</h1>
-          <p class="brand-sub">qiao-hehe.github.io · 绳网交互速查站</p>
+          <p class="brand-sub">qiao-hehe.github.io · 绳网全功能交互站</p>
         </div>
       </div>
 
       <nav class="main-nav" aria-label="主导航">
         <button class="nav-pill active" data-view="agents" type="button">
-          <span class="nav-dot"></span>代理人图鉴
+          <span class="nav-dot"></span>代理人
         </button>
         <button class="nav-pill" data-view="wengines" type="button">
-          <span class="nav-dot"></span>音擎图鉴
+          <span class="nav-dot"></span>音擎
         </button>
         <button class="nav-pill" data-view="discs" type="button">
-          <span class="nav-dot"></span>驱动盘图鉴
+          <span class="nav-dot"></span>驱动盘
+        </button>
+        <button class="nav-pill" data-view="bangboos" type="button">
+          <span class="nav-dot"></span>邦布
         </button>
         <button class="nav-pill" data-view="endgame" type="button">
           <span class="nav-dot"></span>危局 &amp; 战线
         </button>
         <button class="nav-pill" data-view="treasure" type="button">
-          <span class="nav-dot"></span>摸金藏品攻略
+          <span class="nav-dot"></span>摸金攻略
         </button>
         <button class="nav-pill" data-view="tools" type="button">
-          <span class="nav-dot"></span>菲林计算器
+          <span class="nav-dot"></span>实用工具箱
+        </button>
+        <button class="nav-pill" data-view="community" type="button">
+          <span class="nav-dot"></span>绳网社区
         </button>
       </nav>
 
       <div class="topbar-meta">
-        <span class="version-tag" id="site-version-badge">ZZZ 3.4 · 65位全角色完全体</span>
+        <span class="version-tag" id="site-version-badge">ZZZ 3.4 · 全图鉴 &amp; 社区终端</span>
       </div>
     </div>
   </header>
 
   <main class="container">
-    <!-- ==================== 视图 1：代理人图鉴与五件套详情 ==================== -->
+    <!-- ==================== 视图 1：代理人图鉴与我的 Box ==================== -->
     <section id="view-agents" class="view-section active">
       <div class="hero-banner tilt-card">
         <div class="hero-copy">
-          <div class="eyebrow">AGENT ROSTER &amp; BUILD GUIDE</div>
-          <h2>代理人配装与毕业面板速查</h2>
-          <p>点击任意代理人卡片，立即查看 60 级基础数值、音擎推荐、驱动盘 4+2 方案、配队阵容及合格毕业自测。</p>
+          <div class="eyebrow">AGENT ROSTER &amp; MY BOX MANAGER</div>
+          <h2>代理人配装与我的 Box 速查</h2>
+          <p>点击任意卡片查看 60 级面板、官方阵营与技能图标、配装及毕业自测；点击卡片右上角星标可打卡「已拥有」，自动联动危局排兵布阵！</p>
         </div>
         <div class="hero-stats" id="roster-summary"></div>
       </div>
 
-      <!-- 图标化多维筛选栏 -->
+      <!-- 图标化多维筛选栏 + 我的 Box 快捷操作 -->
       <div class="filter-panel">
         <div class="filter-row">
           <div class="filter-group">
@@ -84,15 +90,26 @@
               <button class="filter-chip" data-value="A" type="button">A 级</button>
             </div>
           </div>
+          <div class="filter-group">
+            <span class="filter-label">我的 Box</span>
+            <div class="chip-list" id="filter-box">
+              <button class="filter-chip active" data-value="all" type="button">全部</button>
+              <button class="filter-chip" data-value="owned" type="button">⭐ 已拥有</button>
+              <button class="filter-chip" data-value="unowned" type="button">未拥有</button>
+            </div>
+          </div>
         </div>
         <div class="search-row">
           <div class="search-box">
             <span class="search-icon">⌕</span>
-            <input id="agent-search" type="text" placeholder="搜索代理人名称、外号或阵营（例如：鲨鱼妹、狼叔、妄想天使）..." />
+            <input id="agent-search" type="text" placeholder="搜索代理人名称、外号或阵营（例如：挽昼、知更鸟、鲨鱼妹、狼叔）..." />
           </div>
           <select id="filter-faction" class="faction-select" aria-label="按阵营筛选">
             <option value="all">全部阵营</option>
           </select>
+          <button id="btn-export-box" class="btn-outline interactive-bounce" type="button" title="导出已拥有角色记录为 JSON">导出 Box</button>
+          <button id="btn-import-box" class="btn-outline interactive-bounce" type="button" title="导入之前备份的 Box JSON">导入 Box</button>
+          <input id="input-import-box" type="file" accept="application/json" class="hidden" />
           <button id="btn-reset-filters" class="btn-outline interactive-bounce" type="button">重置筛选</button>
         </div>
       </div>
@@ -100,7 +117,7 @@
       <!-- 代理人画廊网格 -->
       <div id="agent-grid" class="agent-grid"></div>
 
-      <!-- 代理人详情五件套展示区（选中角色后丝滑展开） -->
+      <!-- 代理人详情五件套展示区 -->
       <div id="agent-detail-panel" class="agent-detail-panel hidden"></div>
     </section>
 
@@ -108,9 +125,9 @@
     <section id="view-wengines" class="view-section">
       <div class="hero-banner tilt-card">
         <div class="hero-copy">
-          <div class="eyebrow">W-ENGINE ARCHIVE · LV.60 FULL STATS</div>
+          <div class="eyebrow">W-ENGINE ARCHIVE · 106 FULL STATS</div>
           <h2>全音擎（武器）图鉴速查</h2>
-          <p>收录全部 S / A / B 级音擎 60 级满突基础数值与副词条，点击下方推荐代理人头像可直接跳去查看对应配装。</p>
+          <p>收录 106 枚全音擎（含 3.4 新专武蜃炎梦火 / 星韵流彩 / 蛛蜕遗歌），点击下方推荐代理人头像可直接跳去查看配装。</p>
         </div>
         <div class="hero-stats" id="wengine-summary"></div>
       </div>
@@ -134,7 +151,7 @@
         <div class="search-row">
           <div class="search-box">
             <span class="search-icon">⌕</span>
-            <input id="wengine-search" type="text" placeholder="搜索音擎名称或副词条（例如：深海访客、暴击率、异常精通）..." />
+            <input id="wengine-search" type="text" placeholder="搜索音擎名称或副词条（例如：蜃炎梦火、星韵流彩、暴击率、异常精通）..." />
           </div>
         </div>
       </div>
@@ -146,9 +163,9 @@
     <section id="view-discs" class="view-section">
       <div class="hero-banner tilt-card">
         <div class="hero-copy">
-          <div class="eyebrow">DRIVE DISC CATALOG · 2PC &amp; 4PC EFFECTS</div>
+          <div class="eyebrow">DRIVE DISC CATALOG · 32 SETS</div>
           <h2>全驱动盘套装效果与搭配速查</h2>
-          <p>鼠标划过圆盘试试旋转动效~ 支持按 2件套/4件套关键词搜词条，点击适配代理人头像即可直达详细配装。</p>
+          <p>收录 32 套全驱动盘（含 3.4 新巡防套装「星之碑」「赤翼夜曲」），鼠标划过黑胶可触发旋转动效~</p>
         </div>
         <div class="hero-stats" id="disc-summary"></div>
       </div>
@@ -157,7 +174,7 @@
         <div class="search-row">
           <div class="search-box">
             <span class="search-icon">⌕</span>
-            <input id="disc-search" type="text" placeholder="搜索驱动盘名称、2件/4件效果关键词（例如：暴击、以太、贯穿、异常、回能）..." />
+            <input id="disc-search" type="text" placeholder="搜索驱动盘名称、2件/4件效果关键词（例如：星之碑、赤翼夜曲、暴击、锐化、异常）..." />
           </div>
         </div>
       </div>
@@ -165,13 +182,46 @@
       <div id="disc-grid" class="catalog-grid discs"></div>
     </section>
 
-    <!-- ==================== 视图 4：当期危局 & 防卫战线 Boss 信息 ==================== -->
+    <!-- ==================== 视图 4：邦布（Bangboo）图鉴 ==================== -->
+    <section id="view-bangboos" class="view-section">
+      <div class="hero-banner tilt-card">
+        <div class="hero-copy">
+          <div class="eyebrow">BANGBOO ROSTER · 3.4 SYNERGY GUIDE</div>
+          <h2>邦布图鉴与阵容搭档速查</h2>
+          <p>涵盖 3.4 新实装 S 级「梦游布」与活动免费 A 级联动「帕姆」，以及全阵营/全属性主力邦布的触发条件与最佳适配阵容。</p>
+        </div>
+        <div class="hero-stats" id="bangboo-summary"></div>
+      </div>
+
+      <div class="filter-panel">
+        <div class="filter-row">
+          <div class="filter-group">
+            <span class="filter-label">星级</span>
+            <div class="chip-list" id="filter-bangboo-rank">
+              <button class="filter-chip active" data-value="all" type="button">全部</button>
+              <button class="filter-chip" data-value="S" type="button">S 级邦布</button>
+              <button class="filter-chip" data-value="A" type="button">A 级邦布</button>
+            </div>
+          </div>
+        </div>
+        <div class="search-row">
+          <div class="search-box">
+            <span class="search-icon">⌕</span>
+            <input id="bangboo-search" type="text" placeholder="搜索邦布名称、阵营或关键词（例如：梦游布、帕姆、咔嚓仔、回能、聚怪、摸金）..." />
+          </div>
+        </div>
+      </div>
+
+      <div id="bangboo-grid" class="catalog-grid"></div>
+    </section>
+
+    <!-- ==================== 视图 5：当期危局 & 防卫战线 Boss 信息 ==================== -->
     <section id="view-endgame" class="view-section">
       <div class="hero-banner tilt-card">
         <div class="hero-copy">
-          <div class="eyebrow">ENDGAME BOSS INTEL · DEADLY ASSAULT &amp; SHIYU</div>
+          <div class="eyebrow">ENDGAME BOSS INTEL · SMART SQUAD MATCHER</div>
           <h2>当期危局强袭战 &amp; 式舆防卫战</h2>
-          <p>一屏看清本期环境 Buff、Boss 弱点与抗性属性、破招拿高分要点以及一键直达推荐阵容。</p>
+          <p>结合「我的 Box」自动计算每支推荐阵容的拥有进度，支持一键生成不抢队友的危局三间配队方案！</p>
         </div>
         <div class="countdown-box">
           <span class="countdown-label">本期危局结算倒计时（3.4 第一期）</span>
@@ -179,11 +229,23 @@
         </div>
       </div>
 
-      <div class="sub-tabs" id="endgame-tabs">
-        <button class="sub-tab active" data-mode="deadly" type="button">3.4 危局强袭战（当期三间）</button>
-        <button class="sub-tab" data-mode="desperate" type="button">🔥 危局绝境模式（高难第四间）</button>
-        <button class="sub-tab" data-mode="shiyu" type="button">高频轮换强敌 &amp; 防卫战速查</button>
+      <div class="endgame-toolbar">
+        <div class="sub-tabs" id="endgame-tabs">
+          <button class="sub-tab active" data-mode="deadly" type="button">3.4 危局强袭战（当期三间）</button>
+          <button class="sub-tab" data-mode="desperate" type="button">🔥 危局绝境模式（高难第四间）</button>
+          <button class="sub-tab" data-mode="shiyu" type="button">高频轮换强敌 &amp; 防卫战速查</button>
+        </div>
+        <div class="endgame-box-actions">
+          <label class="toggle-pill">
+            <input type="checkbox" id="toggle-endgame-box-only" />
+            <span>🎒 仅看我 Box 凑齐的队伍</span>
+          </label>
+          <button id="btn-smart-squad" class="btn-primary interactive-bounce" type="button">⚡ 一键三间无冲突排阵</button>
+        </div>
       </div>
+
+      <!-- 智能排阵结果面板 -->
+      <div id="smart-squad-panel" class="sub-card smart-squad-panel hidden"></div>
 
       <!-- 当期环境 Buff -->
       <div id="endgame-buffs" class="buff-grid"></div>
@@ -192,13 +254,13 @@
       <div id="endgame-bosses" class="boss-grid"></div>
     </section>
 
-    <!-- ==================== 视图 3：摸金活动详细攻略（地图 + 钥匙 ↔ 藏品联动） ==================== -->
+    <!-- ==================== 视图 6：摸金活动详细攻略 ==================== -->
     <section id="view-treasure" class="view-section">
       <div class="hero-banner tilt-card">
         <div class="hero-copy">
           <div class="eyebrow">EXPLORATION &amp; LOOT GUIDE · INTERACTIVE MAP</div>
           <h2>摸金活动 · 藏品与钥匙全收集攻略</h2>
-          <p>点击地图标记、藏品或钥匙任意一项，即可双向高亮对应的解锁关系与获取路径，勾选进度自动保存至本地。</p>
+          <p>支持点击地图双向联动、一键演示顺路跑图动线光点、勾选进度本地自动保存，并附带安全箱大金优先级排行表。</p>
         </div>
         <div class="progress-summary-box">
           <div class="progress-numbers">
@@ -214,6 +276,7 @@
       <div class="treasure-toolbar">
         <div class="chip-list" id="treasure-zone-tabs"></div>
         <div class="treasure-actions">
+          <button id="btn-animate-route" class="btn-outline interactive-bounce" type="button">▶ 播放跑图路线动画</button>
           <label class="toggle-pill">
             <input type="checkbox" id="toggle-uncollected-only" />
             <span>只看未收集</span>
@@ -254,49 +317,116 @@
           </div>
         </div>
       </div>
+
+      <!-- 高价值大金藏品与安全箱优先排行表 -->
+      <div class="sub-card valuable-loot-panel">
+        <div class="panel-head">
+          <h3>💰 贝果计划 · 高价值藏品与安全箱优先塞入表</h3>
+          <span class="hint-chip">出金秒进安全箱，跑刀零损保底</span>
+        </div>
+        <div id="treasure-valuable-table" class="valuable-table-wrap"></div>
+      </div>
     </section>
 
-    <!-- ==================== 视图 4：菲林攒抽规划小工具 ==================== -->
+    <!-- ==================== 视图 7：实用工具箱（四大核心神器） ==================== -->
     <section id="view-tools" class="view-section">
       <div class="hero-banner tilt-card">
         <div class="hero-copy">
-          <div class="eyebrow">POLYCHROME &amp; SIGNAL SEARCH PLANNER</div>
-          <h2>菲林攒抽预算计算器</h2>
-          <p>随手算算当前库存加上月卡与周期玩法收益，到目标卡池结束一共能攒出多少加密母带。</p>
+          <div class="eyebrow">PROXY TOOLKIT · POLYCHROME / DISC / STAMINA / CHECKLIST</div>
+          <h2>绳网实用工具箱</h2>
+          <p>一站式搞定菲林攒抽与模拟十连、驱动盘词条毕业打分、养成电量天数规划、以及每日每周打卡与 3.4 卡池倒计时。</p>
         </div>
       </div>
 
-      <div class="calc-grid">
-        <form id="poly-calc-form" class="calc-card tilt-card">
-          <div class="calc-field">
-            <label for="calc-poly">当前菲林数量</label>
-            <input id="calc-poly" type="number" min="0" value="6400" />
-          </div>
-          <div class="calc-field">
-            <label for="calc-tapes">已有加密母带</label>
-            <input id="calc-tapes" type="number" min="0" value="12" />
-          </div>
-          <div class="calc-field">
-            <label for="calc-days">距离卡池结束天数</label>
-            <input id="calc-days" type="number" min="0" max="180" value="21" />
-          </div>
-          <div class="calc-field">
-            <label for="calc-pity">当前已垫抽数（0~89）</label>
-            <input id="calc-pity" type="number" min="0" max="89" value="20" />
-          </div>
-          <div class="calc-checks">
-            <label class="toggle-pill"><input id="calc-monthly" type="checkbox" checked /> <span>含绳网会员（月卡）</span></label>
-            <label class="toggle-pill"><input id="calc-guaranteed" type="checkbox" /> <span>当前为大保底</span></label>
-            <label class="toggle-pill"><input id="calc-endgame" type="checkbox" checked /> <span>计入周期本（式舆+危局估算）</span></label>
-          </div>
-        </form>
-
-        <div class="calc-result-card tilt-card" id="poly-calc-result"></div>
+      <div class="sub-tabs" id="tools-tabs">
+        <button class="sub-tab active" data-tool="gacha" type="button">💎 菲林攒抽 &amp; 模拟十连</button>
+        <button class="sub-tab" data-tool="disc-scorer" type="button">💿 驱动盘词条评分器</button>
+        <button class="sub-tab" data-tool="planner" type="button">⚡ 养成材料 &amp; 电量规划</button>
+        <button class="sub-tab" data-tool="checklist" type="button">⏰ 每日/每周打卡 &amp; 倒计时</button>
       </div>
+
+      <!-- 工具子面板 1：菲林预算 + 概率测算 + 模拟十连 -->
+      <div id="tool-panel-gacha" class="tool-subpanel active">
+        <div class="calc-grid">
+          <form id="poly-calc-form" class="calc-card tilt-card">
+            <div class="calc-field">
+              <label for="calc-poly">当前菲林数量</label>
+              <input id="calc-poly" type="number" min="0" value="6400" />
+            </div>
+            <div class="calc-field">
+              <label for="calc-tapes">已有加密母带</label>
+              <input id="calc-tapes" type="number" min="0" value="12" />
+            </div>
+            <div class="calc-field">
+              <label for="calc-days">距离卡池结束天数</label>
+              <input id="calc-days" type="number" min="0" max="180" value="21" />
+            </div>
+            <div class="calc-field">
+              <label for="calc-pity">当前已垫抽数（0~89）</label>
+              <input id="calc-pity" type="number" min="0" max="89" value="20" />
+            </div>
+            <div class="calc-checks">
+              <label class="toggle-pill"><input id="calc-monthly" type="checkbox" checked /> <span>含绳网会员（月卡）</span></label>
+              <label class="toggle-pill"><input id="calc-guaranteed" type="checkbox" /> <span>当前为大保底</span></label>
+              <label class="toggle-pill"><input id="calc-endgame" type="checkbox" checked /> <span>计入周期本（式舆+危局估算）</span></label>
+            </div>
+          </form>
+
+          <div class="calc-result-card tilt-card" id="poly-calc-result"></div>
+        </div>
+
+        <!-- 娱乐模拟调频十连抽卡机 -->
+        <div class="sub-card gacha-sim-card">
+          <div class="panel-head">
+            <h3>🎰 3.4 独家频段 · 欧非模拟调频机（纯本地娱乐）</h3>
+            <div class="gacha-sim-controls">
+              <select id="gacha-banner-select" class="faction-select" aria-label="选择模拟卡池">
+                <option value="sunbringer">挽昼（3.4 初代虚狩 UP）</option>
+                <option value="robin">知更鸟（3.4 联动 UP）</option>
+                <option value="kafka">卡芙卡（3.4 联动 UP）</option>
+              </select>
+              <button id="btn-sim-pull-1" class="btn-outline interactive-bounce" type="button">单抽 ×1</button>
+              <button id="btn-sim-pull-10" class="btn-primary interactive-bounce" type="button">✨ 模拟十连 ×10</button>
+              <button id="btn-sim-reset" class="btn-outline interactive-bounce" type="button">重置垫抽</button>
+            </div>
+          </div>
+          <div id="gacha-sim-stats" class="gacha-sim-stats"></div>
+          <div id="gacha-sim-results" class="gacha-sim-results"></div>
+        </div>
+      </div>
+
+      <!-- 工具子面板 2：驱动盘副词条毕业评分器 -->
+      <div id="tool-panel-disc-scorer" class="tool-subpanel">
+        <div id="disc-scorer-root"></div>
+      </div>
+
+      <!-- 工具子面板 3：养成材料与电量天数规划器 -->
+      <div id="tool-panel-planner" class="tool-subpanel">
+        <div id="stamina-planner-root"></div>
+      </div>
+
+      <!-- 工具子面板 4：每日/每周绳网打卡 & 3.4 卡池倒计时 -->
+      <div id="tool-panel-checklist" class="tool-subpanel">
+        <div id="checklist-panel-root"></div>
+      </div>
+    </section>
+
+    <!-- ==================== 视图 8：绳网社区资料库 ==================== -->
+    <section id="view-community" class="view-section">
+      <div class="hero-banner tilt-card">
+        <div class="hero-copy">
+          <div class="eyebrow">INTER-KNOT COMMUNITY · CODES / PORTALS / GUIDES / NOTES</div>
+          <h2>绳网社区情报与个人攻略墙</h2>
+          <p>汇集官方/攻略传送门、兑换码一键复制板、3.4 社区共识精选、绝区零高频黑话词典，还能随手收藏你自己的排轴视频与笔记！</p>
+        </div>
+        <div class="hero-stats" id="community-summary"></div>
+      </div>
+
+      <div id="community-root"></div>
     </section>
   </main>
 
-  <!-- 底部可互动小助手气泡（呼应猫猫/绳网终端） -->
+  <!-- 底部可互动小助手气泡 -->
   <button id="mascot-dock" class="mascot-dock interactive-bounce" type="button" title="戳戳绳网终端看板喵~">
     <span class="mascot-face">(=^･ω･^=)</span>
     <span class="mascot-msg" id="mascot-msg">欢迎登进绳网攻略终端！点卡片有动效哦~</span>
@@ -306,8 +436,10 @@
     <p>本站为 <strong>禾禾</strong> 搭建的非盈利玩家攻略站 · 游戏素材与基础数值整理致谢开源项目 <code>frzyc/genshin-optimizer</code> (MIT) · 游戏版权归米哈游 / HoYoverse 所有</p>
   </footer>
 
-  <script src="scripts/icons.js?v=3.4.7"></script>
-  <script src="scripts/effects.js?v=3.4.7"></script>
-  <script src="scripts/app.js?v=3.4.7"></script>
+  <script src="scripts/icons.js?v=3.5.0"></script>
+  <script src="scripts/effects.js?v=3.5.0"></script>
+  <script src="scripts/tools.js?v=3.5.0"></script>
+  <script src="scripts/community.js?v=3.5.0"></script>
+  <script src="scripts/app.js?v=3.5.0"></script>
 </body>
 </html>

@@ -1,6 +1,54 @@
 {
-  "total": 103,
+  "total": 106,
   "wengines": [
+    {
+      "id": "DragonfireMirage",
+      "name": "蜃炎梦火",
+      "enName": "Dragonfire Mirage",
+      "rarity": "S",
+      "specialty": "armorer",
+      "baseLabel": "基础防御力",
+      "baseValueLv60": 446,
+      "secondStatText": "暴击率 +24.0% · 3.4 专属",
+      "accentColor": "#fb7185",
+      "iconUrl": "",
+      "allowCustomSvg": true,
+      "recommendedFor": [
+        "sunbringer"
+      ]
+    },
+    {
+      "id": "StarlightAria",
+      "name": "星韵流彩",
+      "enName": "Starlight Aria",
+      "rarity": "S",
+      "specialty": "defense",
+      "baseLabel": "基础攻击力",
+      "baseValueLv60": 713,
+      "secondStatText": "生命值 +30.0% · 3.4 联动专属",
+      "accentColor": "#c084fc",
+      "iconUrl": "",
+      "allowCustomSvg": true,
+      "recommendedFor": [
+        "robin"
+      ]
+    },
+    {
+      "id": "RequiemAraneae",
+      "name": "蛛蜕遗歌",
+      "enName": "Requiem Araneae",
+      "rarity": "S",
+      "specialty": "anomaly",
+      "baseLabel": "基础攻击力",
+      "baseValueLv60": 713,
+      "secondStatText": "异常精通 / 攻击力% · 3.4 联动专属",
+      "accentColor": "#2dd4bf",
+      "iconUrl": "",
+      "allowCustomSvg": true,
+      "recommendedFor": [
+        "kafka"
+      ]
+    },
     {
       "id": "TheBrimstone",
       "name": "硫磺石",

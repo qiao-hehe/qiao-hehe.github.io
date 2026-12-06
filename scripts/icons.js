@@ -16,13 +16,37 @@
   };
 
   const SPECIALTY_META = {
-    attack: { label: '强攻' },
-    stun: { label: '击破' },
-    anomaly: { label: '异常' },
-    support: { label: '支援' },
-    defense: { label: '防护' },
-    rupture: { label: '命破' },
-    armorer: { label: '锋御' }
+    attack: { label: '强攻', icon: 'assets/ui/specialty/IconAttack.png' },
+    stun: { label: '击破', icon: 'assets/ui/specialty/IconStun.png' },
+    anomaly: { label: '异常', icon: 'assets/ui/specialty/IconAnomaly.png' },
+    support: { label: '支援', icon: 'assets/ui/specialty/IconSupport.png' },
+    defense: { label: '防护', icon: 'assets/ui/specialty/IconDefense.png' },
+    rupture: { label: '命破', icon: 'assets/ui/specialty/IconRupture.png' },
+    armorer: { label: '锋御', icon: 'assets/ui/specialty/IconArmorer.png' }
+  };
+
+  const FACTION_LOGO_MAP = {
+    '维多利亚家政': 'assets/ui/faction/IconCampVictoriaHousekeepingCo.png',
+    '对空洞特别行动部第六课': 'assets/ui/faction/IconCampH.S.O-S6.png',
+    '坎卜斯黑枝': 'assets/ui/faction/IconCampBlackRoot.png',
+    '天琴座': 'assets/ui/faction/IconCampStarsOfLyra.png',
+    '卡吕冬之子': 'assets/ui/faction/IconCampSonsOfCalydon.png',
+    '奥波勒斯小队': 'assets/ui/faction/IconCampObols.png',
+    '刑侦特勤组': 'assets/ui/faction/IconCampN.E.P.S..png',
+    '云岿山': 'assets/ui/faction/IconCampSuibian.png',
+    '反舌鸟': 'assets/ui/faction/IconCampMockingBird.png',
+    '达识结社': 'assets/ui/faction/IconCampCovenantOfDayat.png',
+    '狡兔屋': 'assets/ui/faction/IconCampGentleHouse.png',
+    '白祇重工': 'assets/ui/faction/IconCampBelobogIndustries.png',
+    '怪啖屋': 'assets/ui/faction/IconCampSpookShack.png',
+    '妄想天使': 'assets/ui/faction/IconCampAngelsOfDelusion.png',
+    '法厄同': 'assets/ui/faction/IconCampPhaethon.png'
+  };
+
+  const RARITY_ICON_MAP = {
+    S: 'assets/ui/rarity/RANK_S.png',
+    A: 'assets/ui/rarity/RANK_A.png',
+    B: 'assets/ui/rarity/RANK_B.png'
   };
 
   /**
@@ -46,22 +70,63 @@
   }
 
   /**
-   * 渲染特性矢量小图标
+   * 渲染官方特性图标（优先使用同源官方 PNG，兜底矢量 SVG）
    * @param {string} specialtyKey 特性键名
-   * @param {number} [size=14] 像素尺寸
-   * @returns {string} SVG 字符串
+   * @param {number} [size=15] 像素尺寸
+   * @returns {string} HTML 字符串
    */
-  function renderSpecialtyIcon(specialtyKey, size = 14) {
-    const paths = {
-      attack: '<path d="M4 20L19 5M14 5h5v5M7 13l4 4" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"/>',
-      stun: '<circle cx="12" cy="12" r="8" stroke="currentColor" stroke-width="2" fill="none"/><path d="M8 12h8M12 8v8" stroke="currentColor" stroke-width="2"/>',
-      anomaly: '<path d="M12 3l8 9-8 9-8-9z" stroke="currentColor" stroke-width="2" fill="none"/><circle cx="12" cy="12" r="2.5" fill="currentColor"/>',
-      support: '<path d="M12 4v16M4 12h16" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/>',
-      defense: '<path d="M12 3l7 3v6c0 4.5-3 7.8-7 9-4-1.2-7-4.5-7-9V6z" stroke="currentColor" stroke-width="2" fill="none"/>',
-      rupture: '<polygon points="12,3 20,12 12,21 4,12" stroke="currentColor" stroke-width="2" fill="none"/><path d="M7 12h10" stroke="currentColor" stroke-width="2"/>',
-      armorer: '<rect x="5" y="4" width="14" height="16" rx="3" stroke="currentColor" stroke-width="2" fill="none"/><path d="M9 12h6" stroke="currentColor" stroke-width="2"/>'
-    };
-    return `<svg width="${size}" height="${size}" viewBox="0 0 24 24" aria-hidden="true">${paths[specialtyKey] || paths.attack}</svg>`;
+  function renderSpecialtyIcon(specialtyKey, size = 15) {
+    const meta = SPECIALTY_META[specialtyKey];
+    if (meta && meta.icon) {
+      return `<img class="ui-official-icon" src="${meta.icon}" width="${size}" height="${size}" alt="${meta.label}" loading="lazy" />`;
+    }
+    return `<svg width="${size}" height="${size}" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8" stroke="currentColor" stroke-width="2" fill="none"/></svg>`;
+  }
+
+  /**
+   * 渲染官方 S/A/B 级稀有度徽标
+   * @param {string} rank 稀有度（S/A/B）
+   * @param {number} [size=18] 像素高度
+   * @returns {string} HTML 字符串
+   */
+  function renderRankBadge(rank, size = 18) {
+    const key = String(rank || '').toUpperCase();
+    const src = RARITY_ICON_MAP[key];
+    if (src) {
+      return `<img class="ui-rank-badge" src="${src}" height="${size}" alt="${key}级" loading="lazy" />`;
+    }
+    return `<span class="rank-tag rank-${key}">${key}</span>`;
+  }
+
+  /**
+   * 渲染官方阵营 Logo 图标
+   * @param {string} factionName 阵营中文名称
+   * @param {number} [size=22] 像素尺寸
+   * @returns {string} HTML 字符串
+   */
+  function renderFactionLogo(factionName, size = 22) {
+    const src = FACTION_LOGO_MAP[factionName];
+    if (src) {
+      return `<img class="ui-faction-logo" src="${src}" width="${size}" height="${size}" alt="${factionName}" title="${factionName}" loading="lazy" />`;
+    }
+    return '';
+  }
+
+  /**
+   * 根据技能名称自动匹配官方技能图标
+   * @param {string} skillText 技能文本描述
+   * @param {number} [size=18] 像素尺寸
+   * @returns {string} HTML 字符串
+   */
+  function renderSkillIcon(skillText, size = 18) {
+    const text = String(skillText || '');
+    let src = 'assets/ui/skill/SkillNormal.png';
+    if (text.includes('核心')) src = 'assets/ui/skill/SkillCore.png';
+    else if (text.includes('终结') || text.includes('连携') || text.includes('大招')) src = 'assets/ui/skill/SkillQTE.png';
+    else if (text.includes('特殊') || text.includes('强化E')) src = 'assets/ui/skill/SkillSpecial.png';
+    else if (text.includes('支援') || text.includes('招架') || text.includes('弹刀') || text.includes('角力')) src = 'assets/ui/skill/SkillSwitch.png';
+    else if (text.includes('闪避')) src = 'assets/ui/skill/SkillEvade.png';
+    return `<img class="ui-skill-icon" src="${src}" width="${size}" height="${size}" alt="" loading="lazy" />`;
   }
 
   /**
@@ -165,10 +230,12 @@
     if (iconUrl) {
       return `<div class="asset-icon-frame" style="--item-accent:${accent}"><img class="item-asset-img" src="${iconUrl}" alt="" loading="lazy" /></div>`;
     }
-    return `<svg width="42" height="42" viewBox="0 0 44 44" aria-hidden="true">
-      <circle cx="22" cy="22" r="18" fill="#10131c" stroke="${accent}" stroke-width="2"/>
-      <circle cx="22" cy="22" r="5" fill="${accent}"/>
-    </svg>`;
+    return `<div class="asset-icon-frame" style="--item-accent:${accent}"><svg width="38" height="38" viewBox="0 0 44 44" aria-hidden="true">
+      <circle cx="22" cy="22" r="18" fill="#10131c" stroke="${accent}" stroke-width="2.2"/>
+      <circle cx="22" cy="22" r="11" fill="none" stroke="${accent}" stroke-opacity="0.45" stroke-width="1.6" stroke-dasharray="4 3"/>
+      <polygon points="22,12 26,22 22,32 18,22" fill="${accent}" fill-opacity="0.85"/>
+      <circle cx="22" cy="22" r="3.4" fill="#0b0c10"/>
+    </svg></div>`;
   }
 
   /**
@@ -188,11 +255,15 @@
         ${subHtml}
       </div>`;
     }
-    return `<div class="disc-icon-spin"><svg width="38" height="38" viewBox="0 0 44 44" aria-hidden="true">
-      <circle cx="22" cy="22" r="19" fill="#0e1017" stroke="rgba(255,255,255,0.22)" stroke-width="1.5"/>
-      <circle cx="22" cy="22" r="9" fill="${accent}"/>
+    const subHtml = subIconUrl
+      ? `<img class="disc-sub-img" src="${subIconUrl}" alt="" loading="lazy" />`
+      : '';
+    return `<div class="disc-stack disc-icon-spin"><svg class="disc-asset-img" viewBox="0 0 44 44" aria-hidden="true">
+      <circle cx="22" cy="22" r="19" fill="#0e1017" stroke="${accent}" stroke-width="2"/>
+      <circle cx="22" cy="22" r="14" fill="none" stroke="rgba(255,255,255,0.18)" stroke-width="1" stroke-dasharray="5 3"/>
+      <circle cx="22" cy="22" r="8.5" fill="${accent}"/>
       <circle cx="22" cy="22" r="3" fill="#0e1017"/>
-    </svg></div>`;
+    </svg>${subHtml}</div>`;
   }
 
   /**
@@ -240,9 +311,25 @@
       )
       .join('');
 
-    const routePath =
+    const routePathStr =
       zone.routePoints && zone.routePoints.length > 1
-        ? `<polyline points="${zone.routePoints.map((p) => `${p[0]},${p[1]}`).join(' ')}" fill="none" stroke="#e9ff2a" stroke-opacity="0.45" stroke-width="2.5" stroke-dasharray="6 5"/>`
+        ? zone.routePoints.map((p, idx) => `${idx === 0 ? 'M' : 'L'} ${p[0]} ${p[1]}`).join(' ')
+        : '';
+
+    const routePath = routePathStr
+      ? `<path id="treasure-route-path" d="${routePathStr}" fill="none" stroke="#e9ff2a" stroke-opacity="${state.animateRoute ? '0.88' : '0.45'}" stroke-width="${state.animateRoute ? '3' : '2.5'}" stroke-dasharray="6 5"/>`
+      : '';
+
+    const routeRunner =
+      routePathStr && state.animateRoute
+        ? `<g class="route-runner">
+            <circle r="8" fill="#e9ff2a" fill-opacity="0.32">
+              <animateMotion dur="4.2s" repeatCount="indefinite" path="${routePathStr}" />
+            </circle>
+            <circle r="4.5" fill="#e9ff2a" stroke="#0b0c10" stroke-width="1.5">
+              <animateMotion dur="4.2s" repeatCount="indefinite" path="${routePathStr}" />
+            </circle>
+          </g>`
         : '';
 
     const nodes = [
@@ -275,6 +362,7 @@
       <rect width="520" height="320" fill="url(#map-grid)"/>
       ${rooms}
       ${routePath}
+      ${routeRunner}
       ${nodesMarkup}
     </svg>`;
   }
@@ -282,8 +370,13 @@
   globalScope.ZzzIcons = {
     ELEMENT_META,
     SPECIALTY_META,
+    FACTION_LOGO_MAP,
+    RARITY_ICON_MAP,
     renderElementIcon,
     renderSpecialtyIcon,
+    renderRankBadge,
+    renderFactionLogo,
+    renderSkillIcon,
     renderAgentPortrait,
     renderWEngineIcon,
     renderDiscIcon,

@@ -52,7 +52,8 @@
         {
           "tier": "毕业首选",
           "name": "蜃炎梦火（3.4 专属）",
-          "iconUrl": "assets/wengines/BloodmarrowCoffer.png",
+          "iconUrl": "",
+          "allowCustomSvg": true,
           "note": "3.4 专属锋御音擎 · 满级提供 +446 基础防御力与高额暴击/锐化爆发收益"
         },
         {
@@ -66,10 +67,11 @@
         "sets": [
           {
             "name": "星之碑 4件 + 啄木鸟电音 2件",
-            "iconUrl": "assets/discs/ThornedRose.png",
+            "iconUrl": "",
+            "allowCustomSvg": true,
             "subIconUrl": "assets/discs/WoodpeckerElectro.png",
             "accent": "#fb7185",
-            "note": "2件防御+16%；4件暴击+12%且造成火属性锐化伤害无视敌人16%~20%防御力"
+            "note": "2件防御+16%；4件暴击+12%且造成火属性锐化伤害无视敌人20%防御力"
           },
           {
             "name": "荆棘玫瑰 4件 + 啄木鸟电音 2件",
@@ -178,7 +180,8 @@
         {
           "tier": "毕业首选",
           "name": "星韵流彩（3.4 专属）",
-          "iconUrl": "assets/wengines/HalfSugarBunny.png",
+          "iconUrl": "",
+          "allowCustomSvg": true,
           "note": "完美契合知更鸟最大生命值转化、后台追加攻击与全队和鸣增伤机制"
         },
         {
@@ -290,9 +293,10 @@
       "weapons": [
         {
           "tier": "毕业首选",
-          "name": "卡芙卡专属异常音擎",
-          "iconUrl": "assets/wengines/Timeweaver.png",
-          "note": "提供高额异常精通、电弧/紊乱增伤与流畅异常积蓄效率"
+          "name": "蛛蜕遗歌（3.4 专属）",
+          "iconUrl": "",
+          "allowCustomSvg": true,
+          "note": "3.4 联动限定异常音擎 · 提供高额异常精通、电弧/极性紊乱增伤与流畅积蓄效率"
         },
         {
           "tier": "强力替代",

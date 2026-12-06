@@ -1511,11 +1511,618 @@ body {
   border-top: 1px solid var(--border-subtle);
 }
 
+/* ==================== v3.5 官方徽章、我的 Box、邦布、工具箱与绳网社区样式 ==================== */
+.ui-official-icon,
+.ui-skill-icon,
+.ui-faction-logo,
+.ui-rank-badge {
+  display: inline-block;
+  vertical-align: middle;
+  object-fit: contain;
+}
+
+.rank-badge-wrap {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 5px;
+  border-radius: 7px;
+  background: rgba(11, 12, 16, 0.78);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+}
+
+.card-top-right {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  pointer-events: auto;
+}
+
+.box-star-btn {
+  width: 24px;
+  height: 24px;
+  border-radius: 7px;
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  background: rgba(11, 12, 16, 0.85);
+  color: var(--text-muted);
+  font-size: 13px;
+  line-height: 1;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 0.2s ease, border-color 0.2s ease, color 0.2s ease, background 0.2s ease;
+}
+
+.box-star-btn:hover {
+  transform: scale(1.12);
+  border-color: var(--neon-yellow);
+  color: var(--neon-yellow);
+}
+
+.box-star-btn.active {
+  background: rgba(233, 255, 42, 0.18);
+  border-color: var(--neon-yellow);
+  color: var(--neon-yellow);
+  box-shadow: 0 0 10px rgba(233, 255, 42, 0.35);
+}
+
+.agent-card.owned {
+  border-color: rgba(233, 255, 42, 0.42);
+}
+
+.agent-card-name-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+}
+
+.card-faction-logo {
+  display: inline-flex;
+  align-items: center;
+  opacity: 0.88;
+}
+
+.detail-faction-row {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 4px;
+}
+
+.btn-box-toggle {
+  margin-top: 10px;
+  width: 100%;
+  padding: 7px 10px;
+  border-radius: 10px;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  background: rgba(255, 255, 255, 0.05);
+  color: var(--text-main);
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.btn-box-toggle.owned {
+  border-color: rgba(233, 255, 42, 0.65);
+  background: rgba(233, 255, 42, 0.15);
+  color: var(--neon-yellow);
+}
+
+.skill-chain-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  margin-top: 6px;
+}
+
+.skill-icon-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 3px 8px;
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  font-size: 12px;
+}
+
+.skill-arrow {
+  color: var(--neon-yellow);
+  font-weight: 900;
+}
+
+.catalog-sub-inline {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.bangboo-icon-box {
+  background: radial-gradient(circle at 50% 45%, color-mix(in srgb, var(--item-accent, #e9ff2a) 24%, #131622), #0b0c10);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* 危局智能排阵与 Box 联动 */
+.endgame-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.endgame-box-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+}
+
+.btn-primary {
+  padding: 8px 14px;
+  border-radius: 10px;
+  border: 1px solid var(--neon-yellow);
+  background: linear-gradient(135deg, rgba(233, 255, 42, 0.92), rgba(255, 184, 0, 0.92));
+  color: #0b0c10;
+  font-weight: 800;
+  font-size: 12.5px;
+  cursor: pointer;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.btn-primary:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 6px 18px rgba(233, 255, 42, 0.28);
+}
+
+.box-match-badge {
+  font-size: 11px;
+  font-weight: 700;
+  padding: 2px 7px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.08);
+  color: var(--text-muted);
+}
+
+.box-match-badge.ready {
+  background: rgba(74, 222, 128, 0.16);
+  color: #4ade80;
+  border: 1px solid rgba(74, 222, 128, 0.45);
+}
+
+.team-avatars.squad-ready {
+  padding: 6px 8px;
+  border-radius: 10px;
+  background: rgba(74, 222, 128, 0.07);
+  border: 1px solid rgba(74, 222, 128, 0.24);
+}
+
+.member-pill.owned-pill {
+  border-color: rgba(233, 255, 42, 0.45);
+}
+
+.smart-squad-panel {
+  margin-bottom: 18px;
+  border-color: rgba(233, 255, 42, 0.35);
+}
+
+.smart-plan-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 12px;
+  margin-top: 10px;
+}
+
+.smart-plan-item {
+  padding: 12px;
+  border-radius: 12px;
+  background: rgba(11, 12, 16, 0.55);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+/* 摸金高价值藏品排行表与动画按钮 */
+.btn-outline.active-route {
+  border-color: var(--neon-yellow);
+  color: var(--neon-yellow);
+  background: rgba(233, 255, 42, 0.12);
+}
+
+.valuable-loot-panel {
+  margin-top: 18px;
+}
+
+.valuable-table-wrap {
+  overflow-x: auto;
+  margin-top: 10px;
+}
+
+.valuable-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13px;
+}
+
+.valuable-table th,
+.valuable-table td {
+  text-align: left;
+  padding: 10px 12px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.valuable-table th {
+  color: var(--neon-yellow);
+  font-size: 12px;
+  background: rgba(255, 255, 255, 0.03);
+}
+
+.loot-tier-z {
+  background: rgba(251, 113, 133, 0.2);
+  color: #fb7185;
+  border-color: rgba(251, 113, 133, 0.5);
+}
+
+.loot-tier-splus {
+  background: rgba(233, 255, 42, 0.18);
+  color: var(--neon-yellow);
+}
+
+.loot-tier-key {
+  background: rgba(45, 226, 230, 0.18);
+  color: var(--neon-cyan);
+}
+
+/* 工具箱子页签、模拟十连、养成规划、每日每周打卡 */
+.tool-subpanel {
+  display: none;
+}
+
+.tool-subpanel.active {
+  display: block;
+}
+
+.gacha-sim-card {
+  margin-top: 18px;
+}
+
+.gacha-sim-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.gacha-sim-stats {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 12px 0;
+}
+
+.gacha-sim-results {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+  gap: 10px;
+}
+
+.gacha-tile {
+  padding: 10px;
+  border-radius: 12px;
+  background: rgba(15, 17, 25, 0.85);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  align-items: flex-start;
+}
+
+.gacha-tile.rank-S {
+  border-color: var(--tile-accent, #ffb800);
+  background: radial-gradient(circle at 20% 20%, rgba(255, 184, 0, 0.22), rgba(15, 17, 25, 0.94));
+  box-shadow: 0 0 18px rgba(255, 184, 0, 0.25);
+}
+
+.gacha-tile.rank-S.is-up {
+  border-color: #fb7185;
+  box-shadow: 0 0 22px rgba(251, 113, 133, 0.35);
+}
+
+.gacha-tile.rank-A {
+  border-color: rgba(192, 132, 252, 0.45);
+}
+
+.planner-mat-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+  gap: 10px;
+  margin-top: 12px;
+}
+
+.banner-countdown-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+  gap: 12px;
+  margin-top: 10px;
+}
+
+.banner-timer-card {
+  padding: 14px;
+  border-radius: 12px;
+  background: linear-gradient(145deg, color-mix(in srgb, var(--card-accent, #e9ff2a) 16%, #141722), #0d0f17);
+  border: 1px solid color-mix(in srgb, var(--card-accent, #e9ff2a) 40%, rgba(255, 255, 255, 0.1));
+}
+
+.banner-timer-val {
+  margin-top: 8px;
+  font-size: 18px;
+  font-weight: 900;
+  color: var(--neon-yellow);
+  font-variant-numeric: tabular-nums;
+}
+
+.checklist-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.checklist-items {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-top: 10px;
+}
+
+.check-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 12px;
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  cursor: pointer;
+  font-size: 13px;
+  transition: background 0.2s ease;
+}
+
+.check-row:hover {
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.check-row.done {
+  opacity: 0.6;
+  text-decoration: line-through;
+  border-color: rgba(74, 222, 128, 0.35);
+}
+
+/* 绳网社区资料库 */
+.community-section {
+  margin-bottom: 18px;
+}
+
+.community-portals-wrap {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.redeem-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 12px;
+  margin-top: 12px;
+}
+
+.redeem-tile {
+  padding: 12px 14px;
+  border-radius: 12px;
+  background: rgba(11, 12, 16, 0.62);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.redeem-tile.status-active {
+  border-color: rgba(74, 222, 128, 0.45);
+}
+
+.redeem-tile.status-expired {
+  opacity: 0.58;
+}
+
+.redeem-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.redeem-code {
+  font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
+  font-size: 14px;
+  font-weight: 800;
+  color: var(--neon-yellow);
+  letter-spacing: 0.5px;
+}
+
+.redeem-reward {
+  font-size: 12.5px;
+  color: var(--text-main);
+}
+
+.btn-copy-code {
+  padding: 3px 10px;
+  font-size: 11.5px;
+}
+
+.portal-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+  gap: 10px;
+  margin-top: 10px;
+}
+
+.portal-tile {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 12px 14px;
+  border-radius: 12px;
+  text-decoration: none;
+  color: var(--text-main);
+  background: rgba(11, 12, 16, 0.55);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  transition: border-color 0.2s ease, transform 0.2s ease;
+}
+
+.portal-tile:hover {
+  border-color: var(--neon-yellow);
+  transform: translateY(-2px);
+}
+
+.portal-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.guide-post-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+  margin-top: 12px;
+}
+
+.guide-post-card {
+  padding: 14px 16px;
+  border-radius: 14px;
+  background: rgba(11, 12, 16, 0.55);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-top: 3px solid var(--card-accent, var(--neon-yellow));
+}
+
+.guide-post-head {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 6px;
+  margin-bottom: 8px;
+}
+
+.guide-post-summary {
+  font-size: 13px;
+  color: var(--text-main);
+  margin: 0 0 8px;
+  line-height: 1.55;
+}
+
+.glossary-search-input {
+  min-width: 260px;
+  padding: 7px 12px;
+  border-radius: 10px;
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  background: rgba(11, 12, 16, 0.7);
+  color: var(--text-main);
+  font-size: 12.5px;
+}
+
+.glossary-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 10px;
+  margin-top: 12px;
+}
+
+.glossary-item {
+  padding: 11px 13px;
+  border-radius: 11px;
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.glossary-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 5px;
+}
+
+.note-form {
+  display: grid;
+  grid-template-columns: 1.2fr 1.2fr 1.6fr auto;
+  gap: 8px;
+  margin: 12px 0 14px;
+}
+
+.note-form input {
+  padding: 8px 11px;
+  border-radius: 10px;
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  background: rgba(11, 12, 16, 0.72);
+  color: var(--text-main);
+  font-size: 12.5px;
+}
+
+.personal-note-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 10px;
+}
+
+.personal-note-item {
+  padding: 12px 14px;
+  border-radius: 12px;
+  background: rgba(11, 12, 16, 0.58);
+  border: 1px solid rgba(233, 255, 42, 0.22);
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.personal-note-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.btn-del-note {
+  padding: 2px 8px;
+  font-size: 11px;
+}
+
+.note-link {
+  color: var(--neon-cyan);
+  font-size: 12px;
+  word-break: break-all;
+}
+
 @media (max-width: 900px) {
   .detail-header,
   .detail-sections-grid,
   .treasure-layout,
-  .calc-grid {
+  .calc-grid,
+  .checklist-grid,
+  .community-portals-wrap,
+  .guide-post-grid,
+  .note-form {
     grid-template-columns: 1fr;
+  }
+
+  .glossary-search-input {
+    min-width: 0;
+    width: 100%;
   }
 }

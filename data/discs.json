@@ -1,6 +1,36 @@
 {
-  "total": 30,
+  "total": 32,
   "discs": [
+    {
+      "id": "MonumentOfTheStar",
+      "name": "星之碑",
+      "enName": "Monument of the Star",
+      "set2": "防御力 +16%",
+      "set4": "装备者暴击率提升 12%；造成火属性锐化伤害时，无视目标 20% 防御力（3.4 区域巡防「扈从与私兵」获取）。",
+      "accentColor": "#fb7185",
+      "iconUrl": "",
+      "allowCustomSvg": true,
+      "recommendedFor": [
+        "sunbringer"
+      ]
+    },
+    {
+      "id": "BloodwingNocturne",
+      "name": "赤翼夜曲",
+      "enName": "Bloodwing Nocturne",
+      "set2": "能量自动回复 +20%",
+      "set4": "暴击伤害 +30%，攻击失衡值 +5%；若装备者为击破特性且暴击率 ≥ 50%，发动强化特殊技或连携技后全队锐化伤害提升 8%，持续 25 秒。",
+      "accentColor": "#ff3864",
+      "iconUrl": "",
+      "allowCustomSvg": true,
+      "recommendedFor": [
+        "qingyi",
+        "lighter",
+        "trigger",
+        "lycaon",
+        "dialyn"
+      ]
+    },
     {
       "id": "WoodpeckerElectro",
       "name": "啄木鸟电音",
