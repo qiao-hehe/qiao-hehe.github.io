@@ -1109,11 +1109,11 @@
 
     try {
       const [agentsRes, wenginesRes, discsRes, endgameRes, treasureRes] = await Promise.all([
-        fetch('data/agents.json?v=3.4.6'),
-        fetch('data/wengines.json?v=3.4.6'),
-        fetch('data/discs.json?v=3.4.6'),
-        fetch('data/endgame.json?v=3.4.6'),
-        fetch('data/treasure.json?v=3.4.6')
+        fetch('data/agents.json?v=3.4.7'),
+        fetch('data/wengines.json?v=3.4.7'),
+        fetch('data/discs.json?v=3.4.7'),
+        fetch('data/endgame.json?v=3.4.7'),
+        fetch('data/treasure.json?v=3.4.7')
       ]);
 
       const agentsJson = await agentsRes.json();
