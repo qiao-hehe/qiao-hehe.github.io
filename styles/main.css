@@ -459,6 +459,128 @@ body {
   border-color: var(--neon-yellow);
 }
 
+/* ==================== 音擎 & 驱动盘独立图鉴网格 ==================== */
+.catalog-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 14px;
+}
+
+.catalog-grid.discs {
+  grid-template-columns: repeat(auto-fill, minmax(330px, 1fr));
+}
+
+.catalog-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border-subtle);
+  border-radius: 16px;
+  padding: 15px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.catalog-card:hover {
+  border-color: rgba(233, 255, 42, 0.45);
+  box-shadow: 0 14px 30px rgba(0, 0, 0, 0.45);
+}
+
+.catalog-head {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.catalog-icon-lg {
+  width: 60px;
+  height: 60px;
+  flex-shrink: 0;
+  border-radius: 12px;
+  background: radial-gradient(circle at 50% 45%, rgba(233, 255, 42, 0.14), #0c0e14);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  padding: 6px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.catalog-icon-lg img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  transition: transform 0.6s var(--ease-spring);
+}
+
+.catalog-card.disc-card:hover .catalog-icon-lg img {
+  transform: rotate(180deg) scale(1.06);
+}
+
+.catalog-card.wengine-card:hover .catalog-icon-lg img {
+  transform: scale(1.1) rotate(-6deg);
+}
+
+.catalog-title-wrap {
+  flex: 1;
+  min-width: 0;
+}
+
+.catalog-name-row {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.catalog-name-row strong {
+  font-size: 15px;
+  font-weight: 800;
+}
+
+.rank-tag.rank-B {
+  color: #38bdf8;
+  border-color: rgba(56, 189, 248, 0.5);
+}
+
+.catalog-stats-bar {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.stat-chip {
+  padding: 4px 9px;
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid var(--border-subtle);
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.stat-chip.accent {
+  border-color: rgba(233, 255, 42, 0.35);
+  color: var(--neon-yellow);
+  background: rgba(233, 255, 42, 0.06);
+}
+
+.disc-effect-box {
+  padding: 9px 11px;
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid var(--border-subtle);
+  font-size: 12px;
+  color: #d1d5db;
+}
+
+.catalog-rec-row {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+  margin-top: auto;
+  padding-top: 6px;
+  border-top: 1px solid var(--border-subtle);
+}
+
 .btn-outline {
   padding: 8px 14px;
   border-radius: 10px;

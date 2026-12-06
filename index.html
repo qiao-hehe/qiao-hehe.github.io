@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>绳网攻略终端 · 乔禾禾 (qiao-hehe) ZZZ Guide</title>
-  <link rel="stylesheet" href="styles/main.css?v=3.4.2" />
+  <link rel="stylesheet" href="styles/main.css?v=3.4.3" />
 </head>
 <body>
   <!-- 背景动态网格与光晕 -->
@@ -29,6 +29,12 @@
       <nav class="main-nav" aria-label="主导航">
         <button class="nav-pill active" data-view="agents" type="button">
           <span class="nav-dot"></span>代理人图鉴
+        </button>
+        <button class="nav-pill" data-view="wengines" type="button">
+          <span class="nav-dot"></span>音擎图鉴
+        </button>
+        <button class="nav-pill" data-view="discs" type="button">
+          <span class="nav-dot"></span>驱动盘图鉴
         </button>
         <button class="nav-pill" data-view="endgame" type="button">
           <span class="nav-dot"></span>危局 &amp; 战线
@@ -98,7 +104,68 @@
       <div id="agent-detail-panel" class="agent-detail-panel hidden"></div>
     </section>
 
-    <!-- ==================== 视图 2：当期危局 & 防卫战线 Boss 信息 ==================== -->
+    <!-- ==================== 视图 2：音擎（武器）图鉴 ==================== -->
+    <section id="view-wengines" class="view-section">
+      <div class="hero-banner tilt-card">
+        <div class="hero-copy">
+          <div class="eyebrow">W-ENGINE ARCHIVE · LV.60 FULL STATS</div>
+          <h2>全音擎（武器）图鉴速查</h2>
+          <p>收录全部 S / A / B 级音擎 60 级满突基础数值与副词条，点击下方推荐代理人头像可直接跳去查看对应配装。</p>
+        </div>
+        <div class="hero-stats" id="wengine-summary"></div>
+      </div>
+
+      <div class="filter-panel">
+        <div class="filter-row">
+          <div class="filter-group">
+            <span class="filter-label">稀有度</span>
+            <div class="chip-list" id="filter-wengine-rarity">
+              <button class="filter-chip active" data-value="all" type="button">全部</button>
+              <button class="filter-chip" data-value="S" type="button">S 级</button>
+              <button class="filter-chip" data-value="A" type="button">A 级</button>
+              <button class="filter-chip" data-value="B" type="button">B 级</button>
+            </div>
+          </div>
+          <div class="filter-group">
+            <span class="filter-label">特性</span>
+            <div class="chip-list" id="filter-wengine-specialty"></div>
+          </div>
+        </div>
+        <div class="search-row">
+          <div class="search-box">
+            <span class="search-icon">⌕</span>
+            <input id="wengine-search" type="text" placeholder="搜索音擎名称或副词条（例如：深海访客、暴击率、异常精通）..." />
+          </div>
+        </div>
+      </div>
+
+      <div id="wengine-grid" class="catalog-grid"></div>
+    </section>
+
+    <!-- ==================== 视图 3：驱动盘（音频磁盘）图鉴 ==================== -->
+    <section id="view-discs" class="view-section">
+      <div class="hero-banner tilt-card">
+        <div class="hero-copy">
+          <div class="eyebrow">DRIVE DISC CATALOG · 2PC &amp; 4PC EFFECTS</div>
+          <h2>全驱动盘套装效果与搭配速查</h2>
+          <p>鼠标划过圆盘试试旋转动效~ 支持按 2件套/4件套关键词搜词条，点击适配代理人头像即可直达详细配装。</p>
+        </div>
+        <div class="hero-stats" id="disc-summary"></div>
+      </div>
+
+      <div class="filter-panel">
+        <div class="search-row">
+          <div class="search-box">
+            <span class="search-icon">⌕</span>
+            <input id="disc-search" type="text" placeholder="搜索驱动盘名称、2件/4件效果关键词（例如：暴击、以太、贯穿、异常、回能）..." />
+          </div>
+        </div>
+      </div>
+
+      <div id="disc-grid" class="catalog-grid discs"></div>
+    </section>
+
+    <!-- ==================== 视图 4：当期危局 & 防卫战线 Boss 信息 ==================== -->
     <section id="view-endgame" class="view-section">
       <div class="hero-banner tilt-card">
         <div class="hero-copy">
@@ -239,8 +306,8 @@
     <p>本站为 <strong>乔禾禾 (qiao-hehe)</strong> 搭建的非盈利玩家攻略站 · 游戏素材与基础数值整理致谢开源项目 <code>frzyc/genshin-optimizer</code> (MIT) · 游戏版权归米哈游 / HoYoverse 所有</p>
   </footer>
 
-  <script src="scripts/icons.js?v=3.4.2"></script>
-  <script src="scripts/effects.js?v=3.4.2"></script>
-  <script src="scripts/app.js?v=3.4.2"></script>
+  <script src="scripts/icons.js?v=3.4.3"></script>
+  <script src="scripts/effects.js?v=3.4.3"></script>
+  <script src="scripts/app.js?v=3.4.3"></script>
 </body>
 </html>

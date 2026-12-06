@@ -1,0 +1,431 @@
+{
+  "total": 30,
+  "discs": [
+    {
+      "id": "WoodpeckerElectro",
+      "name": "啄木鸟电音",
+      "enName": "WoodpeckerElectro",
+      "set2": "暴击率 +8%",
+      "set4": "普攻/闪避反击/强化E命中触发暴击时，各自提供 9% 攻击力加成（持续6秒）。",
+      "iconUrl": "assets/discs/WoodpeckerElectro.png",
+      "recommendedFor": [
+        "ellen",
+        "miyabi",
+        "evelyn",
+        "soldier11",
+        "harumasa",
+        "yeshunguang",
+        "zhuyuan",
+        "billy",
+        "nekomata",
+        "anton",
+        "hugo",
+        "soldier0anby",
+        "cissia",
+        "pyrois",
+        "sigrid",
+        "claret",
+        "severian"
+      ]
+    },
+    {
+      "id": "PufferElectro",
+      "name": "河豚电音",
+      "enName": "PufferElectro",
+      "set2": "穿透率 +8%",
+      "set4": "终结技伤害提升 20%，发动终结技后攻击力额外提升 15%。",
+      "iconUrl": "assets/discs/PufferElectro.png",
+      "recommendedFor": [
+        "rina"
+      ]
+    },
+    {
+      "id": "ShockstarDisco",
+      "name": "震星迪斯科",
+      "enName": "ShockstarDisco",
+      "set2": "冲击力 +6%",
+      "set4": "普通攻击、冲刺攻击与闪避反击对主要目标造成的失衡值提升 20%。",
+      "iconUrl": "assets/discs/ShockstarDisco.png",
+      "recommendedFor": [
+        "lycaon",
+        "qingyi",
+        "caesar",
+        "anby",
+        "koleda",
+        "lighter",
+        "pulchra",
+        "trigger",
+        "jufufu",
+        "dialyn",
+        "nangongyu",
+        "norma",
+        "roxy"
+      ]
+    },
+    {
+      "id": "FreedomBlues",
+      "name": "自由蓝调",
+      "enName": "FreedomBlues",
+      "set2": "异常精通 +30",
+      "set4": "强化特殊技命中敌人时，使目标对应属性的异常积蓄抗性降低 20%（持续8秒）。",
+      "iconUrl": "assets/discs/FreedomBlues.png",
+      "recommendedFor": [
+        "phoenix",
+        "burnice",
+        "yanagi",
+        "jane",
+        "vivian",
+        "remielle",
+        "velina",
+        "grace",
+        "piper",
+        "alice",
+        "promeia"
+      ]
+    },
+    {
+      "id": "HormonePunk",
+      "name": "激素朋克",
+      "enName": "HormonePunk",
+      "set2": "攻击力 +10%",
+      "set4": "进入战斗或换人上场时攻击力提升 25%（持续10秒，每20秒触发一次）。",
+      "iconUrl": "assets/discs/HormonePunk.png",
+      "recommendedFor": [
+        "soukaku",
+        "corin",
+        "lucy",
+        "hugo"
+      ]
+    },
+    {
+      "id": "SoulRock",
+      "name": "灵魂摇滚",
+      "enName": "SoulRock",
+      "set2": "防御力 +16%",
+      "set4": "受到敌方攻击损失生命值时，受到的伤害降低 40%（持续2.5秒，15秒冷却）。",
+      "iconUrl": "assets/discs/SoulRock.png",
+      "recommendedFor": [
+        "ben"
+      ]
+    },
+    {
+      "id": "SwingJazz",
+      "name": "摇摆爵士",
+      "enName": "SwingJazz",
+      "set2": "能量自动回复 +20%",
+      "set4": "发动连携技或终结技时，全队造成的伤害提升 15%（持续12秒，不可叠加）。",
+      "iconUrl": "assets/discs/SwingJazz.png",
+      "recommendedFor": [
+        "lycaon",
+        "soukaku",
+        "qingyi",
+        "astra",
+        "anby",
+        "nicole",
+        "rina",
+        "ben",
+        "lucy",
+        "seth",
+        "panyinhu",
+        "yuzuha",
+        "sunna",
+        "roxy"
+      ]
+    },
+    {
+      "id": "ChaosJazz",
+      "name": "混沌爵士",
+      "enName": "ChaosJazz",
+      "set2": "异常精通 +30",
+      "set4": "火/电属性伤害提升 15%；位于后台时强化E与支援攻击伤害提升 20%，切回前场后保留 5 秒。",
+      "iconUrl": "assets/discs/ChaosJazz.png",
+      "recommendedFor": [
+        "phoenix",
+        "burnice",
+        "yanagi"
+      ]
+    },
+    {
+      "id": "ProtoPunk",
+      "name": "原始朋克",
+      "enName": "ProtoPunk",
+      "set2": "施加的护盾值 +15%",
+      "set4": "队伍中任意角色发动招架支援或回避支援时，全队造成伤害提升 15%（持续10秒）。",
+      "iconUrl": "assets/discs/ProtoPunk.png",
+      "recommendedFor": [
+        "caesar",
+        "seth",
+        "zhao",
+        "panyinhu"
+      ]
+    },
+    {
+      "id": "InfernoMetal",
+      "name": "炎狱重金属",
+      "enName": "InfernoMetal",
+      "set2": "火属性伤害 +10%",
+      "set4": "攻击命中处于「灼烧」状态下的敌人时，装备者暴击率提升 28%（持续8秒）。",
+      "iconUrl": "assets/discs/InfernoMetal.png",
+      "recommendedFor": [
+        "evelyn",
+        "soldier11",
+        "koleda",
+        "orphiemagus",
+        "manato",
+        "banyue"
+      ]
+    },
+    {
+      "id": "ChaoticMetal",
+      "name": "混沌重金属",
+      "enName": "ChaoticMetal",
+      "set2": "以太属性伤害 +10%",
+      "set4": "暴击伤害提升 20%；队伍触发侵蚀追加伤害时额外叠高暴伤（最多叠加 6 层）。",
+      "iconUrl": "assets/discs/ChaoticMetal.png",
+      "recommendedFor": [
+        "zhuyuan",
+        "nicole",
+        "aria"
+      ]
+    },
+    {
+      "id": "ThunderMetal",
+      "name": "雷暴重金属",
+      "enName": "ThunderMetal",
+      "set2": "电属性伤害 +10%",
+      "set4": "场上存在处于「感电」状态的敌人时，装备者攻击力提升 28%。",
+      "iconUrl": "assets/discs/ThunderMetal.png",
+      "recommendedFor": [
+        "yanagi",
+        "anton",
+        "grace",
+        "seed",
+        "cissia"
+      ]
+    },
+    {
+      "id": "PolarMetal",
+      "name": "极地重金属",
+      "enName": "PolarMetal",
+      "set2": "冰属性伤害 +10%",
+      "set4": "普通攻击与冲刺攻击伤害提升 20%；队伍触发「冻结」或「碎冰」时额外再提升 20%。",
+      "iconUrl": "assets/discs/PolarMetal.png",
+      "recommendedFor": [
+        "ellen",
+        "miyabi",
+        "yidhari",
+        "promeia"
+      ]
+    },
+    {
+      "id": "FangedMetal",
+      "name": "獠牙重金属",
+      "enName": "FangedMetal",
+      "set2": "物理属性伤害 +10%",
+      "set4": "队伍中任意角色对敌人施加「强击」效果时，装备者造成的伤害提升 35%（持续12秒）。",
+      "iconUrl": "assets/discs/FangedMetal.png",
+      "recommendedFor": [
+        "jane",
+        "billy",
+        "nekomata",
+        "corin",
+        "piper",
+        "alice",
+        "starlightbilly"
+      ]
+    },
+    {
+      "id": "BranchBladeSong",
+      "name": "折枝剑歌",
+      "enName": "BranchBladeSong",
+      "set2": "暴击伤害 +16%",
+      "set4": "异常掌控 ≥ 115 点时暴伤额外 +30%；队伍触发冻结/碎冰时装备者暴击率提升 12%。",
+      "iconUrl": "assets/discs/BranchBladeSong.png",
+      "recommendedFor": [
+        "miyabi",
+        "yixuan"
+      ]
+    },
+    {
+      "id": "AstralVoice",
+      "name": "静听嘉音",
+      "enName": "AstralVoice",
+      "set2": "攻击力 +10%",
+      "set4": "任意队友通过「快速支援」入场时全队获 1 层「嘉音」（每层增伤 8%，最多叠 3 层）。",
+      "iconUrl": "assets/discs/AstralVoice.png",
+      "recommendedFor": [
+        "astra"
+      ]
+    },
+    {
+      "id": "ShadowHarmony",
+      "name": "如影相随",
+      "enName": "ShadowHarmony",
+      "set2": "追加攻击/冲刺攻击伤害 +15%",
+      "set4": "追加攻击或冲刺攻击命中契合属性敌人时叠层提升攻击力与暴击率（最多 3 层，共 +12% 暴击与攻击）。",
+      "iconUrl": "assets/discs/ShadowHarmony.png",
+      "recommendedFor": [
+        "harumasa",
+        "orphiemagus",
+        "pulchra",
+        "trigger",
+        "soldier0anby"
+      ]
+    },
+    {
+      "id": "PhaethonsMelody",
+      "name": "法厄同之歌",
+      "enName": "PhaethonsMelody",
+      "set2": "异常掌控 +8%",
+      "set4": "队友发动强化特殊技时异常精通 +45；若发动者非自身则额外提高自身以太伤害。",
+      "iconUrl": "assets/discs/PhaethonsMelody.png",
+      "recommendedFor": [
+        "vivian"
+      ]
+    },
+    {
+      "id": "YunkuiTales",
+      "name": "云岿如我",
+      "enName": "YunkuiTales",
+      "set2": "生命值 +10%",
+      "set4": "发动强化E/连携/终结技可叠加暴击率（最多3层共+12%）并使「贯穿伤害」提升 10%。",
+      "iconUrl": "assets/discs/YunkuiTales.png",
+      "recommendedFor": [
+        "yixuan",
+        "manato",
+        "lucia",
+        "yidhari",
+        "banyue",
+        "starlightbilly"
+      ]
+    },
+    {
+      "id": "KingOfTheSummit",
+      "name": "山大王",
+      "enName": "KingOfTheSummit",
+      "set2": "攻击造成的失衡值 +6%",
+      "set4": "「击破」角色发动强化E/连携时全队暴伤提升 15%（暴击率 ≥ 50% 时额外再 +15% 全队暴伤）。",
+      "iconUrl": "assets/discs/KingOfTheSummit.png",
+      "recommendedFor": [
+        "lighter",
+        "jufufu",
+        "dialyn",
+        "nangongyu",
+        "norma"
+      ]
+    },
+    {
+      "id": "DawnsBloom",
+      "name": "拂晓生花",
+      "enName": "DawnsBloom",
+      "set2": "普通攻击伤害 +15%",
+      "set4": "普攻伤害额外 +20%；「强攻」角色发动强化E或终结技后，普攻伤害再提升 20%（持续25秒）。",
+      "iconUrl": "assets/discs/DawnsBloom.png",
+      "recommendedFor": [
+        "seed"
+      ]
+    },
+    {
+      "id": "MoonlightLullaby",
+      "name": "月光骑士颂",
+      "enName": "MoonlightLullaby",
+      "set2": "能量自动回复 +20%",
+      "set4": "「支援」角色发动强化特殊技或终结技时，全队造成的伤害提升 18%（持续25秒）。",
+      "iconUrl": "assets/discs/MoonlightLullaby.png",
+      "recommendedFor": [
+        "yuzuha",
+        "lucia",
+        "sunna"
+      ]
+    },
+    {
+      "id": "WhiteWaterBallad",
+      "name": "沧浪行歌",
+      "enName": "WhiteWaterBallad",
+      "set2": "物理属性伤害 +10%",
+      "set4": "处于「以太帷幕」中时暴击率 +10%（离场仍保留15秒）；「强攻」开启/延长帷幕再加 10% 暴击与 10% 攻击。",
+      "iconUrl": "assets/discs/WhiteWaterBallad.png",
+      "recommendedFor": [
+        "yeshunguang"
+      ]
+    },
+    {
+      "id": "ShiningAria",
+      "name": "流光咏叹",
+      "enName": "ShiningAria",
+      "set2": "以太属性伤害 +10%",
+      "set4": "普攻命中时异常精通 +36 点；场上存在失衡敌人时造成伤害提升 25%。",
+      "iconUrl": "assets/discs/ShiningAria.png",
+      "recommendedFor": [
+        "aria"
+      ]
+    },
+    {
+      "id": "BunnyInWonderland",
+      "name": "兔影奇境",
+      "enName": "BunnyInWonderland",
+      "set2": "生命值 +10%",
+      "set4": "为「防护」角色提供高额护盾/生命联动增益与全队增伤收益。",
+      "iconUrl": "assets/discs/BunnyInWonderland.png",
+      "recommendedFor": [
+        "zhao"
+      ]
+    },
+    {
+      "id": "NotesFromTheChained",
+      "name": "链锁乐章",
+      "enName": "NotesFromTheChained",
+      "set2": "冰属性伤害 +10%",
+      "set4": "强化连段与冰属性直伤输出增益套装。",
+      "iconUrl": "assets/discs/NotesFromTheChained.png",
+      "recommendedFor": [
+        "sigrid"
+      ]
+    },
+    {
+      "id": "WutheringSalon",
+      "name": "啸风沙龙",
+      "enName": "WutheringSalon",
+      "set2": "风属性伤害 +10%",
+      "set4": "提升风属性直伤与高频爆发输出收益。",
+      "iconUrl": "assets/discs/WutheringSalon.png",
+      "recommendedFor": [
+        "severian"
+      ]
+    },
+    {
+      "id": "TheSkyAblaze",
+      "name": "炽天焚空",
+      "enName": "TheSkyAblaze",
+      "set2": "以太属性伤害 +10%",
+      "set4": "提升高机动强攻爆发与属性技能伤害。",
+      "iconUrl": "assets/discs/TheSkyAblaze.png",
+      "recommendedFor": [
+        "pyrois"
+      ]
+    },
+    {
+      "id": "FeatheredFate",
+      "name": "谶羽之誓",
+      "enName": "FeatheredFate",
+      "set2": "异常精通 +30",
+      "set4": "大幅强化流明/风属性异常积蓄与「耀变 / 异化」结算伤害。",
+      "iconUrl": "assets/discs/FeatheredFate.png",
+      "recommendedFor": [
+        "remielle",
+        "velina"
+      ]
+    },
+    {
+      "id": "ThornedRose",
+      "name": "荆棘玫瑰",
+      "enName": "ThornedRose",
+      "set2": "防御力 +16%",
+      "set4": "「锋御」特性核心套装，提供高额防御转换与锐化伤害无视防御加成。",
+      "iconUrl": "assets/discs/ThornedRose.png",
+      "recommendedFor": [
+        "claret"
+      ]
+    }
+  ]
+}

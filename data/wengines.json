@@ -1,0 +1,1430 @@
+{
+  "total": 103,
+  "wengines": [
+    {
+      "id": "TheBrimstone",
+      "name": "硫磺石",
+      "enName": "The Brimstone",
+      "rarity": "S",
+      "specialty": "attack",
+      "baseLabel": "基础攻击力",
+      "baseValueLv60": 684,
+      "secondStatText": "攻击力% +30.0%",
+      "iconUrl": "assets/wengines/TheBrimstone.png",
+      "recommendedFor": [
+        "ellen",
+        "evelyn",
+        "soldier11",
+        "yeshunguang"
+      ]
+    },
+    {
+      "id": "FusionCompiler",
+      "name": "嵌合编译器",
+      "enName": "Fusion Compiler",
+      "rarity": "S",
+      "specialty": "anomaly",
+      "baseLabel": "基础攻击力",
+      "baseValueLv60": 684,
+      "secondStatText": "穿透率 +24.0%",
+      "iconUrl": "assets/wengines/FusionCompiler.png",
+      "recommendedFor": [
+        "yanagi",
+        "grace"
+      ]
+    },
+    {
+      "id": "Timeweaver",
+      "name": "时流贤者",
+      "enName": "Timeweaver",
+      "rarity": "S",
+      "specialty": "anomaly",
+      "baseLabel": "基础攻击力",
+      "baseValueLv60": 714,
+      "secondStatText": "攻击力% +30.0%",
+      "iconUrl": "assets/wengines/Timeweaver.png",
+      "recommendedFor": [
+        "yanagi",
+        "velina"
+      ]
+    },
+    {
+      "id": "AngelInTheShell",
+      "name": "壳中之灵",
+      "enName": "Angel in the Shell",
+      "rarity": "S",
+      "specialty": "anomaly",
+      "baseLabel": "基础攻击力",
+      "baseValueLv60": 714,
+      "secondStatText": "异常掌控 +30.0%",
+      "iconUrl": "assets/wengines/AngelInTheShell.png",
+      "recommendedFor": [
+        "phoenix",
+        "aria"
+      ]
+    },
+    {
+      "id": "SteelCushion",
+      "name": "钢铁肉垫",
+      "enName": "Steel Cushion",
+      "rarity": "S",
+      "specialty": "attack",
+      "baseLabel": "基础攻击力",
+      "baseValueLv60": 684,
+      "secondStatText": "暴击率 +24.0%",
+      "iconUrl": "assets/wengines/SteelCushion.png",
+      "recommendedFor": [
+        "nekomata"
+      ]
+    },
+    {
+      "id": "KrakensCradle",
+      "name": "海妖摇篮",
+      "enName": "Kraken's Cradle",
+      "rarity": "S",
+      "specialty": "rupture",
+      "baseLabel": "基础攻击力",
+      "baseValueLv60": 714,
+      "secondStatText": "生命值% +30.0%",
+      "iconUrl": "assets/wengines/KrakensCradle.png",
+      "recommendedFor": [
+        "yidhari"
+      ]
+    },
+    {
+      "id": "TusksOfFury",
+      "name": "奔袭獠牙",
+      "enName": "Tusks of Fury",
+      "rarity": "S",
+      "specialty": "defense",
+      "baseLabel": "基础攻击力",
+      "baseValueLv60": 714,
+      "secondStatText": "冲击力 +18.0%",
+      "iconUrl": "assets/wengines/TusksOfFury.png",
+      "recommendedFor": [
+        "caesar"
+      ]
+    },
+    {
+      "id": "HailstormShrine",
+      "name": "霰落星殿",
+      "enName": "Hailstorm Shrine",
+      "rarity": "S",
+      "specialty": "anomaly",
+      "baseLabel": "基础攻击力",
+      "baseValueLv60": 744,
+      "secondStatText": "暴击率 +24.0%",
+      "iconUrl": "assets/wengines/HailstormShrine.png",
+      "recommendedFor": [
+        "miyabi"
+      ]
+    },
+    {
+      "id": "HellfireGears",
+      "name": "燃狱齿轮",
+      "enName": "Hellfire Gears",
+      "rarity": "S",
+      "specialty": "stun",
+      "baseLabel": "基础攻击力",
+      "baseValueLv60": 684,
+      "secondStatText": "冲击力 +18.0%",
+      "iconUrl": "assets/wengines/HellfireGears.png",
+      "recommendedFor": [
+        "koleda"
+      ]
+    },
+    {
+      "id": "TheRestrained",
+      "name": "拘缚者",
+      "enName": "The Restrained",
+      "rarity": "S",
+      "specialty": "stun",
+      "baseLabel": "基础攻击力",
+      "baseValueLv60": 684,
+      "secondStatText": "冲击力 +18.0%",
+      "iconUrl": "assets/wengines/TheRestrained.png",
+      "recommendedFor": [
+        "lycaon"
+      ]
+    },
+    {
+      "id": "BlazingLaurel",
+      "name": "焰心桂冠",
+      "enName": "Blazing Laurel",
+      "rarity": "S",
+      "specialty": "stun",
+      "baseLabel": "基础攻击力",
+      "baseValueLv60": 714,
+      "secondStatText": "冲击力 +18.0%",
+      "iconUrl": "assets/wengines/BlazingLaurel.png",
+      "recommendedFor": [
+        "lighter"
+      ]
+    },
+    {
+      "id": "FlamemakerShaker",
+      "name": "灼心摇壶",
+      "enName": "Flamemaker Shaker",
+      "rarity": "S",
+      "specialty": "anomaly",
+      "baseLabel": "基础攻击力",
+      "baseValueLv60": 714,
+      "secondStatText": "攻击力% +30.0%",
+      "iconUrl": "assets/wengines/FlamemakerShaker.png",
+      "recommendedFor": [
+        "burnice"
+      ]
+    },
+    {
+      "id": "DeepSeaVisitor",
+      "name": "深海访客",
+      "enName": "Deep Sea Visitor",
+      "rarity": "S",
+      "specialty": "attack",
+      "baseLabel": "基础攻击力",
+      "baseValueLv60": 714,
+      "secondStatText": "暴击率 +24.0%",
+      "iconUrl": "assets/wengines/DeepSeaVisitor.png",
+      "recommendedFor": [
+        "ellen"
+      ]
+    },
+    {
+      "id": "ZanshinHerbCase",
+      "name": "残心青囊",
+      "enName": "Zanshin Herb Case",
+      "rarity": "S",
+      "specialty": "attack",
+      "baseLabel": "基础攻击力",
+      "baseValueLv60": 714,
+      "secondStatText": "暴击伤害 +48.0%",
+      "iconUrl": "assets/wengines/ZanshinHerbCase.png",
+      "recommendedFor": [
+        "harumasa"
+      ]
+    },
+    {
+      "id": "WeepingCradle",
+      "name": "啜泣摇篮",
+      "enName": "Weeping Cradle",
+      "rarity": "S",
+      "specialty": "support",
+      "baseLabel": "基础攻击力",
+      "baseValueLv60": 684,
+      "secondStatText": "穿透率 +24.0%",
+      "iconUrl": "assets/wengines/WeepingCradle.png",
+      "recommendedFor": [
+        "rina"
+      ]
+    },
+    {
+      "id": "RiotSuppressorMarkVI",
+      "name": "防暴者Ⅵ型",
+      "enName": "Riot Suppressor Mark VI",
+      "rarity": "S",
+      "specialty": "attack",
+      "baseLabel": "基础攻击力",
+      "baseValueLv60": 714,
+      "secondStatText": "暴击伤害 +48.0%",
+      "iconUrl": "assets/wengines/RiotSuppressorMarkVI.png",
+      "recommendedFor": [
+        "zhuyuan"
+      ]
+    },
+    {
+      "id": "IceJadeTeapot",
+      "name": "玉壶青冰",
+      "enName": "Ice-Jade Teapot",
+      "rarity": "S",
+      "specialty": "stun",
+      "baseLabel": "基础攻击力",
+      "baseValueLv60": 714,
+      "secondStatText": "冲击力 +18.0%",
+      "iconUrl": "assets/wengines/IceJadeTeapot.png",
+      "recommendedFor": [
+        "qingyi"
+      ]
+    },
+    {
+      "id": "SharpenedStinger",
+      "name": "淬锋钳刺",
+      "enName": "Sharpened Stinger",
+      "rarity": "S",
+      "specialty": "anomaly",
+      "baseLabel": "基础攻击力",
+      "baseValueLv60": 714,
+      "secondStatText": "异常精通 +90",
+      "iconUrl": "assets/wengines/SharpenedStinger.png",
+      "recommendedFor": [
+        "jane"
+      ]
+    },
+    {
+      "id": "MyriadEclipse",
+      "name": "千面日陨",
+      "enName": "Myriad Eclipse",
+      "rarity": "S",
+      "specialty": "attack",
+      "baseLabel": "基础攻击力",
+      "baseValueLv60": 714,
+      "secondStatText": "暴击率 +24.0%",
+      "iconUrl": "assets/wengines/MyriadEclipse.png",
+      "recommendedFor": [
+        "hugo"
+      ]
+    },
+    {
+      "id": "BellicoseBlaze",
+      "name": "啸风炙焰",
+      "enName": "Bellicose Blaze",
+      "rarity": "S",
+      "specialty": "attack",
+      "baseLabel": "基础攻击力",
+      "baseValueLv60": 714,
+      "secondStatText": "能量回复 +60.0%",
+      "iconUrl": "assets/wengines/BellicoseBlaze.png",
+      "recommendedFor": [
+        "orphiemagus"
+      ]
+    },
+    {
+      "id": "ElegantVanity",
+      "name": "玲珑妆匣",
+      "enName": "Elegant Vanity",
+      "rarity": "S",
+      "specialty": "support",
+      "baseLabel": "基础攻击力",
+      "baseValueLv60": 714,
+      "secondStatText": "攻击力% +30.0%",
+      "iconUrl": "assets/wengines/ElegantVanity.png",
+      "recommendedFor": [
+        "astra"
+      ]
+    },
+    {
+      "id": "HeartstringNocturne",
+      "name": "心弦夜响",
+      "enName": "Heartstring Nocturne",
+      "rarity": "S",
+      "specialty": "attack",
+      "baseLabel": "基础攻击力",
+      "baseValueLv60": 714,
+      "secondStatText": "暴击率 +24.0%",
+      "iconUrl": "assets/wengines/HeartstringNocturne.png",
+      "recommendedFor": [
+        "evelyn"
+      ]
+    },
+    {
+      "id": "FlightOfFancy",
+      "name": "飞鸟星梦",
+      "enName": "Flight of Fancy",
+      "rarity": "S",
+      "specialty": "anomaly",
+      "baseLabel": "基础攻击力",
+      "baseValueLv60": 714,
+      "secondStatText": "异常精通 +90",
+      "iconUrl": "assets/wengines/FlightOfFancy.png",
+      "recommendedFor": [
+        "vivian"
+      ]
+    },
+    {
+      "id": "HalfSugarBunny",
+      "name": "半糖雪兔",
+      "enName": "Half-Sugar Bunny",
+      "rarity": "S",
+      "specialty": "defense",
+      "baseLabel": "基础攻击力",
+      "baseValueLv60": 714,
+      "secondStatText": "生命值% +30.0%",
+      "iconUrl": "assets/wengines/HalfSugarBunny.png",
+      "recommendedFor": [
+        "zhao"
+      ]
+    },
+    {
+      "id": "SpectralGaze",
+      "name": "索魂影眸",
+      "enName": "Spectral Gaze",
+      "rarity": "S",
+      "specialty": "stun",
+      "baseLabel": "基础攻击力",
+      "baseValueLv60": 714,
+      "secondStatText": "暴击率 +24.0%",
+      "iconUrl": "assets/wengines/SpectralGaze.png",
+      "recommendedFor": [
+        "trigger"
+      ]
+    },
+    {
+      "id": "QingmingBirdcage",
+      "name": "青溟笼舍",
+      "enName": "Qingming Birdcage",
+      "rarity": "S",
+      "specialty": "rupture",
+      "baseLabel": "基础攻击力",
+      "baseValueLv60": 744,
+      "secondStatText": "生命值% +30.0%",
+      "iconUrl": "assets/wengines/QingmingBirdcage.png",
+      "recommendedFor": [
+        "yixuan"
+      ]
+    },
+    {
+      "id": "SeveredInnocence",
+      "name": "牺牲洁纯",
+      "enName": "Severed Innocence",
+      "rarity": "S",
+      "specialty": "attack",
+      "baseLabel": "基础攻击力",
+      "baseValueLv60": 714,
+      "secondStatText": "暴击伤害 +48.0%",
+      "iconUrl": "assets/wengines/SeveredInnocence.png",
+      "recommendedFor": [
+        "soldier0anby"
+      ]
+    },
+    {
+      "id": "RoaringFurnace",
+      "name": "福虓炉炉",
+      "enName": "Roaring Fur-nace",
+      "rarity": "S",
+      "specialty": "stun",
+      "baseLabel": "基础攻击力",
+      "baseValueLv60": 714,
+      "secondStatText": "攻击力% +30.0%",
+      "iconUrl": "assets/wengines/RoaringFurnace.png",
+      "recommendedFor": [
+        "jufufu"
+      ]
+    },
+    {
+      "id": "PracticedPerfection",
+      "name": "十方锻星",
+      "enName": "Practiced Perfection",
+      "rarity": "S",
+      "specialty": "anomaly",
+      "baseLabel": "基础攻击力",
+      "baseValueLv60": 714,
+      "secondStatText": "攻击力% +30.0%",
+      "iconUrl": "assets/wengines/PracticedPerfection.png",
+      "recommendedFor": [
+        "alice"
+      ]
+    },
+    {
+      "id": "Metanukimorphosis",
+      "name": "狸法七变化",
+      "enName": "Metanukimorphosis",
+      "rarity": "S",
+      "specialty": "support",
+      "baseLabel": "基础攻击力",
+      "baseValueLv60": 714,
+      "secondStatText": "能量回复 +60.0%",
+      "iconUrl": "assets/wengines/Metanukimorphosis.png",
+      "recommendedFor": [
+        "yuzuha"
+      ]
+    },
+    {
+      "id": "CloudcleaveRadiance",
+      "name": "云霓孤光",
+      "enName": "Cloudcleave Radiance",
+      "rarity": "S",
+      "specialty": "attack",
+      "baseLabel": "基础攻击力",
+      "baseValueLv60": 744,
+      "secondStatText": "暴击伤害 +48.0%",
+      "iconUrl": "assets/wengines/CloudcleaveRadiance.png",
+      "recommendedFor": [
+        "yeshunguang"
+      ]
+    },
+    {
+      "id": "DreamlitHearth",
+      "name": "铸梦炉谣",
+      "enName": "Dreamlit Hearth",
+      "rarity": "S",
+      "specialty": "support",
+      "baseLabel": "基础攻击力",
+      "baseValueLv60": 714,
+      "secondStatText": "生命值% +30.0%",
+      "iconUrl": "assets/wengines/DreamlitHearth.png",
+      "recommendedFor": [
+        "lucia"
+      ]
+    },
+    {
+      "id": "CordisGermina",
+      "name": "机心萌芽",
+      "enName": "Cordis Germina",
+      "rarity": "S",
+      "specialty": "attack",
+      "baseLabel": "基础攻击力",
+      "baseValueLv60": 714,
+      "secondStatText": "暴击率 +24.0%",
+      "iconUrl": "assets/wengines/CordisGermina.png",
+      "recommendedFor": [
+        "seed"
+      ]
+    },
+    {
+      "id": "WrathfulVajra",
+      "name": "怒目金刚",
+      "enName": "Wrathful Vajra",
+      "rarity": "S",
+      "specialty": "rupture",
+      "baseLabel": "基础攻击力",
+      "baseValueLv60": 714,
+      "secondStatText": "生命值% +30.0%",
+      "iconUrl": "assets/wengines/WrathfulVajra.png",
+      "recommendedFor": [
+        "banyue"
+      ]
+    },
+    {
+      "id": "YesterdayCalls",
+      "name": "昨夜来电",
+      "enName": "Yesterday Calls",
+      "rarity": "S",
+      "specialty": "stun",
+      "baseLabel": "基础攻击力",
+      "baseValueLv60": 714,
+      "secondStatText": "暴击率 +24.0%",
+      "iconUrl": "assets/wengines/YesterdayCalls.png",
+      "recommendedFor": [
+        "dialyn"
+      ]
+    },
+    {
+      "id": "Thoughtbop",
+      "name": "思绪漫泡",
+      "enName": "Thoughtbop",
+      "rarity": "S",
+      "specialty": "support",
+      "baseLabel": "基础攻击力",
+      "baseValueLv60": 714,
+      "secondStatText": "能量回复 +60.0%",
+      "iconUrl": "assets/wengines/Thoughtbop.png",
+      "recommendedFor": [
+        "sunna"
+      ]
+    },
+    {
+      "id": "StarlightRiderFaceplate",
+      "name": "星徽骑士面甲",
+      "enName": "Starlight Rider Faceplate",
+      "rarity": "S",
+      "specialty": "rupture",
+      "baseLabel": "基础攻击力",
+      "baseValueLv60": 714,
+      "secondStatText": "生命值% +30.0%",
+      "iconUrl": "assets/wengines/StarlightRiderFaceplate.png",
+      "recommendedFor": [
+        "starlightbilly"
+      ]
+    },
+    {
+      "id": "FrostfallSickle",
+      "name": "霜落镰",
+      "enName": "Frostfall Sickle",
+      "rarity": "S",
+      "specialty": "anomaly",
+      "baseLabel": "基础攻击力",
+      "baseValueLv60": 714,
+      "secondStatText": "异常掌控 +30.0%",
+      "iconUrl": "assets/wengines/FrostfallSickle.png",
+      "recommendedFor": [
+        "promeia"
+      ]
+    },
+    {
+      "id": "SolExuvia",
+      "name": "日蜕",
+      "enName": "Sol Exuvia",
+      "rarity": "S",
+      "specialty": "attack",
+      "baseLabel": "基础攻击力",
+      "baseValueLv60": 714,
+      "secondStatText": "攻击力% +30.0%",
+      "iconUrl": "assets/wengines/SolExuvia.png",
+      "recommendedFor": [
+        "severian"
+      ]
+    },
+    {
+      "id": "ChiefSidekick",
+      "name": "首领副手",
+      "enName": "Chief Sidekick",
+      "rarity": "S",
+      "specialty": "stun",
+      "baseLabel": "基础攻击力",
+      "baseValueLv60": 714,
+      "secondStatText": "暴击率 +24.0%",
+      "iconUrl": "assets/wengines/ChiefSidekick.png",
+      "recommendedFor": [
+        "norma"
+      ]
+    },
+    {
+      "id": "OdeOfResurrectedWings",
+      "name": "空羽复归之诗",
+      "enName": "Ode of Resurrected Wings",
+      "rarity": "S",
+      "specialty": "anomaly",
+      "baseLabel": "基础攻击力",
+      "baseValueLv60": 744,
+      "secondStatText": "攻击力% +36.0%",
+      "iconUrl": "assets/wengines/OdeOfResurrectedWings.png",
+      "recommendedFor": [
+        "remielle"
+      ]
+    },
+    {
+      "id": "CrimsonThirst",
+      "name": "绯渴",
+      "enName": "Crimson Thirst",
+      "rarity": "S",
+      "specialty": "armorer",
+      "baseLabel": "基础防御力",
+      "baseValueLv60": 431,
+      "secondStatText": "防御力% +48.0%",
+      "iconUrl": "assets/wengines/CrimsonThirst.png",
+      "recommendedFor": [
+        "claret"
+      ]
+    },
+    {
+      "id": "CrimsonMoonCasket",
+      "name": "绯月灵匣",
+      "enName": "Crimson Moon Casket",
+      "rarity": "S",
+      "specialty": "stun",
+      "baseLabel": "基础攻击力",
+      "baseValueLv60": 714,
+      "secondStatText": "能量回复 +60.0%",
+      "iconUrl": "assets/wengines/CrimsonMoonCasket.png",
+      "recommendedFor": [
+        "pyrois"
+      ]
+    },
+    {
+      "id": "NeonFantasies",
+      "name": "Neon Fantasies",
+      "enName": "Neon Fantasies",
+      "rarity": "S",
+      "specialty": "stun",
+      "baseLabel": "基础攻击力",
+      "baseValueLv60": 714,
+      "secondStatText": "异常掌控 +30.0%",
+      "iconUrl": "assets/wengines/NeonFantasies.png",
+      "recommendedFor": []
+    },
+    {
+      "id": "SerpentineSeeker",
+      "name": "Serpentine Seeker",
+      "enName": "Serpentine Seeker",
+      "rarity": "S",
+      "specialty": "attack",
+      "baseLabel": "基础攻击力",
+      "baseValueLv60": 714,
+      "secondStatText": "能量回复 +60.0%",
+      "iconUrl": "assets/wengines/SerpentineSeeker.png",
+      "recommendedFor": []
+    },
+    {
+      "id": "JoyauDore",
+      "name": "Joyau Dore",
+      "enName": "Joyau Dore",
+      "rarity": "S",
+      "specialty": "anomaly",
+      "baseLabel": "基础攻击力",
+      "baseValueLv60": 714,
+      "secondStatText": "能量回复 +60.0%",
+      "iconUrl": "assets/wengines/JoyauDore.png",
+      "recommendedFor": []
+    },
+    {
+      "id": "KnightsExtolment",
+      "name": "Knight's Extolment",
+      "enName": "Knight's Extolment",
+      "rarity": "S",
+      "specialty": "attack",
+      "baseLabel": "基础攻击力",
+      "baseValueLv60": 714,
+      "secondStatText": "暴击伤害 +48.0%",
+      "iconUrl": "assets/wengines/KnightsExtolment.png",
+      "recommendedFor": []
+    },
+    {
+      "id": "IncarceratingGrip",
+      "name": "Incarcerating Grip",
+      "enName": "Incarcerating Grip",
+      "rarity": "S",
+      "specialty": "attack",
+      "baseLabel": "基础攻击力",
+      "baseValueLv60": 714,
+      "secondStatText": "暴击率 +24.0%",
+      "iconUrl": "assets/wengines/IncarceratingGrip.png",
+      "recommendedFor": []
+    },
+    {
+      "id": "PlumeOfRebirth",
+      "name": "Plume of Rebirth",
+      "enName": "Plume of Rebirth",
+      "rarity": "S",
+      "specialty": "anomaly",
+      "baseLabel": "基础攻击力",
+      "baseValueLv60": 714,
+      "secondStatText": "异常掌控 +30.0%",
+      "iconUrl": "assets/wengines/PlumeOfRebirth.png",
+      "recommendedFor": []
+    },
+    {
+      "id": "PreciousFossilizedCore",
+      "name": "贵重骨核",
+      "enName": "Precious Fossilized Core",
+      "rarity": "A",
+      "specialty": "stun",
+      "baseLabel": "基础攻击力",
+      "baseValueLv60": 595,
+      "secondStatText": "冲击力 +15.0%",
+      "iconUrl": "assets/wengines/PreciousFossilizedCore.png",
+      "recommendedFor": [
+        "lycaon",
+        "qingyi",
+        "caesar",
+        "anby",
+        "koleda",
+        "ben",
+        "lighter",
+        "seth",
+        "pulchra",
+        "trigger",
+        "zhao",
+        "jufufu",
+        "panyinhu",
+        "dialyn",
+        "nangongyu",
+        "norma",
+        "roxy"
+      ]
+    },
+    {
+      "id": "StarlightEngine",
+      "name": "星徽引擎",
+      "enName": "Starlight Engine",
+      "rarity": "A",
+      "specialty": "attack",
+      "baseLabel": "基础攻击力",
+      "baseValueLv60": 595,
+      "secondStatText": "攻击力% +25.0%",
+      "iconUrl": "assets/wengines/StarlightEngine.png",
+      "recommendedFor": [
+        "soldier11",
+        "zhuyuan",
+        "billy",
+        "nekomata",
+        "corin",
+        "anton",
+        "hugo",
+        "orphiemagus",
+        "soldier0anby",
+        "seed",
+        "cissia",
+        "pyrois",
+        "sigrid",
+        "severian"
+      ]
+    },
+    {
+      "id": "WeepingGemini",
+      "name": "双生泣星",
+      "enName": "Weeping Gemini",
+      "rarity": "A",
+      "specialty": "anomaly",
+      "baseLabel": "基础攻击力",
+      "baseValueLv60": 595,
+      "secondStatText": "攻击力% +25.0%",
+      "iconUrl": "assets/wengines/WeepingGemini.png",
+      "recommendedFor": [
+        "miyabi",
+        "burnice",
+        "jane",
+        "vivian",
+        "remielle",
+        "velina",
+        "grace",
+        "piper",
+        "alice",
+        "aria",
+        "promeia"
+      ]
+    },
+    {
+      "id": "KaboomTheCannon",
+      "name": "好斗的阿炮",
+      "enName": "Kaboom the Cannon",
+      "rarity": "A",
+      "specialty": "support",
+      "baseLabel": "基础攻击力",
+      "baseValueLv60": 625,
+      "secondStatText": "能量回复 +50.0%",
+      "iconUrl": "assets/wengines/KaboomTheCannon.png",
+      "recommendedFor": [
+        "astra",
+        "nicole",
+        "rina",
+        "lucy",
+        "yuzuha",
+        "lucia",
+        "sunna"
+      ]
+    },
+    {
+      "id": "CannonRotor",
+      "name": "加农转子",
+      "enName": "Cannon Rotor",
+      "rarity": "A",
+      "specialty": "attack",
+      "baseLabel": "基础攻击力",
+      "baseValueLv60": 595,
+      "secondStatText": "暴击率 +20.0%",
+      "iconUrl": "assets/wengines/CannonRotor.png",
+      "recommendedFor": [
+        "ellen",
+        "yixuan",
+        "manato",
+        "yidhari",
+        "banyue",
+        "starlightbilly",
+        "claret"
+      ]
+    },
+    {
+      "id": "SliceOfTime",
+      "name": "时光切片",
+      "enName": "Slice of Time",
+      "rarity": "A",
+      "specialty": "support",
+      "baseLabel": "基础攻击力",
+      "baseValueLv60": 595,
+      "secondStatText": "穿透率 +20.0%",
+      "iconUrl": "assets/wengines/SliceOfTime.png",
+      "recommendedFor": [
+        "soukaku"
+      ]
+    },
+    {
+      "id": "ElectroLipGloss",
+      "name": "触电唇彩",
+      "enName": "Electro-Lip Gloss",
+      "rarity": "A",
+      "specialty": "anomaly",
+      "baseLabel": "基础攻击力",
+      "baseValueLv60": 595,
+      "secondStatText": "异常精通 +75",
+      "iconUrl": "assets/wengines/ElectroLipGloss.png",
+      "recommendedFor": [
+        "phoenix"
+      ]
+    },
+    {
+      "id": "BunnyBand",
+      "name": "兔兔发卡",
+      "enName": "Bunny Band",
+      "rarity": "A",
+      "specialty": "defense",
+      "baseLabel": "基础攻击力",
+      "baseValueLv60": 595,
+      "secondStatText": "防御力% +40.0%",
+      "iconUrl": "assets/wengines/BunnyBand.png",
+      "recommendedFor": [
+        "nangongyu"
+      ]
+    },
+    {
+      "id": "MarcatoDesire",
+      "name": "强音热望",
+      "enName": "Marcato Desire",
+      "rarity": "A",
+      "specialty": "attack",
+      "baseLabel": "基础攻击力",
+      "baseValueLv60": 595,
+      "secondStatText": "暴击率 +20.0%",
+      "iconUrl": "assets/wengines/MarcatoDesire.png",
+      "recommendedFor": [
+        "harumasa"
+      ]
+    },
+    {
+      "id": "CattyLuck",
+      "name": "猫运当头",
+      "enName": "Catty Luck",
+      "rarity": "A",
+      "specialty": "armorer",
+      "baseLabel": "基础防御力",
+      "baseValueLv60": 357,
+      "secondStatText": "防御力% +40.0%",
+      "iconUrl": "assets/wengines/CattyLuck.png",
+      "recommendedFor": [
+        "roxy"
+      ]
+    },
+    {
+      "id": "DemaraBatteryMarkII",
+      "name": "德玛拉电池Ⅱ型",
+      "enName": "Demara Battery Mark II",
+      "rarity": "A",
+      "specialty": "stun",
+      "baseLabel": "基础攻击力",
+      "baseValueLv60": 625,
+      "secondStatText": "冲击力 +15.0%",
+      "iconUrl": "assets/wengines/DemaraBatteryMarkII.png",
+      "recommendedFor": [
+        "anby"
+      ]
+    },
+    {
+      "id": "TheVault",
+      "name": "聚宝箱",
+      "enName": "The Vault",
+      "rarity": "A",
+      "specialty": "support",
+      "baseLabel": "基础攻击力",
+      "baseValueLv60": 625,
+      "secondStatText": "能量回复 +50.0%",
+      "iconUrl": "assets/wengines/TheVault.png",
+      "recommendedFor": [
+        "nicole"
+      ]
+    },
+    {
+      "id": "Housekeeper",
+      "name": "家政员",
+      "enName": "Housekeeper",
+      "rarity": "A",
+      "specialty": "attack",
+      "baseLabel": "基础攻击力",
+      "baseValueLv60": 625,
+      "secondStatText": "攻击力% +25.0%",
+      "iconUrl": "assets/wengines/Housekeeper.png",
+      "recommendedFor": [
+        "corin"
+      ]
+    },
+    {
+      "id": "StarlightEngineReplica",
+      "name": "仿制星徽引擎",
+      "enName": "Starlight Engine Replica",
+      "rarity": "A",
+      "specialty": "attack",
+      "baseLabel": "基础攻击力",
+      "baseValueLv60": 625,
+      "secondStatText": "攻击力% +25.0%",
+      "iconUrl": "assets/wengines/StarlightEngineReplica.png",
+      "recommendedFor": [
+        "billy"
+      ]
+    },
+    {
+      "id": "DrillRigRedAxis",
+      "name": "旋钻机-赤轴",
+      "enName": "Drill Rig - Red Axis",
+      "rarity": "A",
+      "specialty": "attack",
+      "baseLabel": "基础攻击力",
+      "baseValueLv60": 625,
+      "secondStatText": "能量回复 +50.0%",
+      "iconUrl": "assets/wengines/DrillRigRedAxis.png",
+      "recommendedFor": [
+        "anton"
+      ]
+    },
+    {
+      "id": "BigCylinder",
+      "name": "比格气缸",
+      "enName": "Big Cylinder",
+      "rarity": "A",
+      "specialty": "defense",
+      "baseLabel": "基础攻击力",
+      "baseValueLv60": 625,
+      "secondStatText": "防御力% +40.0%",
+      "iconUrl": "assets/wengines/BigCylinder.png",
+      "recommendedFor": [
+        "ben"
+      ]
+    },
+    {
+      "id": "BashfulDemon",
+      "name": "含羞恶面",
+      "enName": "Bashful Demon",
+      "rarity": "A",
+      "specialty": "support",
+      "baseLabel": "基础攻击力",
+      "baseValueLv60": 625,
+      "secondStatText": "攻击力% +25.0%",
+      "iconUrl": "assets/wengines/BashfulDemon.png",
+      "recommendedFor": [
+        "soukaku"
+      ]
+    },
+    {
+      "id": "PeacekeeperSpecialized",
+      "name": "维序者-特化型",
+      "enName": "Peacekeeper - Specialized",
+      "rarity": "A",
+      "specialty": "defense",
+      "baseLabel": "基础攻击力",
+      "baseValueLv60": 625,
+      "secondStatText": "攻击力% +25.0%",
+      "iconUrl": "assets/wengines/PeacekeeperSpecialized.png",
+      "recommendedFor": [
+        "seth"
+      ]
+    },
+    {
+      "id": "RoaringRide",
+      "name": "轰鸣座驾",
+      "enName": "Roaring Ride",
+      "rarity": "A",
+      "specialty": "anomaly",
+      "baseLabel": "基础攻击力",
+      "baseValueLv60": 625,
+      "secondStatText": "攻击力% +25.0%",
+      "iconUrl": "assets/wengines/RoaringRide.png",
+      "recommendedFor": [
+        "piper"
+      ]
+    },
+    {
+      "id": "BoxCutter",
+      "name": "裁纸刀",
+      "enName": "Box Cutter",
+      "rarity": "A",
+      "specialty": "stun",
+      "baseLabel": "基础攻击力",
+      "baseValueLv60": 625,
+      "secondStatText": "冲击力 +15.0%",
+      "iconUrl": "assets/wengines/BoxCutter.png",
+      "recommendedFor": [
+        "pulchra"
+      ]
+    },
+    {
+      "id": "TremorTrigramVessel",
+      "name": "震元奇枢",
+      "enName": "Tremor Trigram Vessel",
+      "rarity": "A",
+      "specialty": "defense",
+      "baseLabel": "基础攻击力",
+      "baseValueLv60": 625,
+      "secondStatText": "攻击力% +25.0%",
+      "iconUrl": "assets/wengines/TremorTrigramVessel.png",
+      "recommendedFor": [
+        "panyinhu"
+      ]
+    },
+    {
+      "id": "GrillOWisp",
+      "name": "燔火绘卷",
+      "enName": "Grill O'Wisp",
+      "rarity": "A",
+      "specialty": "rupture",
+      "baseLabel": "基础攻击力",
+      "baseValueLv60": 625,
+      "secondStatText": "生命值% +25.0%",
+      "iconUrl": "assets/wengines/GrillOWisp.png",
+      "recommendedFor": [
+        "manato"
+      ]
+    },
+    {
+      "id": "StreetSuperstar",
+      "name": "街头巨星",
+      "enName": "Street Superstar",
+      "rarity": "A",
+      "specialty": "attack",
+      "baseLabel": "基础攻击力",
+      "baseValueLv60": 595,
+      "secondStatText": "攻击力% +25.0%",
+      "iconUrl": "assets/wengines/StreetSuperstar.png",
+      "recommendedFor": []
+    },
+    {
+      "id": "RainforestGourmet",
+      "name": "雨林饕客",
+      "enName": "Rainforest Gourmet",
+      "rarity": "A",
+      "specialty": "anomaly",
+      "baseLabel": "基础攻击力",
+      "baseValueLv60": 595,
+      "secondStatText": "异常精通 +75",
+      "iconUrl": "assets/wengines/RainforestGourmet.png",
+      "recommendedFor": []
+    },
+    {
+      "id": "SteamOven",
+      "name": "人为刀俎",
+      "enName": "Steam Oven",
+      "rarity": "A",
+      "specialty": "stun",
+      "baseLabel": "基础攻击力",
+      "baseValueLv60": 595,
+      "secondStatText": "能量回复 +50.0%",
+      "iconUrl": "assets/wengines/SteamOven.png",
+      "recommendedFor": []
+    },
+    {
+      "id": "OriginalTransmorpher",
+      "name": "正版变身器",
+      "enName": "Original Transmorpher",
+      "rarity": "A",
+      "specialty": "defense",
+      "baseLabel": "基础攻击力",
+      "baseValueLv60": 595,
+      "secondStatText": "生命值% +25.0%",
+      "iconUrl": "assets/wengines/OriginalTransmorpher.png",
+      "recommendedFor": []
+    },
+    {
+      "id": "SpringEmbrace",
+      "name": "春日融融",
+      "enName": "Spring Embrace",
+      "rarity": "A",
+      "specialty": "defense",
+      "baseLabel": "基础攻击力",
+      "baseValueLv60": 595,
+      "secondStatText": "攻击力% +25.0%",
+      "iconUrl": "assets/wengines/SpringEmbrace.png",
+      "recommendedFor": []
+    },
+    {
+      "id": "PuzzleSphere",
+      "name": "幻变魔方",
+      "enName": "Puzzle Sphere",
+      "rarity": "A",
+      "specialty": "rupture",
+      "baseLabel": "基础攻击力",
+      "baseValueLv60": 595,
+      "secondStatText": "攻击力% +25.0%",
+      "iconUrl": "assets/wengines/PuzzleSphere.png",
+      "recommendedFor": []
+    },
+    {
+      "id": "GildedBlossom",
+      "name": "鎏金花信",
+      "enName": "Gilded Blossom",
+      "rarity": "A",
+      "specialty": "attack",
+      "baseLabel": "基础攻击力",
+      "baseValueLv60": 595,
+      "secondStatText": "攻击力% +25.0%",
+      "iconUrl": "assets/wengines/GildedBlossom.png",
+      "recommendedFor": []
+    },
+    {
+      "id": "RadiowaveJourney",
+      "name": "电波漫步",
+      "enName": "Radiowave Journey",
+      "rarity": "A",
+      "specialty": "rupture",
+      "baseLabel": "基础攻击力",
+      "baseValueLv60": 595,
+      "secondStatText": "生命值% +25.0%",
+      "iconUrl": "assets/wengines/RadiowaveJourney.png",
+      "recommendedFor": []
+    },
+    {
+      "id": "ReelProjector",
+      "name": "光影胶片",
+      "enName": "Reel Projector",
+      "rarity": "A",
+      "specialty": "defense",
+      "baseLabel": "基础攻击力",
+      "baseValueLv60": 595,
+      "secondStatText": "冲击力 +15.0%",
+      "iconUrl": "assets/wengines/ReelProjector.png",
+      "recommendedFor": []
+    },
+    {
+      "id": "BoisterousEchoes",
+      "name": "Boisterous Echoes",
+      "enName": "Boisterous Echoes",
+      "rarity": "A",
+      "specialty": "anomaly",
+      "baseLabel": "基础攻击力",
+      "baseValueLv60": 595,
+      "secondStatText": "异常精通 +75",
+      "iconUrl": "assets/wengines/BoisterousEchoes.png",
+      "recommendedFor": []
+    },
+    {
+      "id": "CauldronOfClarity",
+      "name": "Cauldron of Clarity",
+      "enName": "Cauldron of Clarity",
+      "rarity": "A",
+      "specialty": "rupture",
+      "baseLabel": "基础攻击力",
+      "baseValueLv60": 595,
+      "secondStatText": "生命值% +25.0%",
+      "iconUrl": "assets/wengines/CauldronOfClarity.png",
+      "recommendedFor": []
+    },
+    {
+      "id": "TheSimmeringPot",
+      "name": "The Simmering Pot",
+      "enName": "The Simmering Pot",
+      "rarity": "A",
+      "specialty": "stun",
+      "baseLabel": "基础攻击力",
+      "baseValueLv60": 595,
+      "secondStatText": "冲击力 +15.0%",
+      "iconUrl": "assets/wengines/TheSimmeringPot.png",
+      "recommendedFor": []
+    },
+    {
+      "id": "BloodmarrowCoffer",
+      "name": "Bloodmarrow Coffer",
+      "enName": "Bloodmarrow Coffer",
+      "rarity": "A",
+      "specialty": "armorer",
+      "baseLabel": "基础防御力",
+      "baseValueLv60": 357,
+      "secondStatText": "暴击率 +20.0%",
+      "iconUrl": "assets/wengines/BloodmarrowCoffer.png",
+      "recommendedFor": []
+    },
+    {
+      "id": "CandlelitScheme",
+      "name": "Candlelit Scheme",
+      "enName": "Candlelit Scheme",
+      "rarity": "A",
+      "specialty": "armorer",
+      "baseLabel": "基础防御力",
+      "baseValueLv60": 357,
+      "secondStatText": "防御力% +40.0%",
+      "iconUrl": "assets/wengines/CandlelitScheme.png",
+      "recommendedFor": []
+    },
+    {
+      "id": "UnfetteredGameBall",
+      "name": "逍遥游球",
+      "enName": "Unfettered Game Ball",
+      "rarity": "A",
+      "specialty": "support",
+      "baseLabel": "基础攻击力",
+      "baseValueLv60": 595,
+      "secondStatText": "能量回复 +50.0%",
+      "iconUrl": "assets/wengines/UnfetteredGameBall.png",
+      "recommendedFor": []
+    },
+    {
+      "id": "SixShooter",
+      "name": "左轮转子",
+      "enName": "Six Shooter",
+      "rarity": "A",
+      "specialty": "stun",
+      "baseLabel": "基础攻击力",
+      "baseValueLv60": 595,
+      "secondStatText": "冲击力 +15.0%",
+      "iconUrl": "assets/wengines/SixShooter.png",
+      "recommendedFor": []
+    },
+    {
+      "id": "CinderCobalt",
+      "name": "烬钴",
+      "enName": "[Cinder] Cobalt",
+      "rarity": "B",
+      "specialty": "rupture",
+      "baseLabel": "基础攻击力",
+      "baseValueLv60": 476,
+      "secondStatText": "生命值% +20.0%",
+      "iconUrl": "assets/wengines/CinderCobalt.png",
+      "recommendedFor": [
+        "cissia"
+      ]
+    },
+    {
+      "id": "LunarPleniluna",
+      "name": "[Lunar] Pleniluna",
+      "enName": "[Lunar] Pleniluna",
+      "rarity": "B",
+      "specialty": "attack",
+      "baseLabel": "基础攻击力",
+      "baseValueLv60": 476,
+      "secondStatText": "攻击力% +20.0%",
+      "iconUrl": "assets/wengines/LunarPleniluna.png",
+      "recommendedFor": []
+    },
+    {
+      "id": "LunarDecrescent",
+      "name": "[Lunar] Decrescent",
+      "enName": "[Lunar] Decrescent",
+      "rarity": "B",
+      "specialty": "attack",
+      "baseLabel": "基础攻击力",
+      "baseValueLv60": 476,
+      "secondStatText": "攻击力% +20.0%",
+      "iconUrl": "assets/wengines/LunarDecrescent.png",
+      "recommendedFor": []
+    },
+    {
+      "id": "LunarNoviluna",
+      "name": "[Lunar] Noviluna",
+      "enName": "[Lunar] Noviluna",
+      "rarity": "B",
+      "specialty": "attack",
+      "baseLabel": "基础攻击力",
+      "baseValueLv60": 476,
+      "secondStatText": "暴击率 +16.0%",
+      "iconUrl": "assets/wengines/LunarNoviluna.png",
+      "recommendedFor": []
+    },
+    {
+      "id": "ReverbMarkI",
+      "name": "[Reverb] Mark I",
+      "enName": "[Reverb] Mark I",
+      "rarity": "B",
+      "specialty": "support",
+      "baseLabel": "基础攻击力",
+      "baseValueLv60": 476,
+      "secondStatText": "攻击力% +20.0%",
+      "iconUrl": "assets/wengines/ReverbMarkI.png",
+      "recommendedFor": []
+    },
+    {
+      "id": "ReverbMarkII",
+      "name": "[Reverb] Mark II",
+      "enName": "[Reverb] Mark II",
+      "rarity": "B",
+      "specialty": "support",
+      "baseLabel": "基础攻击力",
+      "baseValueLv60": 476,
+      "secondStatText": "能量回复 +40.0%",
+      "iconUrl": "assets/wengines/ReverbMarkII.png",
+      "recommendedFor": []
+    },
+    {
+      "id": "ReverbMarkIII",
+      "name": "[Reverb] Mark III",
+      "enName": "[Reverb] Mark III",
+      "rarity": "B",
+      "specialty": "support",
+      "baseLabel": "基础攻击力",
+      "baseValueLv60": 476,
+      "secondStatText": "生命值% +20.0%",
+      "iconUrl": "assets/wengines/ReverbMarkIII.png",
+      "recommendedFor": []
+    },
+    {
+      "id": "VortexRevolver",
+      "name": "[Vortex] Revolver",
+      "enName": "[Vortex] Revolver",
+      "rarity": "B",
+      "specialty": "stun",
+      "baseLabel": "基础攻击力",
+      "baseValueLv60": 476,
+      "secondStatText": "攻击力% +20.0%",
+      "iconUrl": "assets/wengines/VortexRevolver.png",
+      "recommendedFor": []
+    },
+    {
+      "id": "VortexArrow",
+      "name": "[Vortex] Arrow",
+      "enName": "[Vortex] Arrow",
+      "rarity": "B",
+      "specialty": "stun",
+      "baseLabel": "基础攻击力",
+      "baseValueLv60": 476,
+      "secondStatText": "冲击力 +12.0%",
+      "iconUrl": "assets/wengines/VortexArrow.png",
+      "recommendedFor": []
+    },
+    {
+      "id": "VortexHatchet",
+      "name": "[Vortex] Hatchet",
+      "enName": "[Vortex] Hatchet",
+      "rarity": "B",
+      "specialty": "stun",
+      "baseLabel": "基础攻击力",
+      "baseValueLv60": 476,
+      "secondStatText": "能量回复 +40.0%",
+      "iconUrl": "assets/wengines/VortexHatchet.png",
+      "recommendedFor": []
+    },
+    {
+      "id": "MagneticStormAlpha",
+      "name": "[Magnetic Storm] Alpha",
+      "enName": "[Magnetic Storm] Alpha",
+      "rarity": "B",
+      "specialty": "anomaly",
+      "baseLabel": "基础攻击力",
+      "baseValueLv60": 476,
+      "secondStatText": "攻击力% +20.0%",
+      "iconUrl": "assets/wengines/MagneticStormAlpha.png",
+      "recommendedFor": []
+    },
+    {
+      "id": "MagneticStormBravo",
+      "name": "[Magnetic Storm] Bravo",
+      "enName": "[Magnetic Storm] Bravo",
+      "rarity": "B",
+      "specialty": "anomaly",
+      "baseLabel": "基础攻击力",
+      "baseValueLv60": 476,
+      "secondStatText": "异常精通 +60",
+      "iconUrl": "assets/wengines/MagneticStormBravo.png",
+      "recommendedFor": []
+    },
+    {
+      "id": "MagneticStormCharlie",
+      "name": "[Magnetic Storm] Charlie",
+      "enName": "[Magnetic Storm] Charlie",
+      "rarity": "B",
+      "specialty": "anomaly",
+      "baseLabel": "基础攻击力",
+      "baseValueLv60": 476,
+      "secondStatText": "穿透率 +16.0%",
+      "iconUrl": "assets/wengines/MagneticStormCharlie.png",
+      "recommendedFor": []
+    },
+    {
+      "id": "IdentityBase",
+      "name": "[Identity] Base",
+      "enName": "[Identity] Base",
+      "rarity": "B",
+      "specialty": "defense",
+      "baseLabel": "基础攻击力",
+      "baseValueLv60": 476,
+      "secondStatText": "防御力% +32.0%",
+      "iconUrl": "assets/wengines/IdentityBase.png",
+      "recommendedFor": []
+    },
+    {
+      "id": "IdentityInflection",
+      "name": "[Identity] Inflection",
+      "enName": "[Identity] Inflection",
+      "rarity": "B",
+      "specialty": "defense",
+      "baseLabel": "基础攻击力",
+      "baseValueLv60": 476,
+      "secondStatText": "防御力% +32.0%",
+      "iconUrl": "assets/wengines/IdentityInflection.png",
+      "recommendedFor": []
+    },
+    {
+      "id": "LunarSemiluna",
+      "name": "[Lunar] Semiluna",
+      "enName": "[Lunar] Semiluna",
+      "rarity": "B",
+      "specialty": "armorer",
+      "baseLabel": "基础防御力",
+      "baseValueLv60": 283,
+      "secondStatText": "防御力% +32.0%",
+      "iconUrl": "assets/wengines/LunarSemiluna.png",
+      "recommendedFor": []
+    }
+  ]
+}

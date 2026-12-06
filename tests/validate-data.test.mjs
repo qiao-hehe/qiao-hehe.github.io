@@ -98,3 +98,26 @@ test('treasure.json 摸金钥匙与藏品双向 ID 关联一致', () => {
     }
   }
 });
+
+test('wengines.json (103枚) 与 discs.json (30套) 图片均真实存在且推荐角色引用有效', () => {
+  const agentIds = new Set(readJson('data/agents.json').agents.map((a) => a.id));
+  const wData = readJson('data/wengines.json');
+  const dData = readJson('data/discs.json');
+
+  assert.equal(wData.wengines.length, 103);
+  assert.equal(dData.discs.length, 30);
+
+  for (const w of wData.wengines) {
+    assertLocalAssetExists(w.iconUrl, `wengine ${w.name}`);
+    for (const aid of w.recommendedFor || []) {
+      assert.ok(agentIds.has(aid), `音擎 ${w.name} 引用无效代理人 ID: ${aid}`);
+    }
+  }
+
+  for (const d of dData.discs) {
+    assertLocalAssetExists(d.iconUrl, `disc ${d.name}`);
+    for (const aid of d.recommendedFor || []) {
+      assert.ok(agentIds.has(aid), `驱动盘 ${d.name} 引用无效代理人 ID: ${aid}`);
+    }
+  }
+});

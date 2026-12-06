@@ -25,6 +25,8 @@
   const state = {
     agents: [],
     agentMap: new Map(),
+    wengines: [],
+    discs: [],
     endgame: null,
     treasure: null,
     activeView: 'agents',
@@ -35,6 +37,12 @@
       faction: 'all',
       keyword: ''
     },
+    wengineFilters: {
+      rarity: 'all',
+      specialty: 'all',
+      keyword: ''
+    },
+    discKeyword: '',
     selectedAgentId: null,
     endgameMode: 'deadly',
     treasureZoneId: '',
@@ -591,6 +599,233 @@
   }
 
   /**
+   * 创建可跳转代理人详情的迷你头像胶囊
+   * @param {string} memberId 代理人 ID
+   * @returns {HTMLButtonElement} 按钮元素
+   */
+  function createAgentJumpPill(memberId) {
+    const member = state.agentMap.get(memberId);
+    const pill = el('button', 'member-pill');
+    pill.type = 'button';
+    if (member) {
+      const avatarHtml = member.avatarUrl
+        ? `<img class="member-mini-avatar" src="${member.avatarUrl}" alt="${member.name}" loading="lazy" />`
+        : renderElementIcon(member.element, 13);
+      const ic = el('span', 'member-avatar-wrap');
+      ic.innerHTML = avatarHtml;
+      pill.append(ic, document.createTextNode(member.name));
+      pill.addEventListener('click', () => {
+        switchView('agents');
+        selectAgent(member.id, true);
+      });
+    } else {
+      pill.textContent = memberId;
+    }
+    return pill;
+  }
+
+  /**
+   * 初始化音擎图鉴统计与筛选
+   */
+  function initWengineControls() {
+    const summaryBox = document.getElementById('wengine-summary');
+    if (summaryBox) {
+      summaryBox.innerHTML = '';
+      const sCnt = state.wengines.filter((w) => w.rarity === 'S').length;
+      const aCnt = state.wengines.filter((w) => w.rarity === 'A').length;
+      for (const item of [
+        { val: state.wengines.length, label: '收录音擎' },
+        { val: sCnt, label: 'S 级音擎' },
+        { val: aCnt, label: 'A 级音擎' }
+      ]) {
+        const pill = el('div', 'stat-pill');
+        const strong = el('strong', '', '0');
+        pill.append(strong, el('span', '', item.label));
+        summaryBox.appendChild(pill);
+        animateNumber(strong, item.val);
+      }
+    }
+
+    document.querySelectorAll('#filter-wengine-rarity .filter-chip').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        state.wengineFilters.rarity = btn.dataset.value;
+        document.querySelectorAll('#filter-wengine-rarity .filter-chip').forEach((c) => c.classList.remove('active'));
+        btn.classList.add('active');
+        renderWengineGrid();
+      });
+    });
+
+    const spBox = document.getElementById('filter-wengine-specialty');
+    if (spBox) {
+      spBox.innerHTML = '';
+      const makeChip = (val, label, iconHtml) => {
+        const btn = el('button', `filter-chip${val === 'all' ? ' active' : ''}`);
+        btn.type = 'button';
+        btn.dataset.value = val;
+        if (iconHtml) {
+          const ic = document.createElement('span');
+          ic.innerHTML = iconHtml;
+          btn.appendChild(ic);
+        }
+        btn.appendChild(document.createTextNode(label));
+        btn.addEventListener('click', () => {
+          state.wengineFilters.specialty = val;
+          spBox.querySelectorAll('.filter-chip').forEach((c) => c.classList.remove('active'));
+          btn.classList.add('active');
+          renderWengineGrid();
+        });
+        return btn;
+      };
+      spBox.appendChild(makeChip('all', '全部', ''));
+      Object.entries(SPECIALTY_META).forEach(([key, meta]) => {
+        spBox.appendChild(makeChip(key, meta.label, renderSpecialtyIcon(key, 13)));
+      });
+    }
+
+    const searchEl = document.getElementById('wengine-search');
+    if (searchEl) {
+      searchEl.addEventListener('input', () => {
+        state.wengineFilters.keyword = searchEl.value.trim().toLowerCase();
+        renderWengineGrid();
+      });
+    }
+  }
+
+  /**
+   * 渲染音擎图鉴网格
+   */
+  function renderWengineGrid() {
+    const grid = document.getElementById('wengine-grid');
+    if (!grid) return;
+    grid.innerHTML = '';
+
+    const matched = state.wengines.filter((w) => {
+      if (state.wengineFilters.rarity !== 'all' && w.rarity !== state.wengineFilters.rarity) return false;
+      if (state.wengineFilters.specialty !== 'all' && w.specialty !== state.wengineFilters.specialty) return false;
+      if (state.wengineFilters.keyword) {
+        const kw = state.wengineFilters.keyword;
+        const text = `${w.name} ${w.enName} ${w.secondStatText}`.toLowerCase();
+        if (!text.includes(kw)) return false;
+      }
+      return true;
+    });
+
+    if (matched.length === 0) {
+      grid.appendChild(el('div', 'sub-card', '没有找到匹配的音擎喵~'));
+      return;
+    }
+
+    for (const w of matched) {
+      const card = el('div', 'catalog-card wengine-card tilt-card');
+      const head = el('div', 'catalog-head');
+      const iconBox = el('div', 'catalog-icon-lg');
+      iconBox.innerHTML = `<img src="${w.iconUrl}" alt="${w.name}" loading="lazy" />`;
+
+      const titleWrap = el('div', 'catalog-title-wrap');
+      const nameRow = el('div', 'catalog-name-row');
+      nameRow.append(
+        el('span', `rank-tag rank-${w.rarity}`, `${w.rarity}`),
+        el('strong', '', w.name)
+      );
+      const subRow = el('div', 'brand-sub', `${SPECIALTY_META[w.specialty]?.label || w.specialty} · ${w.enName}`);
+      titleWrap.append(nameRow, subRow);
+      head.append(iconBox, titleWrap);
+
+      const statsBar = el('div', 'catalog-stats-bar');
+      statsBar.append(
+        el('span', 'stat-chip', `${w.baseLabel} ${w.baseValueLv60}`),
+        el('span', 'stat-chip accent', w.secondStatText)
+      );
+
+      card.append(head, statsBar);
+
+      if (w.recommendedFor && w.recommendedFor.length > 0) {
+        const recRow = el('div', 'catalog-rec-row');
+        recRow.appendChild(el('span', 'brand-sub', '推荐：'));
+        for (const aid of w.recommendedFor.slice(0, 4)) {
+          recRow.appendChild(createAgentJumpPill(aid));
+        }
+        card.appendChild(recRow);
+      }
+
+      grid.appendChild(card);
+    }
+  }
+
+  /**
+   * 初始化驱动盘图鉴统计与搜索
+   */
+  function initDiscControls() {
+    const summaryBox = document.getElementById('disc-summary');
+    if (summaryBox) {
+      summaryBox.innerHTML = '';
+      const pill = el('div', 'stat-pill');
+      const strong = el('strong', '', '0');
+      pill.append(strong, el('span', '', '全驱动盘套装'));
+      summaryBox.appendChild(pill);
+      animateNumber(strong, state.discs.length);
+    }
+
+    const searchEl = document.getElementById('disc-search');
+    if (searchEl) {
+      searchEl.addEventListener('input', () => {
+        state.discKeyword = searchEl.value.trim().toLowerCase();
+        renderDiscGrid();
+      });
+    }
+  }
+
+  /**
+   * 渲染驱动盘图鉴网格
+   */
+  function renderDiscGrid() {
+    const grid = document.getElementById('disc-grid');
+    if (!grid) return;
+    grid.innerHTML = '';
+
+    const matched = state.discs.filter((d) => {
+      if (!state.discKeyword) return true;
+      const text = `${d.name} ${d.enName} ${d.set2} ${d.set4}`.toLowerCase();
+      return text.includes(state.discKeyword);
+    });
+
+    if (matched.length === 0) {
+      grid.appendChild(el('div', 'sub-card', '没有找到匹配的驱动盘套装喵~'));
+      return;
+    }
+
+    for (const d of matched) {
+      const card = el('div', 'catalog-card disc-card tilt-card');
+      const head = el('div', 'catalog-head');
+      const iconBox = el('div', 'catalog-icon-lg');
+      iconBox.innerHTML = `<img src="${d.iconUrl}" alt="${d.name}" loading="lazy" />`;
+
+      const titleWrap = el('div', 'catalog-title-wrap');
+      const nameRow = el('div', 'catalog-name-row');
+      nameRow.appendChild(el('strong', '', d.name));
+      const subRow = el('div', 'brand-sub', d.enName);
+      titleWrap.append(nameRow, subRow);
+      head.append(iconBox, titleWrap);
+
+      const set2Chip = el('div', 'stat-chip accent', `2件套：${d.set2}`);
+      const set4Box = el('div', 'disc-effect-box', `4件套：${d.set4}`);
+
+      card.append(head, set2Chip, set4Box);
+
+      if (d.recommendedFor && d.recommendedFor.length > 0) {
+        const recRow = el('div', 'catalog-rec-row');
+        recRow.appendChild(el('span', 'brand-sub', '常见适配：'));
+        for (const aid of d.recommendedFor.slice(0, 5)) {
+          recRow.appendChild(createAgentJumpPill(aid));
+        }
+        card.appendChild(recRow);
+      }
+
+      grid.appendChild(card);
+    }
+  }
+
+  /**
    * 启动危局与防卫战倒计时刷新器
    */
   function startEndgameCountdown() {
@@ -873,15 +1108,21 @@
     });
 
     try {
-      const [agentsRes, endgameRes, treasureRes] = await Promise.all([
-        fetch('data/agents.json?v=3.4.2'),
-        fetch('data/endgame.json?v=3.4.2'),
-        fetch('data/treasure.json?v=3.4.2')
+      const [agentsRes, wenginesRes, discsRes, endgameRes, treasureRes] = await Promise.all([
+        fetch('data/agents.json?v=3.4.3'),
+        fetch('data/wengines.json?v=3.4.3'),
+        fetch('data/discs.json?v=3.4.3'),
+        fetch('data/endgame.json?v=3.4.3'),
+        fetch('data/treasure.json?v=3.4.3')
       ]);
 
       const agentsJson = await agentsRes.json();
       state.agents = Array.isArray(agentsJson.agents) ? agentsJson.agents : [];
       state.agentMap = new Map(state.agents.map((a) => [a.id, a]));
+      const wenginesJson = await wenginesRes.json();
+      state.wengines = Array.isArray(wenginesJson.wengines) ? wenginesJson.wengines : [];
+      const discsJson = await discsRes.json();
+      state.discs = Array.isArray(discsJson.discs) ? discsJson.discs : [];
       state.endgame = await endgameRes.json();
       state.treasure = await treasureRes.json();
 
@@ -891,6 +1132,11 @@
       if (state.agents[0]) {
         selectAgent(state.agents[0].id, false);
       }
+
+      initWengineControls();
+      renderWengineGrid();
+      initDiscControls();
+      renderDiscGrid();
 
       renderEndgame();
       startEndgameCountdown();
