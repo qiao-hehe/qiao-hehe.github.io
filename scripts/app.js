@@ -32,6 +32,7 @@
       element: 'all',
       specialty: 'all',
       rank: 'all',
+      faction: 'all',
       keyword: ''
     },
     selectedAgentId: null,
@@ -174,6 +175,22 @@
       });
     });
 
+    const factionSelect = document.getElementById('filter-faction');
+    if (factionSelect) {
+      const factions = Array.from(new Set(state.agents.map((a) => a.faction).filter(Boolean)));
+      factionSelect.innerHTML = '<option value="all">全部阵营</option>';
+      for (const f of factions) {
+        const opt = document.createElement('option');
+        opt.value = f;
+        opt.textContent = f;
+        factionSelect.appendChild(opt);
+      }
+      factionSelect.addEventListener('change', () => {
+        state.filters.faction = factionSelect.value;
+        renderAgentGrid();
+      });
+    }
+
     const searchInput = document.getElementById('agent-search');
     searchInput.addEventListener('input', () => {
       state.filters.keyword = searchInput.value.trim().toLowerCase();
@@ -181,8 +198,9 @@
     });
 
     document.getElementById('btn-reset-filters').addEventListener('click', () => {
-      state.filters = { element: 'all', specialty: 'all', rank: 'all', keyword: '' };
+      state.filters = { element: 'all', specialty: 'all', rank: 'all', faction: 'all', keyword: '' };
       searchInput.value = '';
+      if (factionSelect) factionSelect.value = 'all';
       document.querySelectorAll('.filter-panel .filter-chip').forEach((c) => {
         c.classList.toggle('active', c.dataset.value === 'all');
       });
@@ -201,6 +219,7 @@
       if (state.filters.element !== 'all' && agent.element !== state.filters.element) return false;
       if (state.filters.specialty !== 'all' && agent.specialty !== state.filters.specialty) return false;
       if (state.filters.rank !== 'all' && agent.rank !== state.filters.rank) return false;
+      if (state.filters.faction !== 'all' && agent.faction !== state.filters.faction) return false;
       if (state.filters.keyword) {
         const kw = state.filters.keyword;
         const haystack = [agent.name, agent.faction, ...(agent.aliases || [])].join(' ').toLowerCase();
@@ -855,9 +874,9 @@
 
     try {
       const [agentsRes, endgameRes, treasureRes] = await Promise.all([
-        fetch('data/agents.json?v=3.4.1'),
-        fetch('data/endgame.json?v=3.4.1'),
-        fetch('data/treasure.json?v=3.4.1')
+        fetch('data/agents.json?v=3.4.2'),
+        fetch('data/endgame.json?v=3.4.2'),
+        fetch('data/treasure.json?v=3.4.2')
       ]);
 
       const agentsJson = await agentsRes.json();

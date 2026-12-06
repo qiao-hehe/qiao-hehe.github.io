@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>绳网攻略终端 · 乔禾禾 (qiao-hehe) ZZZ Guide</title>
-  <link rel="stylesheet" href="styles/main.css?v=3.4.1" />
+  <link rel="stylesheet" href="styles/main.css?v=3.4.2" />
 </head>
 <body>
   <!-- 背景动态网格与光晕 -->
@@ -42,7 +42,7 @@
       </nav>
 
       <div class="topbar-meta">
-        <span class="version-tag" id="site-version-badge">ZZZ 3.4 · 实装图鉴版</span>
+        <span class="version-tag" id="site-version-badge">ZZZ 3.4 · 62位全角色实装</span>
       </div>
     </div>
   </header>
@@ -82,8 +82,11 @@
         <div class="search-row">
           <div class="search-box">
             <span class="search-icon">⌕</span>
-            <input id="agent-search" type="text" placeholder="搜索代理人名称、外号或阵营（例如：鲨鱼妹、狼叔、维多利亚家政）..." />
+            <input id="agent-search" type="text" placeholder="搜索代理人名称、外号或阵营（例如：鲨鱼妹、狼叔、妄想天使）..." />
           </div>
+          <select id="filter-faction" class="faction-select" aria-label="按阵营筛选">
+            <option value="all">全部阵营</option>
+          </select>
           <button id="btn-reset-filters" class="btn-outline interactive-bounce" type="button">重置筛选</button>
         </div>
       </div>
@@ -236,8 +239,8 @@
     <p>本站为 <strong>乔禾禾 (qiao-hehe)</strong> 搭建的非盈利玩家攻略站 · 游戏素材与基础数值整理致谢开源项目 <code>frzyc/genshin-optimizer</code> (MIT) · 游戏版权归米哈游 / HoYoverse 所有</p>
   </footer>
 
-  <script src="scripts/icons.js?v=3.4.1"></script>
-  <script src="scripts/effects.js?v=3.4.1"></script>
-  <script src="scripts/app.js?v=3.4.1"></script>
+  <script src="scripts/icons.js?v=3.4.2"></script>
+  <script src="scripts/effects.js?v=3.4.2"></script>
+  <script src="scripts/app.js?v=3.4.2"></script>
 </body>
 </html>

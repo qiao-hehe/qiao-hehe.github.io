@@ -443,6 +443,22 @@ body {
   outline: none;
 }
 
+.faction-select {
+  padding: 8px 12px;
+  border-radius: 10px;
+  border: 1px solid var(--border-subtle);
+  background: var(--bg-base);
+  color: var(--text-main);
+  font-size: 12px;
+  font-weight: 600;
+  outline: none;
+  cursor: pointer;
+}
+
+.faction-select:focus {
+  border-color: var(--neon-yellow);
+}
+
 .btn-outline {
   padding: 8px 14px;
   border-radius: 10px;

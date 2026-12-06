@@ -16,9 +16,9 @@ function assertLocalAssetExists(relPath, context) {
   assert.ok(fs.statSync(absPath).size > 200, `${context} 文件异常过小: ${relPath}`);
 }
 
-test('agents.json 结构完整、七大属性覆盖且所有本地角色/音擎/驱动盘图片均真实存在', () => {
+test('agents.json 结构完整、62位全代理人覆盖且所有本地角色/音擎/驱动盘图片均真实存在', () => {
   const data = readJson('data/agents.json');
-  assert.ok(Array.isArray(data.agents) && data.agents.length >= 20);
+  assert.equal(data.agents.length, 62);
 
   const ids = new Set(data.agents.map((a) => a.id));
   const elements = new Set(data.agents.map((a) => a.element));
