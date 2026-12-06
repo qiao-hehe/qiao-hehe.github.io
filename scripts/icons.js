@@ -83,6 +83,72 @@
     const accent = agent.accentColor || el.color;
     const shortCode = (agent.shortTag || agent.name || 'AG').slice(0, 2);
 
+    if (agent.id === 'sunbringer') {
+      return `<svg class="portrait-svg" viewBox="0 0 140 140" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="${agent.name}">
+        <defs>
+          <radialGradient id="sb-glow" cx="50%" cy="42%" r="55%">
+            <stop offset="0%" stop-color="#fb7185" stop-opacity="0.45"/>
+            <stop offset="100%" stop-color="#11131d" stop-opacity="0.98"/>
+          </radialGradient>
+        </defs>
+        <circle cx="70" cy="70" r="64" fill="url(#sb-glow)" stroke="#fb7185" stroke-width="2"/>
+        <polygon points="70,12 78,28 96,22 86,38 54,38 44,22 62,28" fill="#ffb800" fill-opacity="0.85"/>
+        <path d="M24 130 C32 94, 108 94, 116 130 Z" fill="#1e1b2e" stroke="#fb7185" stroke-width="2"/>
+        <polygon points="24,104 42,84 42,118" fill="none" stroke="#ffb800" stroke-width="2"/>
+        <line x1="108" y1="36" x2="108" y2="118" stroke="#fb7185" stroke-width="3" stroke-linecap="round"/>
+        <circle cx="70" cy="60" r="25" fill="#fde6d8"/>
+        <path d="M43 58 C43 34, 97 34, 97 58 C92 43, 78 41, 70 49 C62 41, 48 43, 43 58 Z" fill="#f8fafc"/>
+        <circle cx="60" cy="61" r="3.2" fill="#fb7185"/>
+        <circle cx="80" cy="61" r="3.2" fill="#ffb800"/>
+        <rect x="86" y="104" width="38" height="17" rx="5" fill="#0b0c10" stroke="#fb7185" stroke-width="1.4"/>
+        <text x="105" y="116" text-anchor="middle" fill="#ffb800" font-size="9.5" font-weight="900">3.4 UP</text>
+      </svg>`;
+    }
+
+    if (agent.id === 'robin') {
+      return `<svg class="portrait-svg" viewBox="0 0 140 140" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="${agent.name}">
+        <defs>
+          <radialGradient id="rb-glow" cx="50%" cy="40%" r="55%">
+            <stop offset="0%" stop-color="#c084fc" stop-opacity="0.45"/>
+            <stop offset="100%" stop-color="#11131d" stop-opacity="0.98"/>
+          </radialGradient>
+        </defs>
+        <circle cx="70" cy="70" r="64" fill="url(#rb-glow)" stroke="#c084fc" stroke-width="2"/>
+        <ellipse cx="70" cy="22" rx="28" ry="7" fill="none" stroke="#e9d5ff" stroke-width="2.2"/>
+        <path d="M26 130 C34 95, 106 95, 114 130 Z" fill="#f8fafc" fill-opacity="0.92" stroke="#c084fc" stroke-width="2"/>
+        <circle cx="70" cy="61" r="25" fill="#fdece2"/>
+        <path d="M42 60 C42 32, 98 32, 98 60 C92 44, 78 42, 70 50 C62 42, 48 44, 42 60 Z" fill="#e9d5ff"/>
+        <path d="M36 52 Q26 42 35 34 Q42 42 44 54 Z" fill="#f8fafc" stroke="#c084fc" stroke-width="1.4"/>
+        <path d="M104 52 Q114 42 105 34 Q98 42 96 54 Z" fill="#f8fafc" stroke="#c084fc" stroke-width="1.4"/>
+        <circle cx="60" cy="62" r="3" fill="#2dd4bf"/>
+        <circle cx="80" cy="62" r="3" fill="#2dd4bf"/>
+        <text x="112" y="34" fill="#e9ff2a" font-size="14" font-weight="900">♪</text>
+        <rect x="86" y="104" width="38" height="17" rx="5" fill="#0b0c10" stroke="#c084fc" stroke-width="1.4"/>
+        <text x="105" y="116" text-anchor="middle" fill="#e9d5ff" font-size="9.5" font-weight="900">3.4 联动</text>
+      </svg>`;
+    }
+
+    if (agent.id === 'kafka') {
+      return `<svg class="portrait-svg" viewBox="0 0 140 140" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="${agent.name}">
+        <defs>
+          <radialGradient id="kf-glow" cx="50%" cy="42%" r="55%">
+            <stop offset="0%" stop-color="#9d4edd" stop-opacity="0.48"/>
+            <stop offset="100%" stop-color="#11131d" stop-opacity="0.98"/>
+          </radialGradient>
+        </defs>
+        <circle cx="70" cy="70" r="64" fill="url(#kf-glow)" stroke="#2dd4bf" stroke-width="2"/>
+        <path d="M22 38 L52 54 M118 38 L88 54 M26 98 L54 88 M114 98 L86 88" stroke="#2dd4bf" stroke-opacity="0.45" stroke-width="1.5"/>
+        <path d="M26 130 C34 96, 106 96, 114 130 Z" fill="#1b1526" stroke="#c084fc" stroke-width="2"/>
+        <circle cx="70" cy="62" r="25" fill="#fbe4d8"/>
+        <path d="M40 62 C40 31, 100 31, 100 62 C95 44, 78 41, 70 49 C62 41, 45 44, 40 62 Z" fill="#7c2d5c"/>
+        <rect x="46" y="45" width="48" height="12" rx="5" fill="#18122b" stroke="#c084fc" stroke-width="1.8"/>
+        <circle cx="60" cy="64" r="3" fill="#c084fc"/>
+        <circle cx="80" cy="64" r="3" fill="#c084fc"/>
+        <rect x="86" y="104" width="38" height="17" rx="5" fill="#0b0c10" stroke="#2dd4bf" stroke-width="1.4"/>
+        <text x="105" y="116" text-anchor="middle" fill="#2dd4bf" font-size="9.5" font-weight="900">3.4 联动</text>
+      </svg>`;
+    }
+
     return `<svg class="portrait-svg" viewBox="0 0 140 140" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="${agent.name}">
       <circle cx="70" cy="70" r="62" fill="#131622" stroke="${accent}" stroke-width="2"/>
       <text x="70" y="78" text-anchor="middle" fill="${accent}" font-size="28" font-weight="900">${shortCode}</text>

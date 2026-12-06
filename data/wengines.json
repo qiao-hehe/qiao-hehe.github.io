@@ -30,7 +30,8 @@
       "iconUrl": "assets/wengines/FusionCompiler.png",
       "recommendedFor": [
         "yanagi",
-        "grace"
+        "grace",
+        "kafka"
       ]
     },
     {
@@ -45,7 +46,8 @@
       "iconUrl": "assets/wengines/Timeweaver.png",
       "recommendedFor": [
         "yanagi",
-        "velina"
+        "velina",
+        "kafka"
       ]
     },
     {
@@ -340,7 +342,8 @@
       "secondStatText": "生命值% +30.0%",
       "iconUrl": "assets/wengines/HalfSugarBunny.png",
       "recommendedFor": [
-        "zhao"
+        "zhao",
+        "robin"
       ]
     },
     {
@@ -759,7 +762,8 @@
         "piper",
         "alice",
         "aria",
-        "promeia"
+        "promeia",
+        "kafka"
       ]
     },
     {
@@ -1186,7 +1190,7 @@
     },
     {
       "id": "BloodmarrowCoffer",
-      "name": "Bloodmarrow Coffer",
+      "name": "血骸秘匣",
       "enName": "Bloodmarrow Coffer",
       "rarity": "A",
       "specialty": "armorer",
@@ -1194,7 +1198,10 @@
       "baseValueLv60": 357,
       "secondStatText": "暴击率 +20.0%",
       "iconUrl": "assets/wengines/BloodmarrowCoffer.png",
-      "recommendedFor": []
+      "recommendedFor": [
+        "sunbringer",
+        "claret"
+      ]
     },
     {
       "id": "CandlelitScheme",

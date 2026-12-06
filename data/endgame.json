@@ -23,15 +23,41 @@
         "stage": "3.4 第一间 · 危局强袭战",
         "name": "新生之结",
         "accentColor": "#fb7185",
-        "weaknesses": ["fire"],
-        "resistances": ["ice"],
+        "weaknesses": [
+          "fire"
+        ],
+        "resistances": [
+          "ice"
+        ],
         "mechanics": [
           "机制核心：Boss 血量较高且会开启紫盾并召唤分裂体，避开冰属性硬刮。",
           "拿分要点：利用「招架支援」或高破招技破坏强化部位与分裂体，触发「裂核」大幅提伤。"
         ],
         "teams": [
-          { "label": "火队/异常参考", "members": ["evelyn", "caesar", "astra"] },
-          { "label": "火异常体系", "members": ["phoenix", "burnice", "caesar"] }
+          {
+            "label": "3.4 结使锋御首选",
+            "members": [
+              "sunbringer",
+              "norma",
+              "robin"
+            ]
+          },
+          {
+            "label": "火队/异常参考",
+            "members": [
+              "evelyn",
+              "caesar",
+              "astra"
+            ]
+          },
+          {
+            "label": "火异常体系",
+            "members": [
+              "phoenix",
+              "burnice",
+              "caesar"
+            ]
+          }
         ]
       },
       {
@@ -39,15 +65,34 @@
         "stage": "3.4 第二间 · 危局强袭战",
         "name": "焚昼余火·法厄同",
         "accentColor": "#ffb800",
-        "weaknesses": ["fire", "lumiflux"],
-        "resistances": ["ice"],
+        "weaknesses": [
+          "fire",
+          "lumiflux"
+        ],
+        "resistances": [
+          "ice"
+        ],
         "mechanics": [
           "环境适配：「环缭」「炽灭」强抬火属性与多色异常紊乱体系。",
           "拿分要点：尽量保持高频异常触发与「紊乱」结算不断档，切忌单靠常规直伤磨血。"
         ],
         "teams": [
-          { "label": "3.4 三异常强推", "members": ["remielle", "phoenix", "velina"] },
-          { "label": "紊乱替代队", "members": ["jane", "burnice", "astra"] }
+          {
+            "label": "3.4 三异常强推",
+            "members": [
+              "remielle",
+              "phoenix",
+              "velina"
+            ]
+          },
+          {
+            "label": "紊乱替代队",
+            "members": [
+              "jane",
+              "burnice",
+              "astra"
+            ]
+          }
         ]
       },
       {
@@ -55,15 +100,34 @@
         "stage": "3.4 第三间 · 危局强袭战",
         "name": "以太异体·特里薇亚",
         "accentColor": "#c084fc",
-        "weaknesses": ["ether", "physical"],
-        "resistances": ["electric"],
+        "weaknesses": [
+          "ether",
+          "physical"
+        ],
+        "resistances": [
+          "electric"
+        ],
         "mechanics": [
           "机制核心：高压连续攻势，非常考验队伍弹刀招架节奏与无敌帧躲避。",
           "拿分要点：看准攻击前摇抓招架支援拿足操作分，进失衡期交满爆发。"
         ],
         "teams": [
-          { "label": "以太贯穿/爆发", "members": ["yixuan", "caesar", "astra"] },
-          { "label": "物理强攻", "members": ["yeshunguang", "qingyi", "astra"] }
+          {
+            "label": "以太贯穿/爆发",
+            "members": [
+              "yixuan",
+              "caesar",
+              "astra"
+            ]
+          },
+          {
+            "label": "物理强攻",
+            "members": [
+              "yeshunguang",
+              "qingyi",
+              "astra"
+            ]
+          }
         ]
       }
     ]
@@ -85,16 +149,43 @@
         "stage": "3.4 绝境模式 · 单首领终极战",
         "name": "异构·库萨里库",
         "accentColor": "#ff3864",
-        "weaknesses": ["fire", "electric"],
-        "resistances": ["ice"],
+        "weaknesses": [
+          "fire",
+          "electric"
+        ],
+        "resistances": [
+          "ice"
+        ],
         "mechanics": [
           "【开局控制技 2000分】注意紫/黄光四段快慢刀节拍，第一下可闪避，后续连续接住或用锋御角力拿满完美反制分。",
           "【裂界闪袭 700分】必须用「招架支援」精准应对，可施加至多 4 层「识破」，大幅提高失衡期锐化/直伤爆发收益。",
           "【紫盾与部位破坏 1000~1500分】开侵蚀壁垒/紫盾时本体减伤，切忌乱交大招！招架 2~3 次打掉强化部位破盾即可拿满 5000 操作分保底。"
         ],
         "teams": [
-          { "label": "火系直伤参考", "members": ["evelyn", "caesar", "astra"] },
-          { "label": "电系直伤速切", "members": ["harumasa", "qingyi", "astra"] }
+          {
+            "label": "锋御最优通关",
+            "members": [
+              "sunbringer",
+              "norma",
+              "robin"
+            ]
+          },
+          {
+            "label": "火系直伤参考",
+            "members": [
+              "evelyn",
+              "caesar",
+              "astra"
+            ]
+          },
+          {
+            "label": "电系直伤速切",
+            "members": [
+              "harumasa",
+              "qingyi",
+              "astra"
+            ]
+          }
         ]
       },
       {
@@ -102,15 +193,34 @@
         "stage": "历代轮换绝境强敌参考",
         "name": "猎血清道夫 / 始主 / 滞变畸兽",
         "accentColor": "#f59e0b",
-        "weaknesses": ["physical", "ether"],
-        "resistances": ["fire"],
+        "weaknesses": [
+          "physical",
+          "ether"
+        ],
+        "resistances": [
+          "fire"
+        ],
         "mechanics": [
           "绝境难度极度考验无敌帧规避与弹刀反应：血量压低进入狂暴阶段后伤害极高，推荐带凯撒护盾或双支援拉高容错。",
           "如果练度不足以击杀，优先在实战中把各阶段的招架与部位破坏「操作分」吃满，稳稳拿齐绝境保底奖励。"
         ],
         "teams": [
-          { "label": "命破无视防御", "members": ["yixuan", "caesar", "astra"] },
-          { "label": "物理强攻护盾", "members": ["yeshunguang", "caesar", "astra"] }
+          {
+            "label": "命破无视防御",
+            "members": [
+              "yixuan",
+              "caesar",
+              "astra"
+            ]
+          },
+          {
+            "label": "物理强攻护盾",
+            "members": [
+              "yeshunguang",
+              "caesar",
+              "astra"
+            ]
+          }
         ]
       }
     ]
@@ -128,15 +238,34 @@
         "stage": "高频轮换强敌 · 弱火/冰",
         "name": "彷徨猎手",
         "accentColor": "#38bdf8",
-        "weaknesses": ["fire", "ice"],
-        "resistances": ["physical"],
+        "weaknesses": [
+          "fire",
+          "ice"
+        ],
+        "resistances": [
+          "physical"
+        ],
         "mechanics": [
           "防高血厚，非常契合无视防御的「命破」体系或高穿火/冰主力输出。",
           "避免带纯物理队硬碰硬，优先使用仪玄、艾莲或星见雅。"
         ],
         "teams": [
-          { "label": "冰系输出", "members": ["miyabi", "lycaon", "soukaku"] },
-          { "label": "命破穿透", "members": ["yixuan", "caesar", "astra"] }
+          {
+            "label": "冰系输出",
+            "members": [
+              "miyabi",
+              "lycaon",
+              "soukaku"
+            ]
+          },
+          {
+            "label": "命破穿透",
+            "members": [
+              "yixuan",
+              "caesar",
+              "astra"
+            ]
+          }
         ]
       },
       {
@@ -144,15 +273,34 @@
         "stage": "高频轮换强敌 · 弱物理/以太",
         "name": "秽息妖鬼·名可名",
         "accentColor": "#fbbf24",
-        "weaknesses": ["physical", "ether"],
-        "resistances": ["fire"],
+        "weaknesses": [
+          "physical",
+          "ether"
+        ],
+        "resistances": [
+          "fire"
+        ],
         "mechanics": [
           "自带火抗，推荐物理（叶瞬光/简）或以太（仪玄/朱鸢/薇薇安）主C攻略。",
           "注意及时清理场中秽息召唤物并把握虚弱窗口。"
         ],
         "teams": [
-          { "label": "物理强攻", "members": ["yeshunguang", "caesar", "astra"] },
-          { "label": "以太/异常", "members": ["jane", "vivian", "astra"] }
+          {
+            "label": "物理强攻",
+            "members": [
+              "yeshunguang",
+              "caesar",
+              "astra"
+            ]
+          },
+          {
+            "label": "以太/异常",
+            "members": [
+              "jane",
+              "vivian",
+              "astra"
+            ]
+          }
         ]
       },
       {
@@ -160,15 +308,34 @@
         "stage": "高频轮换强敌 · 弱冰/以太",
         "name": "恶名·死路屠夫",
         "accentColor": "#60a5fa",
-        "weaknesses": ["ice", "ether"],
-        "resistances": ["physical"],
+        "weaknesses": [
+          "ice",
+          "ether"
+        ],
+        "resistances": [
+          "physical"
+        ],
         "mechanics": [
           "经典二阶段狂暴 Boss，连续砸地阶段使用招架弹刀能迅速攒满失衡值。",
           "转阶段前留好支援能量，进失衡期一套带走。"
         ],
         "teams": [
-          { "label": "经典冰队", "members": ["ellen", "lycaon", "soukaku"] },
-          { "label": "以太失衡", "members": ["zhuyuan", "qingyi", "astra"] }
+          {
+            "label": "经典冰队",
+            "members": [
+              "ellen",
+              "lycaon",
+              "soukaku"
+            ]
+          },
+          {
+            "label": "以太失衡",
+            "members": [
+              "zhuyuan",
+              "qingyi",
+              "astra"
+            ]
+          }
         ]
       },
       {
@@ -176,15 +343,35 @@
         "stage": "高频轮换强敌 · 弱电/物理",
         "name": "亵渎者 & 自律强袭单位·提丰",
         "accentColor": "#2dd4bf",
-        "weaknesses": ["electric", "physical"],
-        "resistances": ["ice", "fire"],
+        "weaknesses": [
+          "electric",
+          "physical"
+        ],
+        "resistances": [
+          "ice",
+          "fire"
+        ],
         "mechanics": [
           "提丰抗火弱电，亵渎者抗冰弱电/物理，两者都非常适合月城柳或悠真电系队攻略。",
           "提丰起跳三连击准时弹刀即可瞬间瘫痪并破甲。"
         ],
         "teams": [
-          { "label": "电系感电/爆发", "members": ["yanagi", "qingyi", "astra"] },
-          { "label": "悠真速切", "members": ["harumasa", "qingyi", "caesar"] }
+          {
+            "label": "电系感电/爆发",
+            "members": [
+              "yanagi",
+              "qingyi",
+              "astra"
+            ]
+          },
+          {
+            "label": "悠真速切",
+            "members": [
+              "harumasa",
+              "qingyi",
+              "caesar"
+            ]
+          }
         ]
       }
     ]

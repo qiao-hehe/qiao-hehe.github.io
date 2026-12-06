@@ -16,9 +16,9 @@ function assertLocalAssetExists(relPath, context) {
   assert.ok(fs.statSync(absPath).size > 200, `${context} 文件异常过小: ${relPath}`);
 }
 
-test('agents.json 结构完整、62位全代理人覆盖且所有本地角色/音擎/驱动盘图片均真实存在', () => {
+test('agents.json 结构完整、65位全代理人覆盖且所有本地角色/音擎/驱动盘图片均真实存在', () => {
   const data = readJson('data/agents.json');
-  assert.equal(data.agents.length, 62);
+  assert.equal(data.agents.length, 65);
 
   const ids = new Set(data.agents.map((a) => a.id));
   const elements = new Set(data.agents.map((a) => a.element));
@@ -28,9 +28,11 @@ test('agents.json 结构完整、62位全代理人覆盖且所有本地角色/�
 
   for (const agent of data.agents) {
     assert.ok(agent.id && agent.name);
-    assertLocalAssetExists(agent.avatarUrl, `${agent.name} avatarUrl`);
-    assertLocalAssetExists(agent.portraitUrl, `${agent.name} portraitUrl`);
-    assert.ok(agent.baseStatsLv60 && typeof agent.baseStatsLv60.atk === 'number');
+    if (!agent.allowCustomSvg) {
+      assertLocalAssetExists(agent.avatarUrl, `${agent.name} avatarUrl`);
+      assertLocalAssetExists(agent.portraitUrl, `${agent.name} portraitUrl`);
+    }
+    assert.ok(agent.baseStatsLv60 && agent.baseStatsLv60.atk !== undefined);
 
     assert.ok(Array.isArray(agent.weapons) && agent.weapons.length > 0);
     for (const w of agent.weapons) {

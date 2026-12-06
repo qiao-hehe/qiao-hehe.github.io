@@ -1,8 +1,370 @@
 {
   "isSampleData": false,
-  "versionTag": "ZZZ 3.4 · 62位全代理人图鉴",
-  "dataNote": "全部 62 位代理人 60 级基础面板与图像资产整理自 MIT 开源项目 frzyc/genshin-optimizer",
+  "versionTag": "ZZZ 3.4 · 65位全代理人完全体",
+  "dataNote": "包含 62 位开源社区完整面板角色 + 3.4「长日终尽」刚实装的挽昼/知更鸟/卡芙卡",
   "agents": [
+    {
+      "id": "sunbringer",
+      "name": "挽昼",
+      "shortTag": "SB",
+      "aliases": [
+        "挽昼",
+        "Sunbringer",
+        "艾尔妲",
+        "林德薇恩",
+        "德蕾琪娜",
+        "初代虚狩",
+        "结使",
+        "锋御"
+      ],
+      "faction": "罗斯凯利法",
+      "rank": "S",
+      "element": "fire",
+      "specialty": "armorer",
+      "accentColor": "#fb7185",
+      "avatarUrl": "",
+      "portraitUrl": "",
+      "allowCustomSvg": true,
+      "summary": "3.4 版本限定 S 级、初代虚狩与首位「结使」代理人（燎源/火 · 锋御）。集长枪（艾尔妲）、大剑（林德薇恩）、巨盾（德蕾琪娜）三位一体形态切换，依靠防御力转伤及高暴击转化打出毁灭性锐化爆发。",
+      "baseStatsLv60": {
+        "hp": "高阶S模板",
+        "atk": "常规S模板",
+        "def": "极高（核心转伤）",
+        "impact": "中上（可角力）",
+        "critRate": "5.0%",
+        "critDmg": "50.0%",
+        "anomalyMastery": "-",
+        "anomalyProficiency": "-",
+        "energyRegen": 1.2
+      },
+      "highlightStats": [
+        "def",
+        "critRate",
+        "critDmg"
+      ],
+      "skillPriority": [
+        "核心技（残痕/毁伤）",
+        "强化特殊技 / 终结技",
+        "普攻（三形态切换）",
+        "招架/角力支援"
+      ],
+      "weapons": [
+        {
+          "tier": "毕业首选",
+          "name": "蜃炎梦火（3.4 专属）",
+          "iconUrl": "assets/wengines/BloodmarrowCoffer.png",
+          "note": "3.4 专属锋御音擎 · 满级提供 +446 基础防御力与高额暴击/锐化爆发收益"
+        },
+        {
+          "tier": "强力下位",
+          "name": "血骸秘匣",
+          "iconUrl": "assets/wengines/BloodmarrowCoffer.png",
+          "note": "基础防御力 +357 / 暴击率 +20% · 暴击率超出 100% 时可按比例转化为至高 24%~40% 全伤提升"
+        }
+      ],
+      "discs": {
+        "sets": [
+          {
+            "name": "星之碑 4件 + 啄木鸟电音 2件",
+            "iconUrl": "assets/discs/ThornedRose.png",
+            "subIconUrl": "assets/discs/WoodpeckerElectro.png",
+            "accent": "#fb7185",
+            "note": "2件防御+16%；4件暴击+12%且造成火属性锐化伤害无视敌人16%~20%防御力"
+          },
+          {
+            "name": "荆棘玫瑰 4件 + 啄木鸟电音 2件",
+            "iconUrl": "assets/discs/ThornedRose.png",
+            "subIconUrl": "assets/discs/WoodpeckerElectro.png",
+            "accent": "#ffb800",
+            "note": "备选防御锋御套装，确保初始防御达标即可触发高额锐化收益"
+          }
+        ],
+        "mainSlots": {
+          "slot4": "暴击率 / 暴击伤害（优先凑溢出暴击）",
+          "slot5": "火属性伤害加成 / 防御力%",
+          "slot6": "防御力% / 能量自动回复"
+        },
+        "subPriority": "暴击率 = 暴击伤害 > 防御力% > 攻击力%"
+      },
+      "teams": [
+        {
+          "title": "3.4 结使锋御护盾体系",
+          "members": [
+            "sunbringer",
+            "norma",
+            "robin"
+          ],
+          "bangboo": "飙速布 / 共鸣布",
+          "rotation": "小挽昼/德蕾琪娜招架角力叠残痕，中/大挽昼引爆毁伤攒愿火打满链齿与烬痕爆发，知更鸟后台协奏套盾增伤。"
+        },
+        {
+          "title": "双拐直伤攻坚队",
+          "members": [
+            "sunbringer",
+            "jufufu",
+            "astra"
+          ],
+          "bangboo": "飙速布",
+          "rotation": "橘福福提高全队暴伤与喧响上限，耀嘉音后台增伤，挽昼专注失衡窗口倾泻全套爆发。"
+        }
+      ],
+      "graduation": {
+        "checkFields": [
+          {
+            "key": "def",
+            "label": "局外防御力",
+            "good": 2400,
+            "great": 2700
+          },
+          {
+            "key": "critRate",
+            "label": "局外暴击率(%)",
+            "good": 80,
+            "great": 100
+          },
+          {
+            "key": "critDmg",
+            "label": "局外暴击伤害(%)",
+            "good": 140,
+            "great": 175
+          }
+        ],
+        "note": "锋御机制与《血骸秘匣》非常鼓励高暴击（局内可追 100% 乃至 200% 触发锐暴二次判定），公开面板暂无官方完整固定白值，以上为实战毕业推荐线。"
+      }
+    },
+    {
+      "id": "robin",
+      "name": "知更鸟",
+      "shortTag": "RB",
+      "aliases": [
+        "知更鸟",
+        "Robin",
+        "3.4联动",
+        "星穹铁道联动",
+        "免费S"
+      ],
+      "faction": "联动特别嘉宾",
+      "rank": "S",
+      "element": "ether",
+      "specialty": "defense",
+      "accentColor": "#c084fc",
+      "avatarUrl": "",
+      "portraitUrl": "",
+      "allowCustomSvg": true,
+      "summary": "3.4 版本联动登场的 S 级以太「防护」代理人（活动期间登录免费领取）。凭借「幕后协奏」退居后台自动追击，同时基于最大生命值提供厚实的「和鸣护盾」、防御力提升与全队增伤。",
+      "baseStatsLv60": {
+        "hp": "第一梯队（高生命）",
+        "atk": "辅助向中等",
+        "def": "防护向较高",
+        "impact": "-",
+        "critRate": "5.0%",
+        "critDmg": "50.0%",
+        "anomalyMastery": "-",
+        "anomalyProficiency": "-",
+        "energyRegen": "高回能倾向"
+      },
+      "highlightStats": [
+        "hp",
+        "energyRegen",
+        "def"
+      ],
+      "skillPriority": [
+        "核心技（护盾与全队增伤）",
+        "特殊技（进入幕后协奏）",
+        "终结技",
+        "支援技"
+      ],
+      "weapons": [
+        {
+          "tier": "毕业首选",
+          "name": "星韵流彩（3.4 专属）",
+          "iconUrl": "assets/wengines/HalfSugarBunny.png",
+          "note": "完美契合知更鸟最大生命值转化、后台追加攻击与全队和鸣增伤机制"
+        },
+        {
+          "tier": "泛用替代",
+          "name": "半糖雪兔 / 正版变身器",
+          "iconUrl": "assets/wengines/OriginalTransmorpher.png",
+          "note": "优先挑选提供高额生命值%或能量自动回复的防护类音擎"
+        }
+      ],
+      "discs": {
+        "sets": [
+          {
+            "name": "雪兔梦游仙境（兔影奇境）4件 + 生命 2件",
+            "iconUrl": "assets/discs/BunnyInWonderland.png",
+            "subIconUrl": "assets/discs/YunkuiTales.png",
+            "accent": "#c084fc",
+            "note": "4件套放大防护护盾与团队增益，2件套补足 10% 生命值上限"
+          }
+        ],
+        "mainSlots": {
+          "slot4": "生命值% / 防御力%",
+          "slot5": "生命值% / 以太属性伤害",
+          "slot6": "能量自动回复 / 生命值%"
+        },
+        "subPriority": "生命值% > 固定生命值 > 防御力% > 能量回复"
+      },
+      "teams": [
+        {
+          "title": "挽昼锋御共鸣队",
+          "members": [
+            "sunbringer",
+            "norma",
+            "robin"
+          ],
+          "bangboo": "共鸣布 / 咔嚓仔",
+          "rotation": "知更鸟开特殊技进入幕后协奏提供防御拐、全队增伤与厚盾，让挽昼零压力站桩叠残痕。"
+        },
+        {
+          "title": "泛用高难抗打断辅助位",
+          "members": [
+            "yixuan",
+            "jufufu",
+            "robin"
+          ],
+          "bangboo": "共鸣布",
+          "rotation": "几乎可塞进任何需要护盾与后台持续补伤/增伤的主力阵容，免费获取性价比拉满！"
+        }
+      ],
+      "graduation": {
+        "checkFields": [
+          {
+            "key": "hp",
+            "label": "局外最大生命值",
+            "good": 16000,
+            "great": 20000
+          },
+          {
+            "key": "def",
+            "label": "局外防御力",
+            "good": 1100,
+            "great": 1400
+          }
+        ],
+        "note": "知更鸟完全不需要堆双暴和异常精通，全心拉满最大生命值与能量循环即可。"
+      }
+    },
+    {
+      "id": "kafka",
+      "name": "卡芙卡",
+      "shortTag": "KF",
+      "aliases": [
+        "卡芙卡",
+        "Kafka",
+        "3.4联动",
+        "星穹铁道联动",
+        "电弧"
+      ],
+      "faction": "联动特别嘉宾",
+      "rank": "S",
+      "element": "electric",
+      "specialty": "anomaly",
+      "accentColor": "#2dd4bf",
+      "avatarUrl": "",
+      "portraitUrl": "",
+      "allowCustomSvg": true,
+      "summary": "3.4 版本联动限定 S 级电属性「异常」代理人。围绕「电弧」弹射与「极性紊乱」打造，在不清除敌方现有异常的前提下结算高额紊乱伤害并刷新感电持续时间，双异常队伍极品核心。",
+      "baseStatsLv60": {
+        "hp": "常规输出模板",
+        "atk": "中上（异常结算）",
+        "def": "常规输出模板",
+        "impact": "-",
+        "critRate": "5.0%",
+        "critDmg": "50.0%",
+        "anomalyMastery": "异常向偏高",
+        "anomalyProficiency": "异常精通重点堆叠",
+        "energyRegen": 1.2
+      },
+      "highlightStats": [
+        "anomalyProficiency",
+        "anomalyMastery",
+        "atk"
+      ],
+      "skillPriority": [
+        "核心技（电弧/紊乱增益）",
+        "普攻（长按极性紊乱）",
+        "特殊技",
+        "终结技"
+      ],
+      "weapons": [
+        {
+          "tier": "毕业首选",
+          "name": "卡芙卡专属异常音擎",
+          "iconUrl": "assets/wengines/Timeweaver.png",
+          "note": "提供高额异常精通、电弧/紊乱增伤与流畅异常积蓄效率"
+        },
+        {
+          "tier": "强力替代",
+          "name": "时流贤者 / 嵌合编译器 / 双生泣星",
+          "iconUrl": "assets/wengines/FusionCompiler.png",
+          "note": "高精炼双生泣星或编译器均能提供极高的异常精通收益"
+        }
+      ],
+      "discs": {
+        "sets": [
+          {
+            "name": "雷暴重金属 4件 + 自由蓝调 2件",
+            "iconUrl": "assets/discs/ThunderMetal.png",
+            "subIconUrl": "assets/discs/FreedomBlues.png",
+            "accent": "#2dd4bf",
+            "note": "电系高额加成配合自由蓝调精通；也可换自由蓝调 4件降抗辅助双异常队伍"
+          },
+          {
+            "name": "混沌爵士 4件 + 自由蓝调 2件",
+            "iconUrl": "assets/discs/ChaosJazz.png",
+            "subIconUrl": "assets/discs/FreedomBlues.png",
+            "accent": "#a855f7",
+            "note": "在速切双异常紊乱阵容中表现同样出色"
+          }
+        ],
+        "mainSlots": {
+          "slot4": "异常精通（绝对核心）",
+          "slot5": "电属性伤害加成 / 穿透率",
+          "slot6": "异常掌控 / 能量自动回复"
+        },
+        "subPriority": "异常精通 > 攻击力% > 穿透值（不推荐堆双暴）"
+      },
+      "teams": [
+        {
+          "title": "双异常电弧极性紊乱队",
+          "members": [
+            "kafka",
+            "burnice",
+            "yuzuha"
+          ],
+          "bangboo": "插头布 / 咔嚓仔",
+          "rotation": "柏妮思后台铺火异常，浮波柚叶拉高全队异常精通，卡芙卡频繁触发电弧与长按普攻极性紊乱连爆。"
+        },
+        {
+          "title": "电风/电以太紊乱队",
+          "members": [
+            "kafka",
+            "vivian",
+            "astra"
+          ],
+          "bangboo": "插头布 / 共鸣布",
+          "rotation": "薇薇安后台协同补侵蚀，卡芙卡站场不断刷新感电与高倍率极性紊乱。"
+        }
+      ],
+      "graduation": {
+        "checkFields": [
+          {
+            "key": "atk",
+            "label": "局外攻击力",
+            "good": 2350,
+            "great": 2700
+          },
+          {
+            "key": "anomalyProficiency",
+            "label": "异常精通",
+            "good": 360,
+            "great": 420
+          }
+        ],
+        "note": "电弧及紊乱结算吃异常精通不吃双暴，词条全心全意堆高「异常精通」与「异常掌控」即可。"
+      }
+    },
     {
       "id": "ellen",
       "name": "艾莲·乔",

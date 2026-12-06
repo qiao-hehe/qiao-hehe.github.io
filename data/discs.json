@@ -9,6 +9,7 @@
       "set4": "普攻/闪避反击/强化E命中触发暴击时，各自提供 9% 攻击力加成（持续6秒）。",
       "iconUrl": "assets/discs/WoodpeckerElectro.png",
       "recommendedFor": [
+        "sunbringer",
         "ellen",
         "miyabi",
         "evelyn",
@@ -80,7 +81,8 @@
         "grace",
         "piper",
         "alice",
-        "promeia"
+        "promeia",
+        "kafka"
       ]
     },
     {
@@ -200,7 +202,8 @@
         "anton",
         "grace",
         "seed",
-        "cissia"
+        "cissia",
+        "kafka"
       ]
     },
     {
@@ -368,6 +371,7 @@
       "set4": "为「防护」角色提供高额护盾/生命联动增益与全队增伤收益。",
       "iconUrl": "assets/discs/BunnyInWonderland.png",
       "recommendedFor": [
+        "robin",
         "zhao"
       ]
     },
@@ -424,6 +428,7 @@
       "set4": "「锋御」特性核心套装，提供高额防御转换与锐化伤害无视防御加成。",
       "iconUrl": "assets/discs/ThornedRose.png",
       "recommendedFor": [
+        "sunbringer",
         "claret"
       ]
     }
