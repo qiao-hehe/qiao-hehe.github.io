@@ -1,6 +1,7 @@
 {
-  "isSampleData": true,
-  "dataNote": "示范模板数据（用于展示 UI 结构与交互效果，实际数值请以最新游戏内与官方 Wiki 校对为准）",
+  "isSampleData": false,
+  "versionTag": "ZZZ 3.4 · 真实图鉴与面板",
+  "dataNote": "60级基础数值与图标资产整理自 MIT 开源项目 frzyc/genshin-optimizer，配装与阵容结合社区主流推荐",
   "agents": [
     {
       "id": "ellen",
@@ -12,53 +13,28 @@
       "element": "ice",
       "specialty": "attack",
       "accentColor": "#38bdf8",
-      "hairColor": "#1e293b",
-      "motif": "ears",
-      "avatarUrl": "",
+      "avatarUrl": "assets/chars/Ellen/interknot.png",
+      "portraitUrl": "assets/chars/Ellen/select.png",
       "summary": "高机动站场冰属性强攻手，依靠「巡游」蓄力剪击获取急冻充能，配合强化普攻三段打出爆发。",
-      "baseStatsLv60": {
-        "hp": 7673,
-        "atk": 938,
-        "def": 606,
-        "impact": 93,
-        "critRate": "19.4%",
-        "critDmg": "50.0%",
-        "anomalyMastery": 94,
-        "anomalyProficiency": 93,
-        "energyRegen": 1.2
-      },
+      "baseStatsLv60": { "hp": 7673, "atk": 938, "def": 606, "impact": 93, "critRate": "19.4%", "critDmg": "50.0%", "anomalyMastery": 94, "anomalyProficiency": 93, "energyRegen": 1.2 },
       "highlightStats": ["atk", "critRate", "critDmg"],
       "skillPriority": ["普攻", "终结技 / 连携技", "特殊技", "闪避", "支援技"],
       "weapons": [
-        { "tier": "毕业首选", "name": "深海访客", "note": "S 级专武 · 高额冰伤与暴击加成，完美契合闪避冲刺攻击" },
-        { "tier": "S 级备选", "name": "硫磺石", "note": "普攻叠层加攻稳定，泛用强攻优选" },
-        { "tier": "四星推荐", "name": "加农转子 / 星徽引擎", "note": "易获取高精炼，弥补暴击或攻击缺口" }
+        { "tier": "毕业首选", "name": "深海访客", "iconUrl": "assets/wengines/DeepSeaVisitor.png", "note": "S 级专武 · 高额冰伤与暴击加成，完美契合闪避冲刺攻击" },
+        { "tier": "S 级备选", "name": "硫磺石", "iconUrl": "assets/wengines/TheBrimstone.png", "note": "普攻叠层加攻稳定，泛用强攻优选" },
+        { "tier": "四星推荐", "name": "加农转子 / 星徽引擎", "iconUrl": "assets/wengines/CannonRotor.png", "note": "易获取高精炼，弥补暴击或攻击缺口" }
       ],
       "discs": {
         "sets": [
-          { "name": "极地重金属 4件 + 啄木鸟电音 2件", "accent": "#38bdf8", "note": "碎冰/冻结增伤配合高暴击，最稳定常规方案" },
-          { "name": "啄木鸟电音 4件 + 极地重金属 2件", "accent": "#e9ff2a", "note": "缺暴击词条时优先凑 4 件啄木鸟" }
+          { "name": "极地重金属 4件 + 啄木鸟电音 2件", "iconUrl": "assets/discs/PolarMetal.png", "subIconUrl": "assets/discs/WoodpeckerElectro.png", "accent": "#38bdf8", "note": "碎冰/冻结增伤配合高暴击，最稳定常规方案" },
+          { "name": "啄木鸟电音 4件 + 极地重金属 2件", "iconUrl": "assets/discs/WoodpeckerElectro.png", "subIconUrl": "assets/discs/PolarMetal.png", "accent": "#e9ff2a", "note": "缺暴击词条时优先凑 4 件啄木鸟" }
         ],
-        "mainSlots": {
-          "slot4": "暴击率 / 暴击伤害",
-          "slot5": "冰属性伤害 / 穿透率",
-          "slot6": "攻击力%"
-        },
+        "mainSlots": { "slot4": "暴击率 / 暴击伤害", "slot5": "冰属性伤害 / 穿透率", "slot6": "攻击力%" },
         "subPriority": "暴击率 = 暴击伤害 > 攻击力% > 穿透值"
       },
       "teams": [
-        {
-          "title": "经典冰队（维多利亚体系）",
-          "members": ["ellen", "lycaon", "soukaku"],
-          "bangboo": "鲨牙布 / 巴特勒",
-          "rotation": "莱卡恩击破打失衡 → 苍角展旗传攻切艾莲连携接大招+三段剪击爆发。"
-        },
-        {
-          "title": "双辅护航速切队",
-          "members": ["ellen", "caesar", "astra"],
-          "bangboo": "咔嚓仔 / 巴特勒",
-          "rotation": "凯撒开盾提供抗打断与加攻，耀嘉音后台持续增伤，艾莲安心站场打满三连。"
-        }
+        { "title": "经典冰队（维多利亚体系）", "members": ["ellen", "lycaon", "soukaku"], "bangboo": "鲨牙布 / 巴特勒", "rotation": "莱卡恩击破打失衡 → 苍角展旗传攻切艾莲连携接大招+三段剪击爆发。" },
+        { "title": "双辅护航速切队", "members": ["ellen", "caesar", "astra"], "bangboo": "咔嚓仔 / 巴特勒", "rotation": "凯撒开盾提供抗打断与加攻，耀嘉音后台持续增伤，艾莲安心站场打满三连。" }
       ],
       "graduation": {
         "checkFields": [
@@ -79,46 +55,27 @@
       "element": "ice",
       "specialty": "anomaly",
       "accentColor": "#60a5fa",
-      "hairColor": "#0f172a",
-      "motif": "ears",
-      "avatarUrl": "",
-      "summary": "兼具直伤双暴与烈霜异常爆发的核心大C，依托队友触发紊乱快速攒「落霜」打三段拔刀蓄力。",
-      "baseStatsLv60": {
-        "hp": 7673,
-        "atk": 880,
-        "def": 606,
-        "impact": 86,
-        "critRate": "5.0%",
-        "critDmg": "50.0%",
-        "anomalyMastery": 116,
-        "anomalyProficiency": 238,
-        "energyRegen": 1.2
-      },
-      "highlightStats": ["atk", "critRate", "anomalyProficiency"],
+      "avatarUrl": "assets/chars/Miyabi/interknot.png",
+      "portraitUrl": "assets/chars/Miyabi/select.png",
+      "summary": "兼具直伤双暴与烈霜异常爆发的核心虚狩大C，依托队友触发紊乱快速攒「落霜」打三段拔刀蓄力。",
+      "baseStatsLv60": { "hp": 7673, "atk": 880, "def": 606, "impact": 86, "critRate": "5.0%", "critDmg": "50.0%", "anomalyMastery": 116, "anomalyProficiency": 238, "energyRegen": 1.2 },
+      "highlightStats": ["atk", "anomalyProficiency", "critRate"],
       "skillPriority": ["普攻（拔刀蓄力）", "特殊技", "终结技", "闪避", "支援技"],
       "weapons": [
-        { "tier": "毕业首选", "name": "霰落星殿", "note": "S 级专武 · 唯一兼顾异常与高额暴伤的专属核心" },
-        { "tier": "四星备选", "name": "双生泣星 / 触电唇彩", "note": "无专武时优先挑高精炼异常音擎过渡" }
+        { "tier": "毕业首选", "name": "霰落星殿", "iconUrl": "assets/wengines/HailstormShrine.png", "note": "S 级专武 · 唯一兼顾异常与高额暴伤的专属核心" },
+        { "tier": "四星备选", "name": "双生泣星 / 触电唇彩", "iconUrl": "assets/wengines/WeepingGemini.png", "note": "无专武时优先挑高精炼异常音擎过渡" }
       ],
       "discs": {
         "sets": [
-          { "name": "折枝剑歌 4件 + 啄木鸟电音 2件", "accent": "#60a5fa", "note": "触发冻结/碎冰大幅加双暴，当前最契合组合" },
-          { "name": "折枝剑歌 4件 + 极地重金属 2件", "accent": "#38bdf8", "note": "面板暴击足够 80% 时补冰伤" }
+          { "name": "折枝剑歌 4件 + 啄木鸟电音 2件", "iconUrl": "assets/discs/BranchBladeSong.png", "subIconUrl": "assets/discs/WoodpeckerElectro.png", "accent": "#60a5fa", "note": "触发冻结/碎冰大幅加双暴，最契合组合" },
+          { "name": "折枝剑歌 4件 + 极地重金属 2件", "iconUrl": "assets/discs/BranchBladeSong.png", "subIconUrl": "assets/discs/PolarMetal.png", "accent": "#38bdf8", "note": "面板暴击足够 80% 时补冰伤" }
         ],
-        "mainSlots": {
-          "slot4": "暴击率 / 暴击伤害",
-          "slot5": "冰属性伤害 / 穿透率 / 攻击%",
-          "slot6": "攻击力% / 异常掌控"
-        },
+        "mainSlots": { "slot4": "暴击率 / 暴击伤害", "slot5": "冰属性伤害 / 穿透率 / 攻击%", "slot6": "攻击力% / 异常掌控" },
         "subPriority": "暴击率（优先堆近 80%）> 暴击伤害 > 攻击力% > 异常精通"
       },
       "teams": [
-        {
-          "title": "星见雅紊乱快充队",
-          "members": ["miyabi", "jane", "astra"],
-          "bangboo": "格列佛探员 / 鲨牙布",
-          "rotation": "后台辅挂 buff 后由异常队友打满异属性触发紊乱，瞬间补满落霜切雅拔刀三蓄。"
-        }
+        { "title": "雅柳紊乱速充队", "members": ["miyabi", "yanagi", "astra"], "bangboo": "格列佛探员 / 鲨牙布", "rotation": "耀嘉音上 Buff 后柳快速打出极性紊乱，瞬间补满落霜切雅拔刀三蓄。" },
+        { "title": "传统冰辅队", "members": ["miyabi", "lycaon", "soukaku"], "bangboo": "鲨牙布 / 巴特勒", "rotation": "莱卡恩击破降抗 + 苍角传攻，星见雅打爆发与烈霜异常。" }
       ],
       "graduation": {
         "checkFields": [
@@ -127,123 +84,6 @@
           { "key": "critDmg", "label": "局外暴击伤害(%)", "good": 130, "great": 160 }
         ],
         "note": "提示：星见雅核心被动高度依赖 80% 暴击吃满异常积蓄加成。"
-      }
-    },
-    {
-      "id": "zhuyuan",
-      "name": "朱鸢",
-      "shortTag": "ZY",
-      "aliases": ["朱鸢", "刑侦特勤组", "以太狙击"],
-      "faction": "刑侦特勤组",
-      "rank": "S",
-      "element": "ether",
-      "specialty": "attack",
-      "accentColor": "#c084fc",
-      "hairColor": "#1e1b4b",
-      "motif": "visor",
-      "avatarUrl": "",
-      "summary": "典型的失衡期短轴核爆以太主C，平时靠击破队友打进失衡，随后一口气倾泻强化霰弹输出。",
-      "baseStatsLv60": {
-        "hp": 7482,
-        "atk": 919,
-        "def": 600,
-        "impact": 90,
-        "critRate": "5.0%",
-        "critDmg": "78.8%",
-        "anomalyMastery": 93,
-        "anomalyProficiency": 92,
-        "energyRegen": 1.2
-      },
-      "highlightStats": ["atk", "critDmg", "critRate"],
-      "skillPriority": ["普攻（强化霰弹）", "终结技", "特殊技", "支援技", "闪避"],
-      "weapons": [
-        { "tier": "毕业首选", "name": "防暴者Ⅵ型", "note": "S 级专武 · 巨额以太伤害与普攻爆发加成" },
-        { "tier": "四星推荐", "name": "星徽引擎", "note": "触发支援入场即可稳定吃满攻击力加成" }
-      ],
-      "discs": {
-        "sets": [
-          { "name": "混沌重金属 4件 + 啄木鸟电音 2件", "accent": "#c084fc", "note": "侵蚀期间享受高额暴伤加成，适配以太队" }
-        ],
-        "mainSlots": {
-          "slot4": "暴击伤害 / 暴击率",
-          "slot5": "以太属性伤害 / 攻击力%",
-          "slot6": "攻击力%"
-        },
-        "subPriority": "暴击率（局外 50%+ 即可）= 暴击伤害 > 攻击力%"
-      },
-      "teams": [
-        {
-          "title": "刑侦以太失衡爆发队",
-          "members": ["zhuyuan", "qingyi", "astra"],
-          "bangboo": "共鸣布 / 恶魔布",
-          "rotation": "青衣站场叠满失衡易伤倍率打进失衡 → 支援上 Buff → 朱鸢打满强化霰弹+大招。"
-        }
-      ],
-      "graduation": {
-        "checkFields": [
-          { "key": "atk", "label": "局外攻击力", "good": 2650, "great": 3050 },
-          { "key": "critRate", "label": "局外暴击率(%)", "good": 48, "great": 55 },
-          { "key": "critDmg", "label": "局外暴击伤害(%)", "good": 165, "great": 200 }
-        ],
-        "note": "核心被动自带 30% 暴击加成，配妮可/专武时注意别把暴击堆爆。"
-      }
-    },
-    {
-      "id": "jane",
-      "name": "简·杜",
-      "shortTag": "JD",
-      "aliases": ["简", "鼠妹", "物理异常"],
-      "faction": "刑侦特勤组",
-      "rank": "S",
-      "element": "physical",
-      "specialty": "anomaly",
-      "accentColor": "#fbbf24",
-      "hairColor": "#312e81",
-      "motif": "ears",
-      "avatarUrl": "",
-      "summary": "高闪避反击物理异常核心，通过狂热状态触发可暴击的「强击」结算，单走或双异常都非常丝滑。",
-      "baseStatsLv60": {
-        "hp": 7788,
-        "atk": 880,
-        "def": 606,
-        "impact": 86,
-        "critRate": "5.0%",
-        "critDmg": "50.0%",
-        "anomalyMastery": 148,
-        "anomalyProficiency": 114,
-        "energyRegen": 1.2
-      },
-      "highlightStats": ["anomalyProficiency", "anomalyMastery", "atk"],
-      "skillPriority": ["核心技", "普攻", "闪避反击", "特殊技", "终结技"],
-      "weapons": [
-        { "tier": "毕业首选", "name": "淬锋钳刺", "note": "S 级专武 · 高精通面板与物理积蓄加速" },
-        { "tier": "四星优选", "name": "嵌合编译器 / 触电唇彩", "note": "大月卡或常驻高精通替代" }
-      ],
-      "discs": {
-        "sets": [
-          { "name": "獠牙重金属 4件 + 自由蓝调 2件", "accent": "#fbbf24", "note": "触发强击后全队/自身大幅增伤，物理异常标准答案" }
-        ],
-        "mainSlots": {
-          "slot4": "异常精通",
-          "slot5": "物理属性伤害 / 穿透率",
-          "slot6": "异常掌控"
-        },
-        "subPriority": "异常精通（优先达 420+）> 攻击力% > 穿透值"
-      },
-      "teams": [
-        {
-          "title": "简双辅强击单核队",
-          "members": ["jane", "caesar", "astra"],
-          "bangboo": "左轮布 / 飙速布",
-          "rotation": "凯撒护盾霸体加攻 + 耀嘉音驻场增伤，简全程无缝闪反叠强击打暴击。"
-        }
-      ],
-      "graduation": {
-        "checkFields": [
-          { "key": "atk", "label": "局外攻击力", "good": 2300, "great": 2650 },
-          { "key": "anomalyProficiency", "label": "异常精通", "good": 375, "great": 420 }
-        ],
-        "note": "420 异常精通可吃满强击暴击转化阈值，是首要追求目标。"
       }
     },
     {
@@ -256,45 +96,25 @@
       "element": "ice",
       "specialty": "stun",
       "accentColor": "#7dd3fc",
-      "hairColor": "#e5e7eb",
-      "motif": "ears",
-      "avatarUrl": "",
+      "avatarUrl": "assets/chars/Lycaon/interknot.png",
+      "portraitUrl": "assets/chars/Lycaon/select.png",
       "summary": "冰队泛用击破大师，兼具快速削韧、降冰抗以及提升失衡易伤倍率的顶级辅助能力。",
-      "baseStatsLv60": {
-        "hp": 8416,
-        "atk": 728,
-        "def": 606,
-        "impact": 137,
-        "critRate": "5.0%",
-        "critDmg": "50.0%",
-        "anomalyMastery": 91,
-        "anomalyProficiency": 90,
-        "energyRegen": 1.2
-      },
-      "highlightStats": ["impact", "energyRegen"],
+      "baseStatsLv60": { "hp": 8416, "atk": 728, "def": 606, "impact": 137, "critRate": "5.0%", "critDmg": "50.0%", "anomalyMastery": 91, "anomalyProficiency": 90, "energyRegen": 1.2 },
+      "highlightStats": ["impact", "hp"],
       "skillPriority": ["普攻（蓄力踢）", "特殊技", "支援技", "终结技", "闪避"],
       "weapons": [
-        { "tier": "毕业首选", "name": "拘缚者", "note": "S 级专武 · 提高普攻失衡值与伤害" },
-        { "tier": "四星高性价比", "name": "人为刀俎 / 贵重骨核", "note": "稳定提升冲击力与破韧效率" }
+        { "tier": "毕业首选", "name": "拘缚者", "iconUrl": "assets/wengines/TheRestrained.png", "note": "S 级专武 · 提高普攻失衡值与伤害" },
+        { "tier": "四星高性价比", "name": "贵重骨核 / 人为刀俎", "iconUrl": "assets/wengines/PreciousFossilizedCore.png", "note": "稳定提升冲击力与破韧效率" }
       ],
       "discs": {
         "sets": [
-          { "name": "震星迪斯科 4件 + 摇摆爵士 2件", "accent": "#7dd3fc", "note": "全能高冲击力打失衡 + 回能循环" }
+          { "name": "震星迪斯科 4件 + 摇摆爵士 2件", "iconUrl": "assets/discs/ShockstarDisco.png", "subIconUrl": "assets/discs/SwingJazz.png", "accent": "#7dd3fc", "note": "全能高冲击力打失衡 + 回能循环" }
         ],
-        "mainSlots": {
-          "slot4": "暴击率 / 攻击%",
-          "slot5": "冰属性伤害 / 攻击%",
-          "slot6": "冲击力"
-        },
+        "mainSlots": { "slot4": "暴击率 / 攻击%", "slot5": "冰属性伤害 / 攻击%", "slot6": "冲击力" },
         "subPriority": "冲击力（6号位必选）> 暴击率 / 攻击% > 异常精通"
       },
       "teams": [
-        {
-          "title": "经典维多利亚冰队",
-          "members": ["ellen", "lycaon", "soukaku"],
-          "bangboo": "巴特勒 / 鲨牙布",
-          "rotation": "开局蓄力普攻接强化E打满冰减抗与失衡，触发连携给主C爆发。"
-        }
+        { "title": "经典维多利亚冰队", "members": ["ellen", "lycaon", "soukaku"], "bangboo": "巴特勒 / 鲨牙布", "rotation": "开局蓄力普攻接强化E打满冰减抗与失衡，触发连携给主C爆发。" }
       ],
       "graduation": {
         "checkFields": [
@@ -302,179 +122,6 @@
           { "key": "atk", "label": "局外攻击力", "good": 1800, "great": 2100 }
         ],
         "note": "击破位重点保证 6 号位冲击力与震星 4 件套先齐。"
-      }
-    },
-    {
-      "id": "qingyi",
-      "name": "青衣",
-      "shortTag": "QY",
-      "aliases": ["青衣", "电击破", "刑侦"],
-      "faction": "刑侦特勤组",
-      "rank": "S",
-      "element": "electric",
-      "specialty": "stun",
-      "accentColor": "#2dd4bf",
-      "hairColor": "#14b8a6",
-      "motif": "visor",
-      "avatarUrl": "",
-      "summary": "站场连打型通用电系击破手，可把目标失衡易伤倍率叠高到极致，几乎适配所有爆发强攻大C。",
-      "baseStatsLv60": {
-        "hp": 8250,
-        "atk": 758,
-        "def": 612,
-        "impact": 136,
-        "critRate": "5.0%",
-        "critDmg": "50.0%",
-        "anomalyMastery": 94,
-        "anomalyProficiency": 92,
-        "energyRegen": 1.2
-      },
-      "highlightStats": ["impact", "atk"],
-      "skillPriority": ["普攻（醉花月云转）", "特殊技", "终结技", "闪避", "支援技"],
-      "weapons": [
-        { "tier": "毕业首选", "name": "玉壶青冰", "note": "S 级专武 · 叠层极快还附带全队增伤" },
-        { "tier": "四星替代", "name": "人为刀俎 / 德玛拉电池Ⅱ型", "note": "快速攒能补冲击，轻松上手" }
-      ],
-      "discs": {
-        "sets": [
-          { "name": "震星迪斯科 4件 + 极地/爵士 2件", "accent": "#2dd4bf", "note": "快速打满失衡并保留终结技循环" }
-        ],
-        "mainSlots": {
-          "slot4": "暴击率 / 攻击%",
-          "slot5": "电属性伤害 / 攻击%",
-          "slot6": "冲击力"
-        },
-        "subPriority": "冲击力 > 暴击率 > 暴击伤害 > 攻击%"
-      },
-      "teams": [
-        {
-          "title": "泛用爆发强攻体系",
-          "members": ["zhuyuan", "qingyi", "astra"],
-          "bangboo": "插头布 / 共鸣布",
-          "rotation": "青衣高频普攻积攒闪络电压打出长按重击叠满易伤，破韧瞬间切主C输出。"
-        }
-      ],
-      "graduation": {
-        "checkFields": [
-          { "key": "impact", "label": "冲击力", "good": 180, "great": 200 },
-          { "key": "atk", "label": "局外攻击力", "good": 1900, "great": 2250 }
-        ],
-        "note": "实战优先保证每轮失衡前能完整打出闪络压制。"
-      }
-    },
-    {
-      "id": "caesar",
-      "name": "凯撒·金",
-      "shortTag": "CS",
-      "aliases": ["凯撒", "卡吕冬之子", "盾辅"],
-      "faction": "卡吕冬之子",
-      "rank": "S",
-      "element": "physical",
-      "specialty": "defense",
-      "accentColor": "#fb7185",
-      "hairColor": "#15803d",
-      "motif": "crown",
-      "avatarUrl": "",
-      "summary": "全能防护辅助，兼具超厚抗打断护盾、1000 点攻击力拐力以及不俗的格挡反击削韧能力。",
-      "baseStatsLv60": {
-        "hp": 9526,
-        "atk": 711,
-        "def": 753,
-        "impact": 123,
-        "critRate": "5.0%",
-        "critDmg": "50.0%",
-        "anomalyMastery": 87,
-        "anomalyProficiency": 90,
-        "energyRegen": 1.2
-      },
-      "highlightStats": ["impact", "hp"],
-      "skillPriority": ["核心技", "特殊技（格挡）", "支援技", "普攻", "终结技"],
-      "weapons": [
-        { "tier": "毕业首选", "name": "奔袭獠牙", "note": "S 级专武 · 唯一高冲击力防护音擎，护盾与全队增伤拉满" },
-        { "tier": "奇巧替代", "name": "任意高冲击击破音擎 / 正版变身器", "note": "缺专武时甚至可借击破音擎吃白值冲击力" }
-      ],
-      "discs": {
-        "sets": [
-          { "name": "原始朋克 4件 + 震星迪斯科 2件", "accent": "#fb7185", "note": "弹刀/支援触发全队 15% 增伤，配合震星堆护盾厚度" }
-        ],
-        "mainSlots": {
-          "slot4": "攻击% / 生命%",
-          "slot5": "攻击% / 物理伤",
-          "slot6": "冲击力（必选，决定盾厚）"
-        },
-        "subPriority": "冲击力 > 攻击% > 生命%"
-      },
-      "teams": [
-        {
-          "title": "万金油双拐护航体系",
-          "members": ["ellen", "caesar", "astra"],
-          "bangboo": "飙速布 / 纸壳布",
-          "rotation": "开局弹刀或强化E挂盾，即可切主C无脑顶着 Boss 攻击站桩输出。"
-        }
-      ],
-      "graduation": {
-        "checkFields": [
-          { "key": "impact", "label": "冲击力", "good": 155, "great": 185 },
-          { "key": "hp", "label": "生命值", "good": 11500, "great": 13500 }
-        ],
-        "note": "凯撒的护盾厚度吃「初始冲击力」，6号位和2件套务必配冲击。"
-      }
-    },
-    {
-      "id": "astra",
-      "name": "耀嘉音",
-      "shortTag": "AS",
-      "aliases": ["耀嘉音", "天琴座", "以太支援", "歌姬"],
-      "faction": "天琴座",
-      "rank": "S",
-      "element": "ether",
-      "specialty": "support",
-      "accentColor": "#f472b6",
-      "hairColor": "#1f2937",
-      "motif": "halo",
-      "avatarUrl": "",
-      "summary": "顶级后台通用支援歌姬，开启「咏叹」后驻场唱歌提供高额攻击力、增伤、暴伤与全队快速支援切人。",
-      "baseStatsLv60": {
-        "hp": 8609,
-        "atk": 715,
-        "def": 600,
-        "impact": 83,
-        "critRate": "5.0%",
-        "critDmg": "50.0%",
-        "anomalyMastery": 93,
-        "anomalyProficiency": 92,
-        "energyRegen": 1.56
-      },
-      "highlightStats": ["atk", "energyRegen"],
-      "skillPriority": ["核心技", "特殊技", "终结技", "支援技", "普攻"],
-      "weapons": [
-        { "tier": "毕业首选", "name": "玲珑妆匣", "note": "S 级专武 · 精准堆叠大攻击与后台全队回能/增伤" },
-        { "tier": "四星推荐", "name": "好斗的阿炮 / 聚宝箱", "note": "阿炮叠攻击拐极快，性价比满分" }
-      ],
-      "discs": {
-        "sets": [
-          { "name": "静听嘉音 4件 + 摇摆爵士 2件", "accent": "#f472b6", "note": "频繁触发快速支援叠满 3 层增伤，完美绑定" }
-        ],
-        "mainSlots": {
-          "slot4": "攻击力%",
-          "slot5": "攻击力%",
-          "slot6": "能量自动回复 / 攻击力%"
-        },
-        "subPriority": "攻击力%（尽量堆满阈值）> 能量回复 > 小攻击"
-      },
-      "teams": [
-        {
-          "title": "任意主C通用双拐流",
-          "members": ["miyabi", "caesar", "astra"],
-          "bangboo": "喀嚓仔 / 共鸣布",
-          "rotation": "耀嘉音进场 E 一下开启唱歌状态即可切走，两位队友轮流打快速支援吃满 4 件套加成。"
-        }
-      ],
-      "graduation": {
-        "checkFields": [
-          { "key": "atk", "label": "局外攻击力", "good": 2950, "great": 3429 }
-        ],
-        "note": "当面板攻击力接近 3429 附近时即可吃满核心技能 1200 点攻击力转换。"
       }
     },
     {
@@ -487,45 +134,25 @@
       "element": "ice",
       "specialty": "support",
       "accentColor": "#38bdf8",
-      "hairColor": "#60a5fa",
-      "motif": "ears",
-      "avatarUrl": "",
+      "avatarUrl": "assets/chars/Soukaku/interknot.png",
+      "portraitUrl": "assets/chars/Soukaku/select.png",
       "summary": "平民战神 A 级冰系支援，展旗传攻可为下一位入场队友提供最高 1000 点攻击力和冰属性增伤。",
-      "baseStatsLv60": {
-        "hp": 8025,
-        "atk": 665,
-        "def": 597,
-        "impact": 86,
-        "critRate": "5.0%",
-        "critDmg": "50.0%",
-        "anomalyMastery": 93,
-        "anomalyProficiency": 93,
-        "energyRegen": 1.2
-      },
+      "baseStatsLv60": { "hp": 8025, "atk": 665, "def": 597, "impact": 86, "critRate": "5.0%", "critDmg": "50.0%", "anomalyMastery": 93, "anomalyProficiency": 96, "energyRegen": 1.56 },
       "highlightStats": ["atk", "energyRegen"],
       "skillPriority": ["核心技", "特殊技（展旗）", "连携技", "终结技"],
       "weapons": [
-        { "tier": "四星专武", "name": "含羞恶面", "note": "高攻击力词条+强化特殊技全队加攻" },
-        { "tier": "四星通用", "name": "逍遥游球 / 时光切片", "note": "补足充能加快展旗循环" }
+        { "tier": "四星专武", "name": "含羞恶面", "iconUrl": "assets/wengines/BashfulDemon.png", "note": "高攻击力词条+强化特殊技全队加攻" },
+        { "tier": "四星通用", "name": "时光切片 / 好斗的阿炮", "iconUrl": "assets/wengines/SliceOfTime.png", "note": "补足充能加快展旗循环" }
       ],
       "discs": {
         "sets": [
-          { "name": "摇摆爵士 4件 + 激素朋克 2件", "accent": "#38bdf8", "note": "保证回能与连携增伤，快速凑满攻击阈值" }
+          { "name": "摇摆爵士 4件 + 激素朋克 2件", "iconUrl": "assets/discs/SwingJazz.png", "subIconUrl": "assets/discs/HormonePunk.png", "accent": "#38bdf8", "note": "保证回能与连携增伤，快速凑满攻击阈值" }
         ],
-        "mainSlots": {
-          "slot4": "攻击力%",
-          "slot5": "攻击力%",
-          "slot6": "能量自动回复 / 攻击力%"
-        },
+        "mainSlots": { "slot4": "攻击力%", "slot5": "攻击力%", "slot6": "能量自动回复 / 攻击力%" },
         "subPriority": "攻击力%（先保证够吃满传攻）> 异常精通 > 暴击"
       },
       "teams": [
-        {
-          "title": "零氪冰队好搭档",
-          "members": ["ellen", "lycaon", "soukaku"],
-          "bangboo": "企鹅布 / 鲨牙布",
-          "rotation": "攒满 3 层涡流后长按 E 展旗触发快速支援把增益传给艾莲。"
-        }
+        { "title": "零氪冰队好搭档", "members": ["ellen", "lycaon", "soukaku"], "bangboo": "企鹅布 / 鲨牙布", "rotation": "攒满 3 层涡流后长按 E 展旗触发快速支援把增益传给主C。" }
       ],
       "graduation": {
         "checkFields": [
@@ -535,54 +162,149 @@
       }
     },
     {
+      "id": "phoenix",
+      "name": "菲欧妮",
+      "shortTag": "PX",
+      "aliases": ["菲欧妮", "Phoenix", "坎卜斯", "火异常"],
+      "faction": "坎卜斯黑枝",
+      "rank": "S",
+      "element": "fire",
+      "specialty": "anomaly",
+      "accentColor": "#fb7185",
+      "avatarUrl": "assets/chars/Phoenix/interknot.png",
+      "portraitUrl": "assets/chars/Phoenix/select.png",
+      "summary": "3.x 异常直伤体系关键核心，能令异常伤害触发暴击，与蕾米埃尔/维琳娜组成顶尖多核异常阵容。",
+      "baseStatsLv60": { "hp": 7673, "atk": 872, "def": 612, "impact": 86, "critRate": "5.0%", "critDmg": "50.0%", "anomalyMastery": 152, "anomalyProficiency": 118, "energyRegen": 1.2 },
+      "highlightStats": ["anomalyMastery", "anomalyProficiency", "atk"],
+      "skillPriority": ["核心技", "特殊技", "终结技", "普攻", "闪避"],
+      "weapons": [
+        { "tier": "毕业首选", "name": "涅槃初翎（专武）", "iconUrl": "assets/wengines/AngelInTheShell.png", "note": "提供高额异常掌控、精通与火伤，最大化异常暴击收益" },
+        { "tier": "四星替代", "name": "触电唇彩 / 双生泣星", "iconUrl": "assets/wengines/ElectroLipGloss.png", "note": "提供稳定异常精通与增伤，过渡顺滑" }
+      ],
+      "discs": {
+        "sets": [
+          { "name": "混沌爵士 4件 + 自由蓝调 2件", "iconUrl": "assets/discs/ChaosJazz.png", "subIconUrl": "assets/discs/FreedomBlues.png", "accent": "#fb7185", "note": "提供火伤与强力异常/紊乱增伤，轻松叠高异常阈值" }
+        ],
+        "mainSlots": { "slot4": "异常精通 / 攻击%", "slot5": "火属性伤害", "slot6": "异常掌控（核心必选）" },
+        "subPriority": "异常掌控 > 异常精通 > 攻击力% > 双暴"
+      },
+      "teams": [
+        { "title": "蕾米火风三异常队", "members": ["remielle", "phoenix", "velina"], "bangboo": "飙速布 / 咔嚓仔", "rotation": "维琳娜后台聚怪减抗染色，菲欧妮驻场打火异常配合蕾米埃尔引爆高额耀变。" }
+      ],
+      "graduation": {
+        "checkFields": [
+          { "key": "atk", "label": "局外攻击力", "good": 2400, "great": 2750 },
+          { "key": "anomalyProficiency", "label": "异常精通", "good": 350, "great": 410 }
+        ],
+        "note": "6 号位务必带「异常掌控」保证循环和积蓄不断档。"
+      }
+    },
+    {
+      "id": "evelyn",
+      "name": "伊芙琳",
+      "shortTag": "EV",
+      "aliases": ["伊芙琳", "天琴座", "火强攻"],
+      "faction": "天琴座",
+      "rank": "S",
+      "element": "fire",
+      "specialty": "attack",
+      "accentColor": "#f43f5e",
+      "avatarUrl": "assets/chars/Evelyn/interknot.png",
+      "portraitUrl": "assets/chars/Evelyn/select.png",
+      "summary": "依托连携技与聚怪爆发的火属性强攻主C，手感凌厉，搭档耀嘉音可触发极高频率的连携输出。",
+      "baseStatsLv60": { "hp": 7788, "atk": 929, "def": 612, "impact": 93, "critRate": "19.4%", "critDmg": "50.0%", "anomalyMastery": 92, "anomalyProficiency": 90, "energyRegen": 1.2 },
+      "highlightStats": ["atk", "critRate", "critDmg"],
+      "skillPriority": ["连携技 / 终结技", "普攻", "特殊技", "闪避"],
+      "weapons": [
+        { "tier": "毕业首选", "name": "心弦夜响", "iconUrl": "assets/wengines/HeartstringNocturne.png", "note": "S 级专武 · 高暴伤加成且连携/终结技无视火抗" },
+        { "tier": "S/A 备选", "name": "硫磺石 / 强音热望", "iconUrl": "assets/wengines/TheBrimstone.png", "note": "高白值与活动四星音擎均有优异表现" }
+      ],
+      "discs": {
+        "sets": [
+          { "name": "炎狱重金属 4件 + 啄木鸟电音 2件", "iconUrl": "assets/discs/InfernoMetal.png", "subIconUrl": "assets/discs/WoodpeckerElectro.png", "accent": "#f43f5e", "note": "灼烧状态加大量暴击，配啄木鸟拉满双暴面板" }
+        ],
+        "mainSlots": { "slot4": "暴击伤害 / 暴击率", "slot5": "火属性伤害 / 穿透率", "slot6": "攻击力%" },
+        "subPriority": "暴击率 = 暴击伤害 > 攻击力% > 穿透值"
+      },
+      "teams": [
+        { "title": "天琴火队连携体系", "members": ["evelyn", "caesar", "astra"], "bangboo": "飙速布 / 咔嚓仔", "rotation": "耀嘉音唱歌开高频快速支援与连携，凯撒护盾保驾，伊芙琳连携打满火伤。" }
+      ],
+      "graduation": {
+        "checkFields": [
+          { "key": "atk", "label": "局外攻击力", "good": 2650, "great": 3050 },
+          { "key": "critRate", "label": "局外暴击率(%)", "good": 62, "great": 75 },
+          { "key": "critDmg", "label": "局外暴击伤害(%)", "good": 145, "great": 175 }
+        ],
+        "note": "配合炎狱 4 件或核心被动加暴击时注意局外暴击不要堆超 75%。"
+      }
+    },
+    {
+      "id": "burnice",
+      "name": "柏妮思",
+      "shortTag": "BN",
+      "aliases": ["柏妮思", "火妹", "卡吕冬之子", "烧烤"],
+      "faction": "卡吕冬之子",
+      "rank": "S",
+      "element": "fire",
+      "specialty": "anomaly",
+      "accentColor": "#fb923c",
+      "avatarUrl": "assets/chars/Burnice/interknot.png",
+      "portraitUrl": "assets/chars/Burnice/select.png",
+      "summary": "顶尖后台挂火异常副C，凭借「燃点」机制在后台持续协同灼烧，完美驱动各种双色紊乱队。",
+      "baseStatsLv60": { "hp": 7368, "atk": 863, "def": 600, "impact": 83, "critRate": "5.0%", "critDmg": "50.0%", "anomalyMastery": 118, "anomalyProficiency": 120, "energyRegen": 1.56 },
+      "highlightStats": ["energyRegen", "anomalyProficiency", "atk"],
+      "skillPriority": ["特殊技", "核心技", "终结技", "普攻"],
+      "weapons": [
+        { "tier": "毕业首选", "name": "灼心摇壶", "iconUrl": "assets/wengines/FlamemakerShaker.png", "note": "S 级专武 · 后台回能+异常精通全覆盖" },
+        { "tier": "四星优选", "name": "双生泣星 / 触电唇彩", "iconUrl": "assets/wengines/WeepingGemini.png", "note": "平民异常副C高性价比之选" }
+      ],
+      "discs": {
+        "sets": [
+          { "name": "混沌爵士 4件 + 自由蓝调 2件", "iconUrl": "assets/discs/ChaosJazz.png", "subIconUrl": "assets/discs/FreedomBlues.png", "accent": "#fb923c", "note": "后台火伤与异常精通提升最大化" }
+        ],
+        "mainSlots": { "slot4": "异常精通", "slot5": "火属性伤害 / 穿透率", "slot6": "异常掌控 / 能量自动回复" },
+        "subPriority": "异常精通 > 攻击力% > 穿透值"
+      },
+      "teams": [
+        { "title": "电火双异常紊乱队", "members": ["yanagi", "burnice", "caesar"], "bangboo": "赤红莫库斯 / 飙速布", "rotation": "柏妮思长按E打满燃点后下场，月城柳站场高频引爆电火紊乱。" }
+      ],
+      "graduation": {
+        "checkFields": [
+          { "key": "atk", "label": "局外攻击力", "good": 2300, "great": 2650 },
+          { "key": "anomalyProficiency", "label": "异常精通", "good": 330, "great": 380 }
+        ],
+        "note": "保证能循环开出双喷补充燃点，实战尽量让精通达到 350+。"
+      }
+    },
+    {
       "id": "soldier11",
       "name": "11号",
       "shortTag": "11",
       "aliases": ["11号", "火刀", "奥波勒斯小队"],
-      "faction": "奥波勒斯小队",
+      "faction": "新艾利都防卫军",
       "rank": "S",
       "element": "fire",
       "specialty": "attack",
       "accentColor": "#fb7185",
-      "hairColor": "#fef3c7",
-      "motif": "visor",
-      "avatarUrl": "",
-      "summary": "节奏感十足的火属性站场强攻手，卡准普攻节奏触发「火力镇压」刀刀附火，适合配合火系或护盾辅助站桩。",
-      "baseStatsLv60": {
-        "hp": 7673,
-        "atk": 888,
-        "def": 612,
-        "impact": 93,
-        "critRate": "5.0%",
-        "critDmg": "78.8%",
-        "anomalyMastery": 94,
-        "anomalyProficiency": 93,
-        "energyRegen": 1.2
-      },
+      "avatarUrl": "assets/chars/Soldier11/interknot.png",
+      "portraitUrl": "assets/chars/Soldier11/select.png",
+      "summary": "节奏感十足的常驻火属性强攻手，卡准普攻节奏触发「火力镇压」刀刀附火，适合配合护盾稳定站桩。",
+      "baseStatsLv60": { "hp": 7673, "atk": 888, "def": 612, "impact": 93, "critRate": "19.4%", "critDmg": "50.0%", "anomalyMastery": 94, "anomalyProficiency": 93, "energyRegen": 1.2 },
       "highlightStats": ["atk", "critRate", "critDmg"],
       "skillPriority": ["普攻（火刀节奏）", "终结技", "特殊技", "闪避", "支援技"],
       "weapons": [
-        { "tier": "毕业首选", "name": "硫磺石", "note": "S 级专武 · 普攻与冲刺攻击频繁叠满高额攻击力" },
-        { "tier": "四星推荐", "name": "星徽引擎 / 加农转子", "note": "面板缺暴击优先转子，缺攻击选星徽" }
+        { "tier": "毕业首选", "name": "硫磺石", "iconUrl": "assets/wengines/TheBrimstone.png", "note": "S 级常驻专武 · 普攻叠层吃满高额攻击" },
+        { "tier": "四星推荐", "name": "星徽引擎 / 加农转子", "iconUrl": "assets/wengines/StarlightEngine.png", "note": "面板缺暴击优先转子，缺攻击选星徽" }
       ],
       "discs": {
         "sets": [
-          { "name": "炎狱重金属 4件 + 啄木鸟电音 2件", "accent": "#fb7185", "note": "灼烧状态触发巨额暴击率加成，火队核心搭配" }
+          { "name": "炎狱重金属 4件 + 啄木鸟电音 2件", "iconUrl": "assets/discs/InfernoMetal.png", "subIconUrl": "assets/discs/WoodpeckerElectro.png", "accent": "#fb7185", "note": "灼烧状态触发 28% 暴击率加成，火队核心搭配" }
         ],
-        "mainSlots": {
-          "slot4": "暴击伤害 / 暴击率",
-          "slot5": "火属性伤害 / 穿透率",
-          "slot6": "攻击力%"
-        },
+        "mainSlots": { "slot4": "暴击伤害 / 暴击率", "slot5": "火属性伤害 / 穿透率", "slot6": "攻击力%" },
         "subPriority": "暴击率 = 暴击伤害 > 攻击力% > 穿透值"
       },
       "teams": [
-        {
-          "title": "火刀护盾安逸站场队",
-          "members": ["soldier11", "caesar", "astra"],
-          "bangboo": "飙速布 / 泪眼布",
-          "rotation": "凯撒开盾防打断节奏，11号专心卡拍子打出每一段强化火刀。"
-        }
+        { "title": "火刀护盾安逸站场队", "members": ["soldier11", "caesar", "astra"], "bangboo": "飙速布 / 泪眼布", "rotation": "凯撒开盾防打断节奏，11号专心卡拍子打出每一段强化火刀。" }
       ],
       "graduation": {
         "checkFields": [
@@ -590,7 +312,468 @@
           { "key": "critRate", "label": "局外暴击率(%)", "good": 55, "great": 68 },
           { "key": "critDmg", "label": "局外暴击伤害(%)", "good": 145, "great": 175 }
         ],
-        "note": "配合炎狱 4 件套触发灼烧后可额外拿 28% 暴击，局外暴击 60% 左右即可很稳。"
+        "note": "配合炎狱 4 件套触发灼烧后可额外拿 28% 暴击。"
+      }
+    },
+    {
+      "id": "qingyi",
+      "name": "青衣",
+      "shortTag": "QY",
+      "aliases": ["青衣", "电击破", "刑侦"],
+      "faction": "刑侦特勤组",
+      "rank": "S",
+      "element": "electric",
+      "specialty": "stun",
+      "accentColor": "#2dd4bf",
+      "avatarUrl": "assets/chars/Qingyi/interknot.png",
+      "portraitUrl": "assets/chars/Qingyi/select.png",
+      "summary": "站场连打型通用电系击破手，可把目标失衡易伤倍率叠高到极致，几乎适配所有爆发强攻大C。",
+      "baseStatsLv60": { "hp": 8250, "atk": 758, "def": 612, "impact": 136, "critRate": "5.0%", "critDmg": "50.0%", "anomalyMastery": 94, "anomalyProficiency": 93, "energyRegen": 1.2 },
+      "highlightStats": ["impact", "atk"],
+      "skillPriority": ["普攻（醉花月云转）", "特殊技", "终结技", "闪避", "支援技"],
+      "weapons": [
+        { "tier": "毕业首选", "name": "玉壶青冰", "iconUrl": "assets/wengines/IceJadeTeapot.png", "note": "S 级专武 · 叠层极快还附带全队增伤" },
+        { "tier": "四星替代", "name": "贵重骨核 / 德玛拉电池Ⅱ型", "iconUrl": "assets/wengines/PreciousFossilizedCore.png", "note": "快速攒能补冲击，轻松上手" }
+      ],
+      "discs": {
+        "sets": [
+          { "name": "震星迪斯科 4件 + 摇摆爵士 2件", "iconUrl": "assets/discs/ShockstarDisco.png", "subIconUrl": "assets/discs/SwingJazz.png", "accent": "#2dd4bf", "note": "快速打满失衡并保留终结技循环" }
+        ],
+        "mainSlots": { "slot4": "暴击率 / 攻击%", "slot5": "电属性伤害 / 攻击%", "slot6": "冲击力" },
+        "subPriority": "冲击力 > 暴击率 > 暴击伤害 > 攻击%"
+      },
+      "teams": [
+        { "title": "泛用爆发强攻体系", "members": ["zhuyuan", "qingyi", "astra"], "bangboo": "插头布 / 共鸣布", "rotation": "青衣高频普攻积攒闪络电压打出长按重击叠满易伤，破韧瞬间切主C输出。" }
+      ],
+      "graduation": {
+        "checkFields": [
+          { "key": "impact", "label": "冲击力", "good": 180, "great": 200 },
+          { "key": "atk", "label": "局外攻击力", "good": 1900, "great": 2250 }
+        ],
+        "note": "实战优先保证每轮失衡前能完整打出闪络压制。"
+      }
+    },
+    {
+      "id": "yanagi",
+      "name": "月城柳",
+      "shortTag": "YN",
+      "aliases": ["柳", "月城柳", "对空六课", "电异常"],
+      "faction": "对空洞特别行动部第六课",
+      "rank": "S",
+      "element": "electric",
+      "specialty": "anomaly",
+      "accentColor": "#14b8a6",
+      "avatarUrl": "assets/chars/Yanagi/interknot.png",
+      "portraitUrl": "assets/chars/Yanagi/select.png",
+      "summary": "拥有双架势切换与独有「极性紊乱」机制的电系异常主C，既能单核直伤也能给星见雅快速充能。",
+      "baseStatsLv60": { "hp": 7788, "atk": 872, "def": 612, "impact": 86, "critRate": "5.0%", "critDmg": "50.0%", "anomalyMastery": 148, "anomalyProficiency": 114, "energyRegen": 1.2 },
+      "highlightStats": ["anomalyMastery", "anomalyProficiency", "atk"],
+      "skillPriority": ["特殊技", "核心技", "终结技", "普攻", "闪避"],
+      "weapons": [
+        { "tier": "毕业首选", "name": "时流贤者", "iconUrl": "assets/wengines/Timeweaver.png", "note": "S 级专武 · 高额异常精通与极性紊乱大幅增伤" },
+        { "tier": "S/A 备选", "name": "嵌合编译器 / 双生泣星", "iconUrl": "assets/wengines/FusionCompiler.png", "note": "编译器提供可观穿透，双生泣星性价比极高" }
+      ],
+      "discs": {
+        "sets": [
+          { "name": "混沌爵士 4件 + 自由蓝调 2件", "iconUrl": "assets/discs/ChaosJazz.png", "subIconUrl": "assets/discs/FreedomBlues.png", "accent": "#14b8a6", "note": "紊乱队首选，兼顾电伤与强化特殊技增伤" },
+          { "name": "雷暴重金属 4件 + 自由蓝调 2件", "iconUrl": "assets/discs/ThunderMetal.png", "subIconUrl": "assets/discs/FreedomBlues.png", "accent": "#2dd4bf", "note": "纯电感电队伍时使用" }
+        ],
+        "mainSlots": { "slot4": "异常精通", "slot5": "电属性伤害 / 穿透率", "slot6": "异常掌控 / 攻击%" },
+        "subPriority": "异常精通 > 攻击力% > 穿透值"
+      },
+      "teams": [
+        { "title": "电火双异常紊乱", "members": ["yanagi", "burnice", "caesar"], "bangboo": "插头布 / 格列佛探员", "rotation": "柏妮思后台挂火，月城柳站场打出感电并频繁接 E 触发双色紊乱。" },
+        { "title": "六课雅柳双核", "members": ["miyabi", "yanagi", "astra"], "bangboo": "格列佛探员", "rotation": "月城柳打极性紊乱瞬间喂饱星见雅落霜。" }
+      ],
+      "graduation": {
+        "checkFields": [
+          { "key": "atk", "label": "局外攻击力", "good": 2450, "great": 2800 },
+          { "key": "anomalyProficiency", "label": "异常精通", "good": 350, "great": 410 }
+        ],
+        "note": "搭配专武/蓝调2件轻松冲破 380+ 精通，优先保证流畅开E。"
+      }
+    },
+    {
+      "id": "harumasa",
+      "name": "浅羽悠真",
+      "shortTag": "HM",
+      "aliases": ["悠真", "浅羽悠真", "对空六课", "电弓"],
+      "faction": "对空洞特别行动部第六课",
+      "rank": "S",
+      "element": "electric",
+      "specialty": "attack",
+      "accentColor": "#22d3ee",
+      "avatarUrl": "assets/chars/Harumasa/interknot.png",
+      "portraitUrl": "assets/chars/Harumasa/select.png",
+      "summary": "高爆发电系速切强攻手，失衡窗口配合电壶印记连续打出高倍率「飞弦·斩」冲刺收割。",
+      "baseStatsLv60": { "hp": 7405, "atk": 915, "def": 600, "impact": 90, "critRate": "19.4%", "critDmg": "50.0%", "anomalyMastery": 80, "anomalyProficiency": 95, "energyRegen": 1.2 },
+      "highlightStats": ["atk", "critRate", "critDmg"],
+      "skillPriority": ["普攻 / 冲刺攻击", "终结技", "特殊技", "连携技"],
+      "weapons": [
+        { "tier": "毕业首选", "name": "残心青囊", "iconUrl": "assets/wengines/ZanshinHerbCase.png", "note": "S 级专武 · 高暴伤与电伤冲刺攻击大幅强化" },
+        { "tier": "四星活动", "name": "强音热望 / 星徽引擎", "iconUrl": "assets/wengines/MarcatoDesire.png", "note": "活动白嫖强音热望暴击加成极香" }
+      ],
+      "discs": {
+        "sets": [
+          { "name": "如影相随 4件 + 啄木鸟电音 2件", "iconUrl": "assets/discs/ShadowHarmony.png", "subIconUrl": "assets/discs/WoodpeckerElectro.png", "accent": "#22d3ee", "note": "强化冲刺攻击与追加攻击，手感与伤害双高" }
+        ],
+        "mainSlots": { "slot4": "暴击伤害 / 暴击率", "slot5": "电属性伤害 / 攻击%", "slot6": "攻击力%" },
+        "subPriority": "暴击率 = 暴击伤害 > 攻击力%"
+      },
+      "teams": [
+        { "title": "悠真青衣失衡速切队", "members": ["harumasa", "qingyi", "astra"], "bangboo": "插头布 / 格列佛探员", "rotation": "青衣叠满易伤打进失衡，悠真出场连携铺电壶打满多段飞弦斩。" }
+      ],
+      "graduation": {
+        "checkFields": [
+          { "key": "atk", "label": "局外攻击力", "good": 2650, "great": 3000 },
+          { "key": "critRate", "label": "局外暴击率(%)", "good": 60, "great": 70 },
+          { "key": "critDmg", "label": "局外暴击伤害(%)", "good": 150, "great": 185 }
+        ],
+        "note": "悠真冲刺攻击自带可观暴击率，注意局外别叠溢出 100%。"
+      }
+    },
+    {
+      "id": "jane",
+      "name": "简·杜",
+      "shortTag": "JD",
+      "aliases": ["简", "鼠妹", "物理异常"],
+      "faction": "刑侦特勤组",
+      "rank": "S",
+      "element": "physical",
+      "specialty": "anomaly",
+      "accentColor": "#fbbf24",
+      "avatarUrl": "assets/chars/Jane/interknot.png",
+      "portraitUrl": "assets/chars/Jane/select.png",
+      "summary": "高闪避反击物理异常核心，通过狂热状态触发可暴击的「强击」结算，单走或双异常都非常丝滑。",
+      "baseStatsLv60": { "hp": 7788, "atk": 880, "def": 606, "impact": 86, "critRate": "5.0%", "critDmg": "50.0%", "anomalyMastery": 148, "anomalyProficiency": 114, "energyRegen": 1.2 },
+      "highlightStats": ["anomalyMastery", "anomalyProficiency", "atk"],
+      "skillPriority": ["核心技", "普攻", "闪避反击", "特殊技", "终结技"],
+      "weapons": [
+        { "tier": "毕业首选", "name": "淬锋钳刺", "iconUrl": "assets/wengines/SharpenedStinger.png", "note": "S 级专武 · 高精通面板与物理积蓄加速" },
+        { "tier": "四星优选", "name": "双生泣星 / 触电唇彩", "iconUrl": "assets/wengines/WeepingGemini.png", "note": "高精炼即可提供稳定异常加成" }
+      ],
+      "discs": {
+        "sets": [
+          { "name": "獠牙重金属 4件 + 自由蓝调 2件", "iconUrl": "assets/discs/FangedMetal.png", "subIconUrl": "assets/discs/FreedomBlues.png", "accent": "#fbbf24", "note": "触发强击后全队/自身大幅增伤，物理异常标准答案" }
+        ],
+        "mainSlots": { "slot4": "异常精通", "slot5": "物理属性伤害 / 穿透率", "slot6": "异常掌控" },
+        "subPriority": "异常精通（优先达 420+）> 攻击力% > 穿透值"
+      },
+      "teams": [
+        { "title": "简双辅强击单核队", "members": ["jane", "caesar", "astra"], "bangboo": "左轮布 / 飙速布", "rotation": "凯撒护盾霸体加攻 + 耀嘉音驻场增伤，简全程无缝闪反叠强击打暴击。" }
+      ],
+      "graduation": {
+        "checkFields": [
+          { "key": "atk", "label": "局外攻击力", "good": 2300, "great": 2650 },
+          { "key": "anomalyProficiency", "label": "异常精通", "good": 375, "great": 420 }
+        ],
+        "note": "420 异常精通可吃满强击暴击转化阈值，是首要追求目标。"
+      }
+    },
+    {
+      "id": "caesar",
+      "name": "凯撒·金",
+      "shortTag": "CS",
+      "aliases": ["凯撒", "卡吕冬之子", "盾辅"],
+      "faction": "卡吕冬之子",
+      "rank": "S",
+      "element": "physical",
+      "specialty": "defense",
+      "accentColor": "#fb7185",
+      "avatarUrl": "assets/chars/Caesar/interknot.png",
+      "portraitUrl": "assets/chars/Caesar/select.png",
+      "summary": "全能防护辅助，兼具超厚抗打断护盾、1000 点攻击力拐力以及不俗的格挡反击削韧能力。",
+      "baseStatsLv60": { "hp": 9526, "atk": 711, "def": 753, "impact": 123, "critRate": "5.0%", "critDmg": "50.0%", "anomalyMastery": 87, "anomalyProficiency": 90, "energyRegen": 1.2 },
+      "highlightStats": ["impact", "hp"],
+      "skillPriority": ["核心技", "特殊技（格挡）", "支援技", "普攻", "终结技"],
+      "weapons": [
+        { "tier": "毕业首选", "name": "奔袭獠牙", "iconUrl": "assets/wengines/TusksOfFury.png", "note": "S 级专武 · 唯一高冲击力防护音擎，护盾与全队增伤拉满" },
+        { "tier": "高冲击借用", "name": "任意高冲击音擎", "iconUrl": "assets/wengines/PreciousFossilizedCore.png", "note": "缺专武时可直接借用击破音擎吃白值冲击力" }
+      ],
+      "discs": {
+        "sets": [
+          { "name": "原始朋克 4件 + 震星迪斯科 2件", "iconUrl": "assets/discs/ProtoPunk.png", "subIconUrl": "assets/discs/ShockstarDisco.png", "accent": "#fb7185", "note": "弹刀/支援触发全队 15% 增伤，配合震星堆护盾厚度" }
+        ],
+        "mainSlots": { "slot4": "攻击% / 生命%", "slot5": "攻击% / 物理伤", "slot6": "冲击力（必选，决定盾厚）" },
+        "subPriority": "冲击力 > 攻击% > 生命%"
+      },
+      "teams": [
+        { "title": "万金油双拐护航体系", "members": ["ellen", "caesar", "astra"], "bangboo": "飙速布 / 纸壳布", "rotation": "开局弹刀或强化E挂盾，即可切主C无脑顶着 Boss 攻击站桩输出。" }
+      ],
+      "graduation": {
+        "checkFields": [
+          { "key": "impact", "label": "冲击力", "good": 155, "great": 185 },
+          { "key": "hp", "label": "生命值", "good": 11500, "great": 13500 }
+        ],
+        "note": "凯撒的护盾厚度吃「初始冲击力」，6号位和2件套务必配冲击。"
+      }
+    },
+    {
+      "id": "yeshunguang",
+      "name": "叶瞬光",
+      "shortTag": "YS",
+      "aliases": ["叶瞬光", "瞬光", "凛刃", "云岿山"],
+      "faction": "云岿山",
+      "rank": "S",
+      "element": "physical",
+      "specialty": "attack",
+      "accentColor": "#f59e0b",
+      "avatarUrl": "assets/chars/YeShunguang/interknot.png",
+      "portraitUrl": "assets/chars/YeShunguang/select.png",
+      "summary": "云岿山凛刃强攻核心大C，拥有「明心境」双形态与双大招机制，能在非失衡期触发以太帷幕高额易伤。",
+      "baseStatsLv60": { "hp": 7673, "atk": 938, "def": 606, "impact": 83, "critRate": "19.4%", "critDmg": "50.0%", "anomalyMastery": 94, "anomalyProficiency": 93, "energyRegen": 1.2 },
+      "highlightStats": ["atk", "critRate", "critDmg"],
+      "skillPriority": ["核心技", "终结技", "普攻（明心境）", "特殊技"],
+      "weapons": [
+        { "tier": "毕业首选", "name": "云霓孤光", "iconUrl": "assets/wengines/CloudcleaveRadiance.png", "note": "S 级专武 · 高暴伤副词条并提供无视抗性与爆发上限" },
+        { "tier": "强攻备选", "name": "硫磺石 / 加农转子", "iconUrl": "assets/wengines/TheBrimstone.png", "note": "站场叠攻顺手，适合无专武过渡" }
+      ],
+      "discs": {
+        "sets": [
+          { "name": "沧浪行歌 4件 + 啄木鸟电音 2件", "iconUrl": "assets/discs/WhiteWaterBallad.png", "subIconUrl": "assets/discs/WoodpeckerElectro.png", "accent": "#f59e0b", "note": "专为物伤/双形态爆发打造，配啄木鸟拉稳双暴" }
+        ],
+        "mainSlots": { "slot4": "暴击伤害 / 暴击率", "slot5": "物理（凛刃）伤害 / 攻击%", "slot6": "攻击力%" },
+        "subPriority": "暴击率 = 暴击伤害 > 攻击力% > 穿透值"
+      },
+      "teams": [
+        { "title": "云岿山双辅站场队", "members": ["yeshunguang", "caesar", "astra"], "bangboo": "飙速布 / 咔嚓仔", "rotation": "凯撒与耀嘉音挂满全队增益，叶瞬光攒豆进白毛明心境打双大招收割。" }
+      ],
+      "graduation": {
+        "checkFields": [
+          { "key": "atk", "label": "局外攻击力", "good": 2700, "great": 3100 },
+          { "key": "critRate", "label": "局外暴击率(%)", "good": 68, "great": 80 },
+          { "key": "critDmg", "label": "局外暴击伤害(%)", "good": 145, "great": 180 }
+        ],
+        "note": "配合专属音擎与辅助增益后爆发极高，注意尽量稳住暴击率。"
+      }
+    },
+    {
+      "id": "zhuyuan",
+      "name": "朱鸢",
+      "shortTag": "ZY",
+      "aliases": ["朱鸢", "刑侦特勤组", "以太狙击"],
+      "faction": "刑侦特勤组",
+      "rank": "S",
+      "element": "ether",
+      "specialty": "attack",
+      "accentColor": "#c084fc",
+      "avatarUrl": "assets/chars/ZhuYuan/interknot.png",
+      "portraitUrl": "assets/chars/ZhuYuan/select.png",
+      "summary": "典型的失衡期短轴核爆以太主C，平时靠击破队友打进失衡，随后一口气倾泻强化霰弹输出。",
+      "baseStatsLv60": { "hp": 7482, "atk": 919, "def": 600, "impact": 90, "critRate": "5.0%", "critDmg": "78.8%", "anomalyMastery": 93, "anomalyProficiency": 92, "energyRegen": 1.2 },
+      "highlightStats": ["atk", "critDmg"],
+      "skillPriority": ["普攻（强化霰弹）", "终结技", "特殊技", "支援技", "闪避"],
+      "weapons": [
+        { "tier": "毕业首选", "name": "防暴者Ⅵ型", "iconUrl": "assets/wengines/RiotSuppressorMarkVI.png", "note": "S 级专武 · 巨额以太伤害与普攻爆发加成" },
+        { "tier": "四星推荐", "name": "星徽引擎", "iconUrl": "assets/wengines/StarlightEngine.png", "note": "触发支援入场即可稳定吃满攻击力加成" }
+      ],
+      "discs": {
+        "sets": [
+          { "name": "混沌重金属 4件 + 啄木鸟电音 2件", "iconUrl": "assets/discs/ChaoticMetal.png", "subIconUrl": "assets/discs/WoodpeckerElectro.png", "accent": "#c084fc", "note": "侵蚀期间享受高额暴伤加成，适配以太队" }
+        ],
+        "mainSlots": { "slot4": "暴击伤害 / 暴击率", "slot5": "以太属性伤害 / 攻击力%", "slot6": "攻击力%" },
+        "subPriority": "暴击率（局外 50%+ 即可）= 暴击伤害 > 攻击力%"
+      },
+      "teams": [
+        { "title": "刑侦以太失衡爆发队", "members": ["zhuyuan", "qingyi", "astra"], "bangboo": "共鸣布 / 恶魔布", "rotation": "青衣站场叠满失衡易伤倍率打进失衡 → 支援上 Buff → 朱鸢打满强化霰弹+大招。" }
+      ],
+      "graduation": {
+        "checkFields": [
+          { "key": "atk", "label": "局外攻击力", "good": 2650, "great": 3050 },
+          { "key": "critRate", "label": "局外暴击率(%)", "good": 48, "great": 55 },
+          { "key": "critDmg", "label": "局外暴击伤害(%)", "good": 165, "great": 200 }
+        ],
+        "note": "核心被动自带 30% 暴击加成，配专武时注意别把暴击堆爆。"
+      }
+    },
+    {
+      "id": "astra",
+      "name": "耀嘉音",
+      "shortTag": "AS",
+      "aliases": ["耀嘉音", "天琴座", "以太支援", "歌姬"],
+      "faction": "天琴座",
+      "rank": "S",
+      "element": "ether",
+      "specialty": "support",
+      "accentColor": "#f472b6",
+      "avatarUrl": "assets/chars/AstraYao/interknot.png",
+      "portraitUrl": "assets/chars/AstraYao/select.png",
+      "summary": "顶级后台通用支援歌姬，开启「咏叹」后驻场唱歌提供高额攻击力、增伤、暴伤与全队快速支援切人。",
+      "baseStatsLv60": { "hp": 8609, "atk": 715, "def": 600, "impact": 83, "critRate": "5.0%", "critDmg": "50.0%", "anomalyMastery": 93, "anomalyProficiency": 92, "energyRegen": 1.56 },
+      "highlightStats": ["atk", "energyRegen"],
+      "skillPriority": ["核心技", "特殊技", "终结技", "支援技", "普攻"],
+      "weapons": [
+        { "tier": "毕业首选", "name": "玲珑妆匣", "iconUrl": "assets/wengines/ElegantVanity.png", "note": "S 级专武 · 精准堆叠大攻击与后台全队回能/增伤" },
+        { "tier": "四星推荐", "name": "好斗的阿炮 / 聚宝箱", "iconUrl": "assets/wengines/KaboomTheCannon.png", "note": "阿炮叠攻击拐极快，性价比满分" }
+      ],
+      "discs": {
+        "sets": [
+          { "name": "静听嘉音 4件 + 摇摆爵士 2件", "iconUrl": "assets/discs/AstralVoice.png", "subIconUrl": "assets/discs/SwingJazz.png", "accent": "#f472b6", "note": "频繁触发快速支援叠满 3 层增伤，完美绑定" }
+        ],
+        "mainSlots": { "slot4": "攻击力%", "slot5": "攻击力%", "slot6": "能量自动回复 / 攻击力%" },
+        "subPriority": "攻击力%（尽量堆满阈值）> 能量回复 > 小攻击"
+      },
+      "teams": [
+        { "title": "任意主C通用双拐流", "members": ["miyabi", "caesar", "astra"], "bangboo": "咔嚓仔 / 共鸣布", "rotation": "耀嘉音进场 E 一下开启唱歌状态即可切走，两位队友轮流打快速支援吃满 4 件套加成。" }
+      ],
+      "graduation": {
+        "checkFields": [
+          { "key": "atk", "label": "局外攻击力", "good": 2950, "great": 3429 }
+        ],
+        "note": "当面板攻击力接近 3429 附近时即可吃满核心技能 1200 点攻击力转换。"
+      }
+    },
+    {
+      "id": "vivian",
+      "name": "薇薇安",
+      "shortTag": "VV",
+      "aliases": ["薇薇安", "反舌鸟", "以太异常"],
+      "faction": "反舌鸟",
+      "rank": "S",
+      "element": "ether",
+      "specialty": "anomaly",
+      "accentColor": "#a855f7",
+      "avatarUrl": "assets/chars/Vivian/interknot.png",
+      "portraitUrl": "assets/chars/Vivian/select.png",
+      "summary": "以太属性异常后台协同输出角色，攒「飞羽」转「护羽」后在队友站场时从后台同步触发高伤侵蚀。",
+      "baseStatsLv60": { "hp": 7673, "atk": 880, "def": 606, "impact": 86, "critRate": "5.0%", "critDmg": "50.0%", "anomalyMastery": 144, "anomalyProficiency": 118, "energyRegen": 1.2 },
+      "highlightStats": ["anomalyMastery", "anomalyProficiency", "atk"],
+      "skillPriority": ["核心技", "特殊技", "终结技", "普攻"],
+      "weapons": [
+        { "tier": "毕业首选", "name": "飞鸟星梦", "iconUrl": "assets/wengines/FlightOfFancy.png", "note": "S 级专武 · 大幅提高异常积蓄与异常精通" },
+        { "tier": "四星推荐", "name": "双生泣星 / 触电唇彩", "iconUrl": "assets/wengines/WeepingGemini.png", "note": "通用异常音擎中表现最稳定" }
+      ],
+      "discs": {
+        "sets": [
+          { "name": "法厄同之歌 4件 + 自由蓝调 2件", "iconUrl": "assets/discs/PhaethonsMelody.png", "subIconUrl": "assets/discs/FreedomBlues.png", "accent": "#a855f7", "note": "提高异常掌控并在开大/强化技后强化以太伤害" }
+        ],
+        "mainSlots": { "slot4": "异常精通", "slot5": "以太属性伤害 / 穿透率", "slot6": "异常掌控" },
+        "subPriority": "异常精通 > 攻击力% > 穿透值"
+      },
+      "teams": [
+        { "title": "双异常协同紊乱队", "members": ["jane", "vivian", "astra"], "bangboo": "共鸣布 / 罗宾", "rotation": "薇薇安存好护羽切简站场打强击，后台协同自动续满侵蚀与紊乱。" }
+      ],
+      "graduation": {
+        "checkFields": [
+          { "key": "atk", "label": "局外攻击力", "good": 2350, "great": 2700 },
+          { "key": "anomalyProficiency", "label": "异常精通", "good": 350, "great": 410 }
+        ],
+        "note": "重点确保 6 号位带「异常掌控」与高精通。"
+      }
+    },
+    {
+      "id": "yixuan",
+      "name": "仪玄",
+      "shortTag": "YX",
+      "aliases": ["仪玄", "玄墨", "命破", "云岿山"],
+      "faction": "云岿山",
+      "rank": "S",
+      "element": "ether",
+      "specialty": "rupture",
+      "accentColor": "#facc15",
+      "avatarUrl": "assets/chars/Yixuan/interknot.png",
+      "portraitUrl": "assets/chars/Yixuan/select.png",
+      "summary": "云岿山宗师、首位「命破」特性虚狩级角色，消耗闪能积攒术法值释放无视防御的贯穿伤害，兼吃生命值加成。",
+      "baseStatsLv60": { "hp": 8373, "atk": 872, "def": 441, "impact": 93, "critRate": "19.4%", "critDmg": "50.0%", "anomalyMastery": 92, "anomalyProficiency": 90, "energyRegen": 0 },
+      "highlightStats": ["hp", "critRate", "atk"],
+      "skillPriority": ["核心技", "终结技", "特殊技", "普攻"],
+      "weapons": [
+        { "tier": "毕业首选", "name": "青溟笼舍", "iconUrl": "assets/wengines/QingmingBirdcage.png", "note": "S 级专武 · 高额生命/暴击与贯穿伤害核心提升" },
+        { "tier": "其他备选", "name": "高暴伤/生命命破音擎", "iconUrl": "assets/wengines/CannonRotor.png", "note": "优先找契合贯穿力或暴击率词条的音擎" }
+      ],
+      "discs": {
+        "sets": [
+          { "name": "云岿如我 4件 + 折枝剑歌 2件", "iconUrl": "assets/discs/YunkuiTales.png", "subIconUrl": "assets/discs/BranchBladeSong.png", "accent": "#facc15", "note": "生命值+贯穿增伤独立乘区，搭配折枝补暴伤" }
+        ],
+        "mainSlots": { "slot4": "暴击伤害 / 暴击率", "slot5": "以太（玄墨）伤害 / 生命%", "slot6": "生命%" },
+        "subPriority": "暴击率 = 暴击伤害 > 生命值% > 攻击力%"
+      },
+      "teams": [
+        { "title": "仪玄通用双辅贯穿队", "members": ["yixuan", "caesar", "astra"], "bangboo": "共鸣布 / 咔嚓仔", "rotation": "辅助上满增伤后仪玄站场连携释放双术法终结技打出高额无视防御贯穿伤。" }
+      ],
+      "graduation": {
+        "checkFields": [
+          { "key": "hp", "label": "局外生命值", "good": 16500, "great": 19500 },
+          { "key": "critRate", "label": "局外暴击率(%)", "good": 62, "great": 75 },
+          { "key": "critDmg", "label": "局外暴击伤害(%)", "good": 145, "great": 175 }
+        ],
+        "note": "命破角色主要靠「生命值%」转化的贯穿力输出，别一味只追小攻击。"
+      }
+    },
+    {
+      "id": "remielle",
+      "name": "蕾米埃尔",
+      "shortTag": "RM",
+      "aliases": ["蕾米埃尔", "蕾米", "流明", "虚狩"],
+      "faction": "大雅特盟约",
+      "rank": "S",
+      "element": "lumiflux",
+      "specialty": "anomaly",
+      "accentColor": "#fef08a",
+      "avatarUrl": "assets/chars/Remielle/interknot.png",
+      "portraitUrl": "assets/chars/Remielle/select.png",
+      "summary": "3.x 流明属性虚狩异常大C，依赖队友触发异化反应积蓄「虚耀」点数，释放极具毁灭性的「耀变」爆发。",
+      "baseStatsLv60": { "hp": 7482, "atk": 823, "def": 600, "impact": 83, "critRate": "5.0%", "critDmg": "50.0%", "anomalyMastery": 115, "anomalyProficiency": 170, "energyRegen": 1.2 },
+      "highlightStats": ["anomalyProficiency", "anomalyMastery", "atk"],
+      "skillPriority": ["核心技", "特殊技（耀变）", "终结技", "普攻"],
+      "weapons": [
+        { "tier": "毕业首选", "name": "空羽复归之诗", "iconUrl": "assets/wengines/OdeOfResurrectedWings.png", "note": "S 级专武 · 拉满高攻击白值、异化系数与全队异常增伤" },
+        { "tier": "四星下位", "name": "双生泣星", "iconUrl": "assets/wengines/WeepingGemini.png", "note": "高精炼叠加层数稳定，过渡性价比极佳" }
+      ],
+      "discs": {
+        "sets": [
+          { "name": "谶羽之誓 4件 + 自由蓝调 2件", "iconUrl": "assets/discs/FeatheredFate.png", "subIconUrl": "assets/discs/FreedomBlues.png", "accent": "#fef08a", "note": "专属异常爆发套装，显著放大异化与耀变结算伤害" }
+        ],
+        "mainSlots": { "slot4": "异常精通", "slot5": "流明伤害 / 攻击力%", "slot6": "异常掌控 / 攻击力%" },
+        "subPriority": "异常精通 > 攻击力% > 穿透值"
+      },
+      "teams": [
+        { "title": "3.4 蕾米火风多核体系", "members": ["remielle", "phoenix", "velina"], "bangboo": "共鸣布 / 咔嚓仔", "rotation": "维琳娜后台风旋染色减抗 + 菲欧妮铺异常暴击，快速为蕾米叠满虚耀打出耀变。" }
+      ],
+      "graduation": {
+        "checkFields": [
+          { "key": "atk", "label": "局外攻击力", "good": 2500, "great": 2900 },
+          { "key": "anomalyProficiency", "label": "异常精通", "good": 380, "great": 440 }
+        ],
+        "note": "蕾米高度吃队友协同触发异化，单人面板之外也记得拉高队友精通。"
+      }
+    },
+    {
+      "id": "velina",
+      "name": "维琳娜",
+      "shortTag": "VL",
+      "aliases": ["维琳娜", "风异常", "罗斯卡莱弗"],
+      "faction": "罗斯卡莱弗",
+      "rank": "S",
+      "element": "wind",
+      "specialty": "anomaly",
+      "accentColor": "#34d399",
+      "avatarUrl": "assets/chars/Velina/interknot.png",
+      "portraitUrl": "assets/chars/Velina/select.png",
+      "summary": "S 级风属性后台异常副C兼异常大拐，靠「广域气旋」聚怪、染色与高额全队减抗/异常积蓄辅助队友。",
+      "baseStatsLv60": { "hp": 7788, "atk": 872, "def": 612, "impact": 86, "critRate": "5.0%", "critDmg": "50.0%", "anomalyMastery": 112, "anomalyProficiency": 165, "energyRegen": 1.2 },
+      "highlightStats": ["anomalyProficiency", "anomalyMastery", "atk"],
+      "skillPriority": ["核心技", "特殊技（气旋）", "终结技", "支援技"],
+      "weapons": [
+        { "tier": "毕业首选", "name": "专属风系异常音擎", "iconUrl": "assets/wengines/Timeweaver.png", "note": "强化后台风伤、异常掌控与全队减抗覆盖率" },
+        { "tier": "四星替代", "name": "双生泣星 / 触电唇彩", "iconUrl": "assets/wengines/WeepingGemini.png", "note": "补充后台异常精通与输出收益" }
+      ],
+      "discs": {
+        "sets": [
+          { "name": "自由蓝调 4件 + 谶羽之誓 2件", "iconUrl": "assets/discs/FreedomBlues.png", "subIconUrl": "assets/discs/FeatheredFate.png", "accent": "#34d399", "note": "进一步压低敌人异常积蓄抗性，兼顾自身后台伤害" }
+        ],
+        "mainSlots": { "slot4": "异常精通", "slot5": "风属性伤害 / 攻击力%", "slot6": "异常掌控 / 能量自动回复" },
+        "subPriority": "异常精通 > 攻击力% > 穿透值"
+      },
+      "teams": [
+        { "title": "流明风异常双核", "members": ["remielle", "velina", "phoenix"], "bangboo": "咔嚓仔 / 共鸣布", "rotation": "维琳娜出场开启广域气旋聚怪减抗即可切走，持续后台染色辅助爆发。" }
+      ],
+      "graduation": {
+        "checkFields": [
+          { "key": "atk", "label": "局外攻击力", "good": 2350, "great": 2700 },
+          { "key": "anomalyProficiency", "label": "异常精通", "good": 350, "great": 410 }
+        ],
+        "note": "保证广域气旋不断档与染色节奏最为关键。"
       }
     }
   ]

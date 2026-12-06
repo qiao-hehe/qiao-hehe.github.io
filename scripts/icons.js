@@ -1,6 +1,6 @@
 /**
- * 绝区零绳网攻略终端 - 矢量视觉图形渲染器
- * 提供属性、特性、代理人肖像、音擎、旋转驱动盘、Boss 警戒徽标及可交互摸金地图 SVG
+ * 绝区零绳网攻略终端 - 矢量视觉与真实资产混合渲染器
+ * 优先渲染本地拉取的高清轻量化 PNG 资源，无资源时自动回退矢量 SVG
  */
 (function initZzzIcons(globalScope) {
   'use strict';
@@ -10,7 +10,9 @@
     fire: { label: '火', color: '#fb7185', glow: '#fda4af' },
     electric: { label: '电', color: '#2dd4bf', glow: '#5eead4' },
     physical: { label: '物理', color: '#fbbf24', glow: '#fde68a' },
-    ether: { label: '以太', color: '#c084fc', glow: '#e9d5ff' }
+    ether: { label: '以太', color: '#c084fc', glow: '#e9d5ff' },
+    wind: { label: '风', color: '#34d399', glow: '#a7f3d0' },
+    lumiflux: { label: '流明', color: '#fef08a', glow: '#ffffff' }
   };
 
   const SPECIALTY_META = {
@@ -18,7 +20,9 @@
     stun: { label: '击破' },
     anomaly: { label: '异常' },
     support: { label: '支援' },
-    defense: { label: '防护' }
+    defense: { label: '防护' },
+    rupture: { label: '命破' },
+    armorer: { label: '锋御' }
   };
 
   /**
@@ -34,7 +38,9 @@
       fire: '<path d="M12 2c2 4 6 6 6 11a6 6 0 1 1-12 0c0-3 2-6 4-8 0 2 1 3 2 3 0-2 0-4 0-6z"/>',
       electric: '<polygon points="13,2 4,14 11,14 10,22 20,10 13,10"/>',
       physical: '<path d="M12 2l3 6 7 1-5 5 1 7-6-3-6 3 1-7-5-5 7-1z"/>',
-      ether: '<circle cx="12" cy="12" r="4"/><path d="M12 2v4M12 18v4M2 12h4M18 12h4M5 5l3 3M16 16l3 3M19 5l-3 3M8 16l-3 3"/>'
+      ether: '<circle cx="12" cy="12" r="4"/><path d="M12 2v4M12 18v4M2 12h4M18 12h4M5 5l3 3M16 16l3 3M19 5l-3 3M8 16l-3 3"/>',
+      wind: '<path d="M3 9h11a3 3 0 1 0-3-3M3 15h14a3 3 0 1 1-3 3M3 12h8" fill="none" stroke-width="2.2" stroke-linecap="round"/>',
+      lumiflux: '<path d="M12 2l2.5 7.5L22 12l-7.5 2.5L12 22l-2.5-7.5L2 12l7.5-2.5z"/>'
     };
     return `<svg width="${size}" height="${size}" viewBox="0 0 24 24" fill="${meta.color}" stroke="${meta.glow}" stroke-width="1.2" aria-hidden="true">${paths[elementKey] || paths.physical}</svg>`;
   }
@@ -51,85 +57,73 @@
       stun: '<circle cx="12" cy="12" r="8" stroke="currentColor" stroke-width="2" fill="none"/><path d="M8 12h8M12 8v8" stroke="currentColor" stroke-width="2"/>',
       anomaly: '<path d="M12 3l8 9-8 9-8-9z" stroke="currentColor" stroke-width="2" fill="none"/><circle cx="12" cy="12" r="2.5" fill="currentColor"/>',
       support: '<path d="M12 4v16M4 12h16" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/>',
-      defense: '<path d="M12 3l7 3v6c0 4.5-3 7.8-7 9-4-1.2-7-4.5-7-9V6z" stroke="currentColor" stroke-width="2" fill="none"/>'
+      defense: '<path d="M12 3l7 3v6c0 4.5-3 7.8-7 9-4-1.2-7-4.5-7-9V6z" stroke="currentColor" stroke-width="2" fill="none"/>',
+      rupture: '<polygon points="12,3 20,12 12,21 4,12" stroke="currentColor" stroke-width="2" fill="none"/><path d="M7 12h10" stroke="currentColor" stroke-width="2"/>',
+      armorer: '<rect x="5" y="4" width="14" height="16" rx="3" stroke="currentColor" stroke-width="2" fill="none"/><path d="M9 12h6" stroke="currentColor" stroke-width="2"/>'
     };
     return `<svg width="${size}" height="${size}" viewBox="0 0 24 24" aria-hidden="true">${paths[specialtyKey] || paths.attack}</svg>`;
   }
 
   /**
-   * 渲染代理人潮流肖像（若提供真实头像链接则优先渲染图片）
+   * 渲染代理人图片（卡片使用绳网头像，详情使用半身立绘，无图自动回退 SVG）
    * @param {object} agent 代理人数据对象
+   * @param {boolean} [useDetailPortrait=false] 是否使用详情半身立绘
    * @returns {string} HTML 字符串
    */
-  function renderAgentPortrait(agent) {
-    if (agent.avatarUrl) {
-      return `<img src="${agent.avatarUrl}" alt="${agent.name}" loading="lazy" />`;
+  function renderAgentPortrait(agent, useDetailPortrait = false) {
+    const imgSrc = useDetailPortrait
+      ? agent.portraitUrl || agent.avatarUrl
+      : agent.avatarUrl || agent.portraitUrl;
+
+    if (imgSrc) {
+      return `<img class="${useDetailPortrait ? 'detail-select-img' : 'card-interknot-img'}" src="${imgSrc}" alt="${agent.name}" loading="lazy" />`;
     }
 
     const el = ELEMENT_META[agent.element] || ELEMENT_META.physical;
     const accent = agent.accentColor || el.color;
-    const hair = agent.hairColor || '#1e293b';
-    const motif = agent.motif || 'visor';
-
-    let accessory = '';
-    if (motif === 'ears') {
-      accessory = `<polygon points="36,36 46,16 58,34" fill="${hair}" stroke="${accent}" stroke-width="2"/>
-                   <polygon points="84,34 96,16 104,36" fill="${hair}" stroke="${accent}" stroke-width="2"/>`;
-    } else if (motif === 'visor') {
-      accessory = `<rect x="44" y="48" width="52" height="15" rx="6" fill="#0b0c10" stroke="${accent}" stroke-width="2.5"/>
-                   <line x1="50" y1="55" x2="90" y2="55" stroke="${accent}" stroke-width="2" stroke-dasharray="6 3"/>`;
-    } else if (motif === 'halo') {
-      accessory = `<ellipse cx="70" cy="20" rx="26" ry="7" fill="none" stroke="${accent}" stroke-width="2.5"/>`;
-    } else {
-      accessory = `<path d="M40 36 L70 22 L100 36" fill="none" stroke="${accent}" stroke-width="3" stroke-linecap="round"/>`;
-    }
-
     const shortCode = (agent.shortTag || agent.name || 'AG').slice(0, 2);
 
     return `<svg class="portrait-svg" viewBox="0 0 140 140" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="${agent.name}">
-      <defs>
-        <linearGradient id="bg-${agent.id}" x1="0" y1="0" x2="1" y2="1">
-          <stop offset="0%" stop-color="${accent}" stop-opacity="0.34"/>
-          <stop offset="100%" stop-color="#0d1018" stop-opacity="0.95"/>
-        </linearGradient>
-      </defs>
-      <circle cx="70" cy="70" r="62" fill="url(#bg-${agent.id})" stroke="${accent}" stroke-opacity="0.4" stroke-width="1.5"/>
-      <path d="M26 128 C32 96, 108 96, 114 128 Z" fill="#181c28" stroke="${accent}" stroke-width="2"/>
-      <path d="M54 98 L70 118 L86 98" fill="none" stroke="${accent}" stroke-width="2.5"/>
-      ${accessory}
-      <circle cx="70" cy="60" r="27" fill="#f8e3d4"/>
-      <path d="M41 58 C41 34, 99 34, 99 58 C95 44, 78 40, 70 48 C62 40, 45 44, 41 58 Z" fill="${hair}"/>
-      <circle cx="59" cy="61" r="3.4" fill="${accent}"/>
-      <circle cx="81" cy="61" r="3.4" fill="${accent}"/>
-      <path d="M64 73 Q70 78 76 73" fill="none" stroke="#b45309" stroke-width="2" stroke-linecap="round"/>
-      <rect x="92" y="102" width="34" height="18" rx="5" fill="#0b0c10" stroke="${accent}" stroke-width="1.5"/>
-      <text x="109" y="115" text-anchor="middle" fill="${accent}" font-size="10" font-weight="900">${shortCode}</text>
+      <circle cx="70" cy="70" r="62" fill="#131622" stroke="${accent}" stroke-width="2"/>
+      <text x="70" y="78" text-anchor="middle" fill="${accent}" font-size="28" font-weight="900">${shortCode}</text>
     </svg>`;
   }
 
   /**
-   * 渲染音擎核心图标 SVG
+   * 渲染音擎图标（优先真实 PNG，缺失时回退矢量球体）
    * @param {string} [accent='#e9ff2a'] 高亮色
-   * @returns {string} SVG 字符串
+   * @param {string} [iconUrl=''] 图片路径
+   * @returns {string} HTML 字符串
    */
-  function renderWEngineIcon(accent = '#e9ff2a') {
-    return `<svg width="38" height="38" viewBox="0 0 44 44" aria-hidden="true">
+  function renderWEngineIcon(accent = '#e9ff2a', iconUrl = '') {
+    if (iconUrl) {
+      return `<div class="asset-icon-frame" style="--item-accent:${accent}"><img class="item-asset-img" src="${iconUrl}" alt="" loading="lazy" /></div>`;
+    }
+    return `<svg width="42" height="42" viewBox="0 0 44 44" aria-hidden="true">
       <circle cx="22" cy="22" r="18" fill="#10131c" stroke="${accent}" stroke-width="2"/>
-      <circle cx="22" cy="22" r="10" fill="${accent}" fill-opacity="0.22" stroke="${accent}" stroke-width="1.5"/>
-      <path d="M6 22 Q22 14 38 22" fill="none" stroke="#ffffff" stroke-opacity="0.7" stroke-width="1.8"/>
-      <circle cx="22" cy="22" r="4" fill="${accent}"/>
+      <circle cx="22" cy="22" r="5" fill="${accent}"/>
     </svg>`;
   }
 
   /**
-   * 渲染驱动盘黑胶唱片图标 SVG（配合 CSS 悬停旋转动画）
-   * @param {string} [accent='#2de2e6'] 唱片标签色
-   * @returns {string} SVG 字符串
+   * 渲染驱动盘双圆盘组合图标（支持 4+2 套装主副双盘展示与悬停旋转）
+   * @param {string} [accent='#2de2e6'] 高亮色
+   * @param {string} [iconUrl=''] 4件套图标路径
+   * @param {string} [subIconUrl=''] 2件套图标路径
+   * @returns {string} HTML 字符串
    */
-  function renderDiscIcon(accent = '#2de2e6') {
+  function renderDiscIcon(accent = '#2de2e6', iconUrl = '', subIconUrl = '') {
+    if (iconUrl) {
+      const subHtml = subIconUrl
+        ? `<img class="disc-sub-img" src="${subIconUrl}" alt="" loading="lazy" />`
+        : '';
+      return `<div class="disc-stack disc-icon-spin">
+        <img class="disc-asset-img" src="${iconUrl}" alt="" loading="lazy" />
+        ${subHtml}
+      </div>`;
+    }
     return `<div class="disc-icon-spin"><svg width="38" height="38" viewBox="0 0 44 44" aria-hidden="true">
       <circle cx="22" cy="22" r="19" fill="#0e1017" stroke="rgba(255,255,255,0.22)" stroke-width="1.5"/>
-      <circle cx="22" cy="22" r="14" fill="none" stroke="rgba(255,255,255,0.12)" stroke-width="1"/>
       <circle cx="22" cy="22" r="9" fill="${accent}"/>
       <circle cx="22" cy="22" r="3" fill="#0e1017"/>
     </svg></div>`;
@@ -141,7 +135,7 @@
    * @returns {string} SVG 字符串
    */
   function renderBangbooIcon(accent = '#e9ff2a') {
-    return `<svg width="24" height="24" viewBox="0 0 32 32" aria-hidden="true">
+    return `<svg width="22" height="22" viewBox="0 0 32 32" aria-hidden="true">
       <path d="M10 11 L8 3 L14 9 Z" fill="#1f2937" stroke="${accent}" stroke-width="1.5"/>
       <path d="M22 11 L24 3 L18 9 Z" fill="#1f2937" stroke="${accent}" stroke-width="1.5"/>
       <ellipse cx="16" cy="19" rx="10" ry="9" fill="#1f2937" stroke="${accent}" stroke-width="1.5"/>
@@ -167,7 +161,7 @@
   /**
    * 渲染摸金区域交互式 SVG 示意图
    * @param {object} zone 当前区域数据
-   * @param {object} state 当前选中及收集状态：{ activeId, checkedMap }
+   * @param {object} state 当前选中及收集状态
    * @returns {string} SVG 字符串
    */
   function renderTreasureMapSvg(zone, state) {

@@ -102,10 +102,11 @@
     box.innerHTML = '';
 
     const sCount = state.agents.filter((a) => a.rank === 'S').length;
+    const elemCount = new Set(state.agents.map((a) => a.element)).size;
     const items = [
       { val: state.agents.length, label: '已收录角色' },
       { val: sCount, label: 'S 级代理人' },
-      { val: 5, label: '全属性覆盖' }
+      { val: elemCount, label: '覆盖属性数' }
     ];
 
     for (const item of items) {
@@ -145,16 +146,23 @@
       return btn;
     };
 
+    const presentElements = new Set(state.agents.map((a) => a.element));
+    const presentSpecialties = new Set(state.agents.map((a) => a.specialty));
+
     elContainer.innerHTML = '';
     elContainer.appendChild(makeChip('all', '全部', '', 'element'));
     Object.entries(ELEMENT_META).forEach(([key, meta]) => {
-      elContainer.appendChild(makeChip(key, meta.label, renderElementIcon(key, 13), 'element'));
+      if (presentElements.has(key)) {
+        elContainer.appendChild(makeChip(key, meta.label, renderElementIcon(key, 13), 'element'));
+      }
     });
 
     spContainer.innerHTML = '';
     spContainer.appendChild(makeChip('all', '全部', '', 'specialty'));
     Object.entries(SPECIALTY_META).forEach(([key, meta]) => {
-      spContainer.appendChild(makeChip(key, meta.label, renderSpecialtyIcon(key, 13), 'specialty'));
+      if (presentSpecialties.has(key)) {
+        spContainer.appendChild(makeChip(key, meta.label, renderSpecialtyIcon(key, 13), 'specialty'));
+      }
     });
 
     document.querySelectorAll('#filter-rank .filter-chip').forEach((btn) => {
@@ -261,7 +269,7 @@
     const portraitBox = el('div', 'detail-portrait-box');
     portraitBox.style.setProperty('--card-accent', agent.accentColor || '#e9ff2a');
     const portraitWrap = el('div', 'detail-portrait-wrap');
-    portraitWrap.innerHTML = renderAgentPortrait(agent);
+    portraitWrap.innerHTML = renderAgentPortrait(agent, true);
     portraitBox.appendChild(portraitWrap);
     portraitBox.appendChild(el('strong', '', agent.name));
     portraitBox.appendChild(el('span', 'brand-sub', agent.faction));
@@ -320,7 +328,7 @@
     for (const w of agent.weapons || []) {
       const row = el('div', 'weapon-row');
       const iconWrap = el('div', '');
-      iconWrap.innerHTML = renderWEngineIcon(agent.accentColor);
+      iconWrap.innerHTML = renderWEngineIcon(agent.accentColor, w.iconUrl);
       const info = el('div', '');
       const top = el('div', '');
       top.append(el('span', 'tier-pill', w.tier), document.createTextNode(` ${w.name}`));
@@ -335,7 +343,7 @@
     for (const d of agent.discs?.sets || []) {
       const row = el('div', 'disc-set-row');
       const iconWrap = el('div', '');
-      iconWrap.innerHTML = renderDiscIcon(d.accent || agent.accentColor);
+      iconWrap.innerHTML = renderDiscIcon(d.accent || agent.accentColor, d.iconUrl, d.subIconUrl);
       const info = el('div', '');
       info.append(el('strong', '', d.name), el('div', 'brand-sub', d.note));
       row.append(iconWrap, info);
@@ -367,8 +375,11 @@
         const pill = el('button', 'member-pill');
         pill.type = 'button';
         if (member) {
-          const iconSpan = el('span', '');
-          iconSpan.innerHTML = renderElementIcon(member.element, 14);
+          const avatarHtml = member.avatarUrl
+            ? `<img class="member-mini-avatar" src="${member.avatarUrl}" alt="${member.name}" loading="lazy" />`
+            : renderElementIcon(member.element, 14);
+          const iconSpan = el('span', 'member-avatar-wrap');
+          iconSpan.innerHTML = avatarHtml;
           pill.append(iconSpan, document.createTextNode(member.name));
           pill.addEventListener('click', () => selectAgent(member.id, true));
         } else {
@@ -534,8 +545,11 @@
           const pill = el('button', 'member-pill');
           pill.type = 'button';
           if (member) {
-            const ic = el('span', '');
-            ic.innerHTML = renderElementIcon(member.element, 13);
+            const avatarHtml = member.avatarUrl
+              ? `<img class="member-mini-avatar" src="${member.avatarUrl}" alt="${member.name}" loading="lazy" />`
+              : renderElementIcon(member.element, 13);
+            const ic = el('span', 'member-avatar-wrap');
+            ic.innerHTML = avatarHtml;
             pill.append(ic, document.createTextNode(member.name));
             pill.addEventListener('click', () => {
               switchView('agents');
